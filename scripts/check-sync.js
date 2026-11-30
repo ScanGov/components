@@ -24,7 +24,8 @@ const knownDrift = {
   '_includes/actions.html': new Set(['data']), // intentionally drops scangov.org from its share list
   '_includes/404.html': new Set(['data']), // adds a "ScanGov Data" breadcrumb link
   '_includes/audio.html': new Set(['standards']), // audio block deliberately disabled
-  '_includes/jumbotron-default.html': new Set(['docs', 'standards', 'scangov-com']), // #lunrsearchresults div, search-only sites
+  '_includes/jumbotron-default.html': new Set(['docs', 'standards', 'scangov-com', 'scangov']), // #lunrsearchresults div, search-only sites; scangov: display-6 headings and plain description paragraphs
+  '_includes/pagination.html': new Set(['scangov']), // no "Page X of Y" line under the page links
   '_includes/jumbotron.html': new Set(['docs', 'scangov', 'scangov-com']), // fully custom homepage heroes
   '_includes/connect.html': new Set(['scangov-com']), // plans link is relative so it stays on the current host
   '_includes/layouts/docs.html': new Set(['standards', 'docs']), // standards: breadcrumb/related blocks; docs: video transcripts and the features link
