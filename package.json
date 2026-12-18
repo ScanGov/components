@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "serve": "http-server . -p 8080 -c-1 -o"
+    "serve": "http-server . -p 8080 -c-1 -o",
+    "build:messages": "node scripts/build-messages.js",
+    "check:messages": "node scripts/build-messages.js --check"
   },
   "repository": {
     "type": "git",

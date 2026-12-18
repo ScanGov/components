@@ -112,9 +112,29 @@ One set of page actions on every site, in one order: Edit, Copy link, Copy, Down
 
 - Icon-only fits a toolbar of repeated actions with familiar icons. Keep the text when the action stands alone, is consequential (Reset, Delete, Remove), uses an unfamiliar icon, or is the primary action in a form.
 - Copy and Download are one button each, with a menu. A format that does not apply is left out: formats that need a document are left out when the page has none, a menu with one format is a single button, and a menu with none is removed. A site adds its own formats (CSV, PDF) with `window.sgActions.register(name, definition)`.
-- Messages: an instant action (copy, download) shows a check in the button for 2 seconds and a live region announces it ("Link copied", "Markdown copied", "Downloaded {file}"). A failure shows a toast with text. A long action (rescan, generate) is disabled with a spinner while it runs, then a toast says what happened. Use `window.sgActions.succeed`, `fail`, `setState` and `announce` from JS-built buttons.
+- Messages follow the messages section below. Use `window.sgActions.say(key, vars, button)`, and `succeed`, `fail`, `setState` and `announce` for button states.
 - Include `_includes/action-buttons.html` and `public/js/action-buttons.js`. The page needs `<span id="action-status" ...>`, which the include adds. Print hides action buttons and the call-to-action band.
 - Every state is shown in `public/templates/action-buttons.html`.
+
+## Messages
+
+Every error, confirmation, warning, progress, and empty-state message comes from one catalog. Rules are in the `messages` skill in ScanGov/skills.
+
+| File | What it is |
+|---|---|
+| `_data/messages.json` | The catalog: every message, its type, severity, words, and when it shows. Copy it to each site's `_data/` (Eleventy) or `src/shared/` (my.scangov.com). |
+| `_includes/message.html` | A page, state, empty, progress, or summary alert from a catalog key. Needs `message-words.html`. |
+| `_includes/message-words.html` | Fills placeholders and escapes every value. Domains and emails go in `<code>`. |
+| `_includes/confirm-dialog.html` | A confirm `<dialog>` whose action button submits a form. |
+| `public/js/messages.js` | Built file: the client entries and `window.sgMessages` (`get`, `text`, `render`, `confirm`). Do not edit it. |
+| `scripts/messages-runtime.js` | Source of the code in `messages.js`. |
+| `scripts/build-messages.js` | Builds `messages.js`. `--check` fails when it is out of date. |
+| `public/js/field-errors.js` | `window.sgFieldErrors` (`show`, `clear`). Load after `messages.js`. |
+
+- After any change to the catalog or the runtime, run `npm run build:messages`, then sync the catalog and the built file to the sites.
+- Load `messages.js` before `action-buttons.js` and `field-errors.js`. `action-buttons.js` still works without it: it keeps its own copy of its words, which must match the catalog.
+- No message, key, or value goes in a URL. my.scangov.com carries a message across a reload in the session.
+- Demos: `public/templates/alerts.html`, `toasts.html`, `confirm.html`, `fields.html`.
 
 ## Scorecard
 

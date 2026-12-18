@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Confirmation alerts – ScanGov components</title>
+  <title>Messages: alerts – ScanGov components</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="../css/scangov.css">
@@ -24,71 +24,107 @@
     <div class="row">
       <div class="col-12 col-md-10 col-lg-8 py-3">
 
-        <h1 class="display-6">Confirmation alerts</h1>
+        <h1 class="display-6">Messages: alerts</h1>
         <p class="text-body-secondary">
-          The standard way to tell a user an action succeeded, failed, or needs their
-          attention — after a form submits, an email sends, or a flow completes. Always a
-          Font Awesome icon, never an emoji, so the message stays legible to screen readers
-          and consistent across platforms/fonts.
+          Alerts for page, state, empty, progress, and summary messages. The words come from
+          <code>_data/messages.json</code>, and <code>_includes/message.html</code> picks the class,
+          icon, role, and focus. Follow the messages skill in ScanGov/skills. For toasts and the check
+          in a button, see <a href="toasts.html">Toasts and loading</a>. For forms, see
+          <a href="fields.html">Field errors</a>. For a confirm step, see <a href="confirm.html">Confirm</a>.
         </p>
 
-        <!-- Success -->
-        <h2 class="h4 mt-5">Success</h2>
+        <h2 class="h4 mt-5">Severity</h2>
+        <p class="small text-body-secondary">One icon per severity, always <code>aria-hidden="true"</code>, never an emoji.</p>
+        <ul class="list-unstyled small">
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Success: <code>alert-success</code>, <code>fa-circle-check</code></li>
+          <li><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Info: <code>alert-info</code>, <code>fa-circle-info</code></li>
+          <li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Warning: <code>alert-warning</code>, <code>fa-triangle-exclamation</code></li>
+          <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Danger: <code>alert-danger</code>, <code>fa-circle-xmark</code></li>
+        </ul>
+
+        <h2 class="h4 mt-5">Page</h2>
         <p class="small text-body-secondary">
-          <code>.alert-success</code> with a leading <code>fa-solid</code> icon (a single
-          space, no margin utility, between the icon and the message — the alert box provides
-          its own padding). Put a follow-up action as an inline link inside the message when
-          it reads naturally as a sentence, or as a <code>.btn</code> below the alert when the
-          action deserves its own emphasis.
+          The result of a form post that reloaded the page, at the top of <code>main</code>. An error has
+          <code>role="alert"</code> and <code>tabindex="-1"</code>, and focus moves to it. Success has
+          <code>role="status"</code>. Carry it across the reload with a session flash, never a URL param.
         </p>
-        <div class="alert alert-success" role="alert">
-          <i class="fa-solid fa-life-ring" aria-hidden="true"></i> Help is on the way! We'll follow up shortly.
+        <div class="alert alert-success" role="status" data-message="site.remove.done">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i> <code>example.gov</code> removed from your sites.
         </div>
-        <div class="alert alert-success mb-3" role="alert">
-          <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Welcome to ScanGov. Let's get your first site scanned.
+        <div class="alert alert-success" role="status" data-message="feedback.send.done">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Thanks for your feedback. <a href="#" class="alert-link">Send more</a>.
         </div>
-        <a href="#" class="btn btn-primary mb-4" onclick="return false">Add a site</a>
-        <pre class="border rounded p-3 small mb-5"><code>&lt;!-- Action inline in the message --&gt;
-&lt;div class="alert alert-success" role="alert"&gt;
-  &lt;i class="fa-solid fa-life-ring" aria-hidden="true"&gt;&lt;/i&gt; Help is on the way! We'll follow up shortly.
-&lt;/div&gt;
+        <div class="alert alert-danger" role="alert" tabindex="-1" data-message="support.send.failed">
+          <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> We couldn't send your message. Try again.
+        </div>
+        <pre class="border rounded p-3 small mb-5" tabindex="0"><code>{% set msgKey = "site.remove.done" %}
+{% set msgVars = { domain: domain } %}
+{% include "message.html" %}</code></pre>
 
-&lt;!-- Action as a button below --&gt;
-&lt;div class="alert alert-success" role="alert"&gt;
-  &lt;i class="fa-solid fa-circle-check" aria-hidden="true"&gt;&lt;/i&gt; Welcome to ScanGov. Let's get your first site scanned.
-&lt;/div&gt;
-&lt;a href="/scan" class="btn btn-primary"&gt;Add a site&lt;/a&gt;</code></pre>
+        <h2 class="h4 mt-5">State</h2>
+        <p class="small text-body-secondary">How the page loaded. It is page content, so it has no live role.</p>
+        <div class="alert alert-info" data-message="usage.load.failed">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i> We can't show usage right now. Try again in a few minutes.
+        </div>
 
-        <!-- Info -->
-        <h2 class="h4 mt-5">Info</h2>
+        <h2 class="h4 mt-5">Empty</h2>
         <p class="small text-body-secondary">
-          <code>.alert-info</code> for a neutral heads-up that isn't the result of an action —
-          a hint, a pointer to docs, a note about what's coming next.
+          Nothing to show. Set <code>msgLive = true</code> when it appears after a search or a filter,
+          which gives it <code>role="status"</code>. On page load it has no role.
         </p>
-        <div class="alert alert-info mb-3" role="alert">
-          <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Your answer may be in the docs.
+        <div class="alert alert-info" role="status" data-message="search.results.empty">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i> No pages match "budget". Try other words. <a href="#" class="alert-link">Browse the site index</a>.
         </div>
-        <pre class="border rounded p-3 small mb-5"><code>&lt;div class="alert alert-info" role="alert"&gt;
-  &lt;i class="fa-solid fa-file-lines" aria-hidden="true"&gt;&lt;/i&gt; Your answer may be in the docs.
-&lt;/div&gt;</code></pre>
+        <div class="alert alert-success" data-message="issues.list.empty">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i> No accessibility issues found.
+        </div>
 
-        <!-- Danger -->
-        <h2 class="h4 mt-5">Danger</h2>
-        <p class="small text-body-secondary">
-          <code>.alert-danger</code> for a failed action. Pair with a way to retry — either a
-          link back to the form or a "Try again" button.
-        </p>
-        <div class="alert alert-danger mb-3" role="alert">
-          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Something went wrong sending your request. Please try again.
+        <h2 class="h4 mt-5">Progress</h2>
+        <p class="small text-body-secondary">For an action that runs more than about 10 seconds. The outcome replaces it.</p>
+        <div class="alert alert-info" role="status" aria-busy="true" data-message="scan.site.busy">
+          <i class="fa-solid fa-compact-disc fa-spin" aria-hidden="true"></i> Scanning your site...
         </div>
-        <pre class="border rounded p-3 small"><code>&lt;div class="alert alert-danger" role="alert"&gt;
-  &lt;i class="fa-solid fa-triangle-exclamation" aria-hidden="true"&gt;&lt;/i&gt; Something went wrong sending your request. Please try again.
-&lt;/div&gt;</code></pre>
+
+        <h2 class="h4 mt-5">From JS</h2>
+        <p class="small text-body-secondary">
+          <code>sgMessages.render(key, vars, { className, id, live })</code> builds the same alert. The caller
+          puts it on the page, and moves focus to it when it is an error.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <button type="button" class="btn btn-outline-primary" data-demo-render="site.remove.done">Show success</button>
+          <button type="button" class="btn btn-outline-primary" data-demo-render="scan.reach.failed">Show error</button>
+          <button type="button" class="btn btn-outline-primary" data-demo-render="search.results.empty">Show empty</button>
+        </div>
+        <div id="demo-render-target"></div>
+        <pre class="border rounded p-3 small mb-5" tabindex="0"><code>const alert = sgMessages.render('scan.reach.failed', { domain: 'example.gov' });
+target.replaceChildren(alert);
+alert.focus();</code></pre>
+
+        <h2 class="h4 mt-5">Callout (not a message)</h2>
+        <p class="small text-body-secondary">
+          An "About" box, the connect box, or a data footnote. It uses the info color, with
+          <code>role="note"</code> or no role. Never <code>role="alert"</code>.
+        </p>
+        <div class="alert alert-info" role="note">
+          <h3 class="h5">About this tool</h3>
+          <p class="mb-0">It checks one page at a time.</p>
+        </div>
 
       </div>
     </div>
   </div>
 </main>
 
+<script src="../js/messages.js"></script>
+<script>
+  document.querySelectorAll('[data-demo-render]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const key = button.dataset.demoRender;
+      const alert = window.sgMessages.render(key, { domain: 'example.gov', term: 'budget' }, { live: true });
+      document.getElementById('demo-render-target').replaceChildren(alert);
+      if (alert.getAttribute('tabindex') === '-1') alert.focus();
+    });
+  });
+</script>
 </body>
 </html>

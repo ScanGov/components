@@ -1,0 +1,34 @@
+{#
+  A confirm step for a form that posts: a native <dialog> with the catalog's
+  title and words, the action button that submits the form, and Cancel. See
+  the messages skill in ScanGov/skills. Needs public/js/messages.js, which opens
+  it from any [data-confirm-open="{{ confirmId }}"] button and returns focus
+  to that button when it closes. For a confirm step in JS, use
+  sgMessages.confirm({ key, vars }) instead.
+
+  Set these before including:
+    confirmKey   catalog key of a "confirm" entry, such as "site.remove.confirm"
+    confirmVars  placeholder values, such as { domain: currentDomain }
+    confirmId    id for the dialog
+    confirmForm  id of the form the action button submits
+
+  The opening button:
+    <button type="button" class="btn btn-outline-primary" data-confirm-open="remove-site-dialog">Remove site</button>
+#}
+{%- from "message-words.html" import words -%}
+{%- set confirmEntry = messages.entries[confirmKey] -%}
+{%- set confirmV = confirmVars or {} -%}
+{%- set confirmOne = confirmEntry.one if (confirmV.count == 1 and confirmEntry.one) else {} -%}
+{%- set confirmAction = confirmOne.action or confirmEntry.action -%}
+<dialog id="{{ confirmId }}" class="popoverstyling" data-confirm aria-labelledby="{{ confirmId }}-title" aria-describedby="{{ confirmId }}-text">
+  <div class="modal-content">
+    <div class="modal-body">
+      <h2 class="modal-title h4" id="{{ confirmId }}-title">{{ words(confirmOne.title or confirmEntry.title, confirmV) }}</h2>
+      <p class="mb-0" id="{{ confirmId }}-text">{{ words(confirmOne.text or confirmEntry.text, confirmV) }}</p>
+    </div>
+    <div class="modal-footer d-flex gap-2">
+      <button type="submit" form="{{ confirmForm }}" class="btn {{ 'btn-danger' if confirmEntry.severity == 'danger' else 'btn-primary' }}">{{ confirmAction.label }}</button>
+      <button type="button" class="btn btn-outline-primary" data-confirm-close>Cancel</button>
+    </div>
+  </div>
+</dialog>
