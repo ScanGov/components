@@ -129,15 +129,16 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/messages.js"></script>
 <script src="../js/action-buttons.js"></script>
 <script>
   window.sgActions.register('csv', { label: 'CSV', extension: 'csv', type: 'text/csv', needsDocument: false, build: function () { return 'name,score\nexample.gov,A\n'; } });
   document.getElementById('demo-busy').addEventListener('click', function () {
     const button = this;
     window.sgActions.setState(button, 'busy');
-    window.setTimeout(function () { window.sgActions.setState(button, 'done'); window.sgActions.announce('Rescan started'); window.setTimeout(function () { window.sgActions.setState(button, 'default'); }, 2000); }, 1500);
+    window.setTimeout(function () { window.sgActions.setState(button, 'done'); window.sgActions.say('scan.rescan.done'); window.setTimeout(function () { window.sgActions.setState(button, 'default'); }, 2000); }, 1500);
   });
-  document.getElementById('demo-fail').addEventListener('click', function () { window.sgActions.fail('Could not copy the link. Select the address bar and copy it.'); });
+  document.getElementById('demo-fail').addEventListener('click', function () { window.sgActions.say('copy.link.failed'); });
 </script>
 </body>
 </html>
