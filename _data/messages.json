@@ -8,7 +8,7 @@
   },
   "types": ["instant", "toast", "field", "summary", "page", "progress", "state", "empty", "confirm"],
   "outcomes": ["done", "failed", "invalid", "empty", "busy", "confirm", "notice"],
-  "placeholders": ["domain", "email", "count", "file", "format", "list", "term", "topic", "section", "slug"],
+  "placeholders": ["domain", "email", "count", "file", "format", "list", "term", "topic", "section", "slug", "total"],
   "entries": {
     "general.action.failed": {
       "type": "toast",
@@ -153,6 +153,72 @@
       "client": true,
       "sites": ["my.scangov.com"],
       "trigger": "Add a site form: the scanner got no answer from the site, and there is no scan status that explains more."
+    },
+    "scan.pages.busy": {
+      "type": "progress",
+      "severity": "info",
+      "text": "{count} of {total} pages scanned.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site pages: the line under \"Scanning your site...\" while a site scan runs and we know how many pages it has."
+    },
+    "scan.find.busy": {
+      "type": "progress",
+      "severity": "info",
+      "text": "Finding pages to scan...",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site pages: the line under \"Scanning your site...\" while the scan looks for the site's pages and has none to count yet."
+    },
+    "scan.site.done": {
+      "type": "toast",
+      "severity": "success",
+      "text": "Scan done. Reload the page to see new results.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site pages: a site scan finished while the person stayed on the page."
+    },
+    "scan.site.failed": {
+      "type": "state",
+      "severity": "danger",
+      "text": "We couldn't scan {domain}.",
+      "action": { "label": "Learn how to fix this", "href": "/profile/{slug}/status" },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site pages: the scan failed and there is no scan status that says why."
+    },
+    "scan.stop.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't stop the scan. Try again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Stop scan button: the scanner did not take the request."
+    },
+    "scan.newSite.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't scan {domain}. Taking you to its status page...",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Add a site form: the site was added but could not be scanned, and the page is about to go to its Status page."
+    },
+    "scan.redirect.notice": {
+      "type": "page",
+      "severity": "warning",
+      "text": "{domain} sends people to another address. We grade the address people land on, so scan that one instead.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Add a site form: the address sends people to another site. A button below offers to scan that site."
+    },
+    "scan.discovery.notice": {
+      "type": "state",
+      "severity": "warning",
+      "text": "We only found the home page of {domain}. It has no sitemap and no links to its other pages.",
+      "action": { "label": "Add pages to scan", "href": "/profile/{slug}/urlset" },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Scans page and site pages: the last scan found no sitemap and no links, so only the home page was scanned."
     },
     "scanner.reach.failed": {
       "type": "page",
