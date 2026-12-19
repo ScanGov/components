@@ -202,6 +202,14 @@
       "sites": ["my.scangov.com"],
       "trigger": "Site settings, accessibility target: the save did not work."
     },
+    "settings.siteType.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't save the site type. Try again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site settings, type: the save did not work."
+    },
     "signIn.settings.done": {
       "type": "page",
       "severity": "success",
