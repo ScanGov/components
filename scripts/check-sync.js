@@ -50,6 +50,13 @@ function walk(dir, base = dir) {
 const trackedFiles = [
   'public/css/scangov.css',
   'public/js/action-buttons.js',
+  // Messages (see the messages skill in ScanGov/skills). A site that has not
+  // moved to the catalog yet has no copy, which is skipped below.
+  '_data/messages.json',
+  { source: '_data/messages.json', sibling: 'src/shared/messages.json' },
+  'public/js/messages.js',
+  'public/js/field-errors.js',
+  { source: 'content-lint/check-messages.js', sibling: 'scripts/check-messages.cjs' },
   // Root templates are copied into each site's content/ directory (see README.md).
   ...['sitemap.njk', 'robots.njk', 'security.njk', 'security-root.njk'].map((f) => ({ source: f, sibling: path.join('content', f) })),
   ...walk(path.join(root, '_includes')).map((f) => path.join('_includes', f)),

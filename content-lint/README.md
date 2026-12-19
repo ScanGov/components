@@ -10,6 +10,18 @@ node check-content.js content/index.html content/about.md
 
 Exits `1` if any `error`-severity violation is found; `warn`-severity findings print but don't fail the run.
 
+## Message lint
+
+`check-messages.js` is the deploy-blocking message check from the `messages` skill (ScanGov/skills, ui-components plugin). It checks the repo's own `messages.json` and scans every `.js`, `.mjs`, `.html` and `.njk` file for message problems: browser popups, spinners other than the compact disc (CD) icon, hand-built message markup, `role="alert"` on callouts, unknown message keys, messages in the URL, and raw error text.
+
+```sh
+node check-messages.js                    # check the repo in the current folder
+node check-messages.js --prune-baseline   # take fixed problems off the list
+node check-messages.js --init-baseline    # write the list, only when none exists
+```
+
+Each repo lists its old problems in `message-lint-baseline.json`. Only problems not on the list fail, and a fixed problem still on the list fails too, so the list only shrinks. Sites run it through `.github/workflows/message-lint.yml`, pinned to the `message-lint-v1` tag, and every deploy waits for it. my.scangov.com keeps a copy at `scripts/check-messages.cjs`.
+
 ## Used by
 
 Each site's `.github/workflows/content-lint.yml` checks out this repo alongside its own and runs this script against the PR's changed `content/`, `_includes/`, and `*.md` files.
