@@ -52,6 +52,7 @@ Requires in `site.json`:
 | `nav.html` | Site navigation |
 | `related.html` | Related content links |
 | `search.html` | Search UI |
+| `search-lunr.html` | Site search with Lunr (scangov-com, docs, standards). Each site lists its pages in its own `search-index.html`, which sets `documents`. Results show in `#lunrsearchresults`. Needs `message.html` and `_data/messages.json`. |
 | `sidenav.html` | Sidebar navigation |
 | `style.html` | CSS link tags |
 | `js.html` | JS script tags |
@@ -61,7 +62,7 @@ Requires in `site.json`:
 | `audio.html` | Audio player |
 | `action-buttons.html` | Page or document actions: Edit, Copy link, Copy, Download, Print, Reset. Icon-only, `btn-sm`. Needs `public/js/action-buttons.js`. See Action buttons below. |
 | `cta.html` | Fixed bottom band with Plans, Demo, Copy link and Copy buttons (included from `footer.html`) |
-| `connect.html` | Social/connect links |
+| `connect.html` | Social/connect links, as a callout (`role="note"`) |
 | `details.html` | Expandable details |
 | `feedback.html` | Feedback form |
 | `filter-pill.html` | Filter pill UI |
@@ -71,7 +72,7 @@ Requires in `site.json`:
 | `scangov.html` | ScanGov branding |
 | `schema-docs.html` | JSON-LD schema for docs pages |
 | `tool-form.html` | Single-field tool form (label, large input, large button). Set `toolFormId`, `toolFieldLabel`, `toolPlaceholder`, `toolButtonLabel` before including. Wrap in the tool page shell: `container` > `row` > `col-md-2` / `col-md-8` / `col-md-2` |
-| `404.html` | 404 error page |
+| `404.html` | 404 error page: the `page.find.failed` message, then links. Needs `message.html` and `_data/messages.json`. |
 
 ## Buttons
 
