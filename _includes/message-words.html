@@ -19,5 +19,7 @@
 {%- set t = (t | replace("{topic}", v.topic | string | escape)) if v.topic is defined else t -%}
 {%- set t = (t | replace("{section}", v.section | string | escape)) if v.section is defined else t -%}
 {%- set t = (t | replace("{slug}", v.slug | string | escape)) if v.slug is defined else t -%}
+{%- set t = (t | replace("{total}", v.total | string | escape)) if v.total is defined else t -%}
+{%- set t = (t | replace("{filter}", v.filter | string | escape)) if v.filter is defined else t -%}
 {{- t | safe -}}
 {%- endmacro -%}
