@@ -264,6 +264,7 @@
       "type": "page",
       "severity": "info",
       "text": "Check your email ({email}) for a link from us. Open it to finish signing up. No email? Look in your spam folder.",
+      "action": { "label": "Send the email again", "href": "/resend-verification" },
       "client": false,
       "sites": ["my.scangov.com"],
       "trigger": "A page that needs a verified email, seen before the person opened the verify link."
@@ -283,6 +284,14 @@
       "client": false,
       "sites": ["my.scangov.com"],
       "trigger": "Invite form: the invite was made, but the email did not send."
+    },
+    "invite.link.invalid": {
+      "type": "page",
+      "severity": "danger",
+      "text": "This sign-up link doesn't work anymore. Ask the person who invited you for a new one.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Sign-up page: the invite or verify link was changed, or no account matches it."
     },
     "support.send.done": {
       "type": "page",
@@ -459,7 +468,7 @@
       "type": "page",
       "severity": "danger",
       "text": "We couldn't find your purchase.",
-      "action": { "label": "Contact us", "href": "/support" },
+      "action": { "label": "Contact us", "href": "mailto:support@scangov.com" },
       "client": false,
       "sites": ["my.scangov.com"],
       "trigger": "Checkout return page: no purchase matches the payment session."
