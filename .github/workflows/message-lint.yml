@@ -1,0 +1,49 @@
+name: Message lint
+
+# The shared, deploy-blocking message check (see the messages skill in
+# ScanGov/skills). Each site calls it from its deploy workflow, and its deploy
+# job waits for it:
+#
+#   message-lint:
+#     uses: ScanGov/components/.github/workflows/message-lint.yml@message-lint-v1
+#
+# The tag pins both this file and the checker it runs (components-ref), so a
+# change to the checker can't break every deploy at once. To ship a change:
+# tag a new version (message-lint-v2), change the default below to match,
+# then bump the tag in each site, one pull request at a time.
+
+on:
+  workflow_call:
+    inputs:
+      components-ref:
+        description: The components tag or branch to take the checker and catalog from.
+        type: string
+        default: message-lint-v1
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v5
+
+      - name: Checkout the message checker
+        uses: actions/checkout@v5
+        with:
+          repository: ScanGov/components
+          ref: ${{ inputs.components-ref }}
+          path: .message-lint
+          sparse-checkout: |
+            content-lint
+            _data/messages.json
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: Check messages
+        run: node .message-lint/content-lint/check-messages.js

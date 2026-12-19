@@ -1,0 +1,30 @@
+name: Check
+
+# components' own checks. The message catalog and the browser file built from
+# it must agree, and components' own code passes the message lint. Sites run
+# the same lint through message-lint.yml.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  message-lint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: messages.js is built from the catalog
+        run: node scripts/build-messages.js --check
+
+      - name: Check messages
+        run: node content-lint/check-messages.js

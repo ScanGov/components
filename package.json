@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "serve": "http-server . -p 8080 -c-1 -o",
     "build:messages": "node scripts/build-messages.js",
-    "check:messages": "node scripts/build-messages.js --check"
+    "check:messages": "node scripts/build-messages.js --check",
+    "lint:messages": "node content-lint/check-messages.js"
   },
   "repository": {
     "type": "git",

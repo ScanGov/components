@@ -135,6 +135,8 @@ Every error, confirmation, warning, progress, and empty-state message comes from
 - Load `messages.js` before `action-buttons.js` and `field-errors.js`. `action-buttons.js` still works without it: it keeps its own copy of its words, which must match the catalog.
 - No message, key, or value goes in a URL. my.scangov.com carries a message across a reload in the session.
 - Demos: `public/templates/alerts.html`, `toasts.html`, `confirm.html`, `fields.html`.
+- The message lint (`content-lint/check-messages.js`) blocks every deploy. Sites call `.github/workflows/message-lint.yml@message-lint-v1`; components runs it in `.github/workflows/check.yml`. Each repo lists its old problems in `message-lint-baseline.json`, which only shrinks. See `content-lint/README.md`.
+- To change the checker: merge the change, tag it `message-lint-v2` (and set that as the workflow's `components-ref` default), then bump the tag in each site's workflows. Copy the checker to my.scangov.com as `scripts/check-messages.cjs`.
 
 ## Scorecard
 
