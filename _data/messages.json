@@ -8,7 +8,7 @@
   },
   "types": ["instant", "toast", "field", "summary", "page", "progress", "state", "empty", "confirm"],
   "outcomes": ["done", "failed", "invalid", "empty", "busy", "confirm", "notice"],
-  "placeholders": ["domain", "email", "count", "file", "format", "list", "term", "topic", "section", "slug", "total"],
+  "placeholders": ["domain", "email", "count", "file", "format", "list", "term", "topic", "section", "slug", "total", "filter"],
   "entries": {
     "general.action.failed": {
       "type": "toast",
@@ -629,6 +629,56 @@
       "client": true,
       "sites": ["my.scangov.com"],
       "trigger": "Issue lists and tasklist: the scan found no issues for this topic or target."
+    },
+    "issues.all.empty": {
+      "type": "empty",
+      "severity": "success",
+      "text": "No issues found.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Issue lists and tasklist: the All tab is open and the scan found no issues."
+    },
+    "sitewide.check.done": {
+      "type": "state",
+      "severity": "success",
+      "text": "Your site passes the {topic} check.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "All pages: a check that covers the whole site, such as security.txt, is picked and the site passes it."
+    },
+    "sitewide.check.failed": {
+      "type": "state",
+      "severity": "danger",
+      "text": "Your site doesn't pass the {topic} check.",
+      "action": { "label": "Learn how to fix this", "href": "/docs/standards/{slug}" },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "All pages: a check that covers the whole site, such as security.txt, is picked and the site does not pass it."
+    },
+    "filter.pages.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "No pages on {domain} match the {filter} filter.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "All pages and tasklist: the active filter matches none of the site's pages."
+    },
+    "filters.list.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "You don't have any filters yet.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "My filters: no filters are set for this person, or they are not in an organization."
+    },
+    "filters.org.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "Your organization doesn't have any filters yet.",
+      "action": { "label": "Add a filter", "href": "/filters" },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "My filters, for an admin: the organization has no filters."
     },
     "pulse.trends.empty": {
       "type": "empty",
