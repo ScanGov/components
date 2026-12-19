@@ -1,0 +1,146 @@
+{#
+  Site search with Lunr, the same on every site that searches its own pages
+  (scangov-com, docs, standards). Each site lists its pages in its own
+  search-index.html, which sets `documents`. Results show in
+  #lunrsearchresults (jumbotron-default.html). The words come from the
+  catalog; see the messages skill in ScanGov/skills.
+#}
+{%- from "message-words.html" import words -%}
+<script src="/js/lunr.js"></script>
+<form id="lunrsearch-form" class="search-form" novalidate>
+  <label for="lunrsearch" class="form-label visually-hidden">Search {{ site.title }}</label>
+  <div class="input-group input-group-lg has-validation">
+    <input type="text" class="form-control shadow" id="lunrsearch" name="q" maxlength="255" value="" placeholder="Search {{ site.title }}" required>
+    <button type="submit" class="btn btn-primary">Go</button>
+    <div id="lunrsearch-error" class="invalid-feedback">{{ words(messages.entries["search.term.empty"].text) }}</div>
+  </div>
+</form>
+<template id="lunrsearch-empty">{% set msgKey = "search.results.empty" %}{% include "message.html" %}{% set msgKey = "" %}</template>
+<script>
+(function () {
+  {% include "search-index.html" %}
+
+  // Titles and descriptions come HTML-encoded, some twice (&amp;#39;). A
+  // textarea decodes them as plain text, so nothing in them runs as markup.
+  var decoder = document.createElement('textarea');
+  function decode(text) {
+    for (var i = 0; i < 3 && /&(#\d+|#x[0-9a-f]+|[a-z]+);/i.test(text); i++) {
+      decoder.innerHTML = text;
+      text = decoder.value;
+    }
+    return text;
+  }
+
+  var byId = {};
+  documents.forEach(function (doc) {
+    doc.title = decode(doc.title);
+    doc.body = decode(doc.body);
+    byId[doc.id] = doc;
+  });
+
+  var idx = lunr(function () {
+    this.ref('id');
+    this.field('title');
+    this.field('body');
+    documents.forEach(function (doc) { this.add(doc); }, this);
+  });
+
+  var form = document.getElementById('lunrsearch-form');
+  var input = document.getElementById('lunrsearch');
+  var results, status;
+
+  // One live region, made once, so the "no results" message is announced.
+  function setup() {
+    results = document.getElementById('lunrsearchresults');
+    if (!results) return false;
+    status = document.createElement('div');
+    status.setAttribute('role', 'status');
+    results.appendChild(status);
+    return true;
+  }
+
+  function showFieldError(show) {
+    input.classList.toggle('is-invalid', show);
+    if (show) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', 'lunrsearch-error');
+      input.focus();
+    } else {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
+  }
+
+  function search(term) {
+    if (!results && !setup()) return;
+    Array.prototype.slice.call(results.children).forEach(function (child) {
+      if (child !== status) child.remove();
+    });
+    status.replaceChildren();
+
+    var heading = document.createElement('p');
+    heading.className = 'border-bottom pb-3 mb-4';
+    heading.append('Search results for: ');
+    var shown = document.createElement('span');
+    shown.className = 'text-body-secondary';
+    shown.textContent = term;
+    heading.appendChild(shown);
+    results.insertBefore(heading, status);
+
+    var found = idx.search(term);
+    if (!found.length) {
+      // The term goes in with textContent, never innerHTML.
+      var empty = document.getElementById('lunrsearch-empty').content.cloneNode(true);
+      var walker = document.createTreeWalker(empty, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        if (walker.currentNode.nodeValue.indexOf('{term}') !== -1) {
+          walker.currentNode.nodeValue = walker.currentNode.nodeValue.replace('{term}', term);
+        }
+      }
+      status.appendChild(empty);
+      return;
+    }
+
+    found.forEach(function (hit) {
+      var doc = byId[hit.ref];
+      if (!doc) return;
+      var item = document.createElement('div');
+      item.className = 'mb-4';
+      var link = document.createElement('a');
+      link.href = doc.url;
+      var title = document.createElement('h2');
+      title.className = 'h4';
+      title.textContent = doc.title;
+      link.appendChild(title);
+      var body = document.createElement('p');
+      body.className = 'mb-0 small text-body-secondary';
+      body.textContent = doc.body.length > 160 ? doc.body.substring(0, 160) + '...' : doc.body;
+      item.append(link, body);
+      results.appendChild(item);
+    });
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var term = input.value.trim();
+    if (!term) {
+      showFieldError(true);
+      return;
+    }
+    showFieldError(false);
+    search(term);
+  });
+
+  input.addEventListener('input', function () {
+    if (input.value.trim()) showFieldError(false);
+  });
+
+  // A link to /?q=term runs the search once the page has loaded.
+  document.addEventListener('DOMContentLoaded', function () {
+    var q = (new URLSearchParams(location.search).get('q') || '').trim();
+    if (!q) return;
+    input.value = q;
+    search(q);
+  });
+})();
+</script>

@@ -803,6 +803,14 @@
       "sites": ["scangov-com", "docs", "standards"],
       "trigger": "Site search: the search term matched no pages."
     },
+    "search.term.empty": {
+      "type": "field",
+      "severity": "danger",
+      "text": "Enter a search term.",
+      "client": false,
+      "sites": ["scangov-com", "docs", "standards"],
+      "trigger": "Site search: Go was pressed with the search box empty."
+    },
     "form.fields.invalid": {
       "type": "summary",
       "severity": "danger",
