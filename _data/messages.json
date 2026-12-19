@@ -236,6 +236,62 @@
       "sites": ["scangov-com"],
       "trigger": "Good bot scan: the scanner answered, but the check stopped before it had a result."
     },
+    "goodBot.check.busy": {
+      "type": "progress",
+      "severity": "info",
+      "text": "Checking whether {domain} lets ScanGovBot in. This can take up to a minute.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: the check started and the steps table is filling in."
+    },
+    "goodBot.check.notice": {
+      "type": "page",
+      "severity": "warning",
+      "text": "Checking {domain} is taking too long. That doesn't mean it blocks us. Try again in a minute.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: the check is still running after 90 seconds, so the page stops waiting."
+    },
+    "goodBot.scan.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "We can scan {domain}. Every request we made got the page, and robots.txt lets ScanGovBot in.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: every request got the page and robots.txt allows ScanGovBot."
+    },
+    "goodBot.refusals.notice": {
+      "type": "page",
+      "severity": "warning",
+      "text": "We can scan {domain} today, but it turns away some of our requests. Scans of sites like this can break at times.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: the scan browser got the page, but the site refused another request (basic request, headless browser or robots.txt)."
+    },
+    "goodBot.load.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't finish checking {domain}. Its page didn't load, but it doesn't look like a bot block.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: the page did not load in the scan browser for a reason other than a block, such as a timeout."
+    },
+    "goodBot.scan.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We can't scan {domain}. The site keeps our scanner out.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: robots.txt, a challenge page or a refusal stops the scan browser, so a ScanGov scan would fail."
+    },
+    "readability.page.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't read this page. The site may block tools like ours. Try a different page.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Readability scan: the scanner answered, but it could not get or score the page's text."
+    },
     "readability.address.invalid": {
       "type": "field",
       "severity": "danger",
