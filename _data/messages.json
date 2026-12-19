@@ -373,6 +373,15 @@
       "sites": ["my.scangov.com"],
       "trigger": "Page list: the button that syncs the list with the sitemap."
     },
+    "urls.sync.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Page list updated. Your sitemap lists {count} pages.",
+      "one": { "text": "Page list updated. Your sitemap lists 1 page." },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list, after the page reloads: the list was matched to the sitemap."
+    },
     "urls.entry.empty": {
       "type": "field",
       "severity": "danger",
@@ -407,6 +416,42 @@
       "sites": ["my.scangov.com"],
       "trigger": "New pages from the sitemap: Add was pressed with no page picked."
     },
+    "urls.add.done": {
+      "type": "toast",
+      "severity": "success",
+      "text": "We added {count} pages to your list.",
+      "one": { "text": "We added 1 page to your list." },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list: pages from the Add form or the sitemap were saved, and we could load every one."
+    },
+    "urls.add.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't load {count} pages, so they're not on your list: {list}. Check the addresses and try again.",
+      "one": { "text": "We couldn't load 1 page, so it's not on your list: {list}. Check the address and try again." },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list, after a save: the scanner could not load one or more pages, so they were left off the list."
+    },
+    "urls.remove.done": {
+      "type": "toast",
+      "severity": "success",
+      "text": "We removed {count} pages from your list.",
+      "one": { "text": "We removed 1 page from your list." },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list: the picked pages were removed and the list was saved."
+    },
+    "urls.unscanned.notice": {
+      "type": "state",
+      "severity": "warning",
+      "text": "This list has {count} pages that aren't scanned yet. Adding or removing any page tries them again.",
+      "one": { "text": "This list has 1 page that isn't scanned yet. Adding or removing any page tries it again." },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list, on load: some saved pages were never accepted by the scanner (marked Not scanned)."
+    },
     "urls.update.failed": {
       "type": "toast",
       "severity": "danger",
@@ -431,6 +476,14 @@
       "sites": ["my.scangov.com"],
       "trigger": "Broken links, Dismissed tab: the button that brings a link back did not work."
     },
+    "links.list.empty": {
+      "type": "empty",
+      "severity": "success",
+      "text": "No {topic} links found.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links: the tab that is open has no links."
+    },
     "links.dismissOwn.invalid": {
       "type": "field",
       "severity": "warning",
@@ -438,6 +491,70 @@
       "client": true,
       "sites": ["my.scangov.com"],
       "trigger": "Broken links, dismissal rules: the domain entered is the site's own domain."
+    },
+    "links.dismiss.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Dismissed. You'll find it on the Dismissed tab.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, after the page reloads: a link, a page's link, or a domain was dismissed."
+    },
+    "links.dismiss.notice": {
+      "type": "field",
+      "severity": "warning",
+      "text": "That link or domain is already dismissed.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, dismissal rules: the link or domain entered already has a rule."
+    },
+    "links.entry.invalid": {
+      "type": "field",
+      "severity": "danger",
+      "text": "Enter a domain, like example.com, or a full web address.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, dismissal rules: the box is empty, or what was entered is not a domain or web address."
+    },
+    "links.restore.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Link restored. It shows again if it's still broken.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, after the page reloads: a dismissed link or a dismissal rule was removed."
+    },
+    "links.suggested.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Suggested domains restored.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, after the page reloads: the Restore suggested button worked."
+    },
+    "links.suggested.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't restore the suggested domains. Try again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, Dismissed tab: the Restore suggested button did not work."
+    },
+    "links.recheck.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't rescan this link. Try again in a few minutes.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links: the Rescan this link button did not start, or the rescan could not load the page."
+    },
+    "links.recheck.notice": {
+      "type": "toast",
+      "severity": "info",
+      "text": "The rescan is taking a while. Reload the page in a minute to see the result.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links: a link rescan has not finished after three minutes."
     },
     "issues.list.empty": {
       "type": "empty",
