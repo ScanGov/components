@@ -20,7 +20,8 @@ for (const [key, entry] of Object.entries(catalog.entries)) {
   const { type, severity, title, text, action, one } = entry;
   entries[key] = Object.fromEntries(Object.entries({ type, severity, title, text, action, one }).filter(([, v]) => v !== undefined));
 }
-const client = { severities: catalog.severities, entries };
+const { tones, kinds } = catalog.scanStates;
+const client = { severities: catalog.severities, scanStates: { tones, kinds }, entries };
 
 const runtime = readFileSync(runtimePath, 'utf8');
 if (!runtime.includes('__CATALOG__')) throw new Error('messages-runtime.js has no __CATALOG__ marker');
