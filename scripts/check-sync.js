@@ -57,6 +57,7 @@ const trackedFiles = [
   'public/js/messages.js',
   'public/js/field-errors.js',
   { source: 'content-lint/check-messages.js', sibling: 'scripts/check-messages.cjs' },
+  { source: 'scripts/scan-state-alert.mjs', sibling: 'src/shared/scanstatealert.mjs' },
   // Root templates are copied into each site's content/ directory (see README.md).
   ...['sitemap.njk', 'robots.njk', 'security.njk', 'security-root.njk'].map((f) => ({ source: f, sibling: path.join('content', f) })),
   ...walk(path.join(root, '_includes')).map((f) => path.join('_includes', f)),

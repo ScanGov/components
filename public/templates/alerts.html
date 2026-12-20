@@ -67,6 +67,25 @@
           <i class="fa-solid fa-circle-info" aria-hidden="true"></i> We can't show usage right now. Try again in a few minutes.
         </div>
 
+        <h2 class="h4 mt-5">Scan state</h2>
+        <p class="small text-body-secondary">
+          A state whose words come from <code>status.json</code>. It keeps its status icon (redirect, blocked)
+          and takes its color and icon from <code>scanStates</code> in the catalog. No live role. Build it with
+          <code>_includes/scan-state.html</code>, <code>sgMessages.scanState</code> in the browser, or
+          <code>scanState</code> from <code>message.mjs</code> on my.scangov.com.
+        </p>
+        <div class="alert alert-danger" data-kind="inaccessible">
+          <h3 class="h5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Scan failed: Forbidden</h3>
+          <p class="mb-0">We weren't able to fully scan your site. <a href="#" class="alert-link">Learn how to fix this.</a></p>
+        </div>
+        <div class="alert alert-warning" data-kind="redirect">
+          <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> <code>example.gov</code> has no grade. Site redirects: 301 Moved permanently.
+        </div>
+        <pre class="border rounded p-3 small mb-5" tabindex="0"><code>{% set scanKind = statusDef.type %}
+{% set scanHeading = statusDef.scangovStatus %}
+{% set scanBody %}&lt;p&gt;{{ statusDef.statusDescription }}&lt;/p&gt;{% endset %}
+{% include "scan-state.html" %}</code></pre>
+
         <h2 class="h4 mt-5">Empty</h2>
         <p class="small text-body-secondary">
           Nothing to show. Set <code>msgLive = true</code> when it appears after a search or a filter,

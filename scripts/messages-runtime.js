@@ -6,6 +6,7 @@
 //   get(key, vars)            the entry with its words filled in
 //   text(key, vars)           the filled-in text alone, for a live region or toast
 //   render(key, vars, opts)   an alert element for page, state, empty, progress or summary
+//   scanState(opts)           the box for a scan state whose words come from status.json
 //   confirm({ key, vars })    a <dialog>; resolves true only when the action button is picked
 //   icon(name)                an aria-hidden icon (an SVG sprite when the page has one)
 //
@@ -117,6 +118,40 @@
     return 'status';
   }
 
+  // A scan state message, whose words come from status.json: the box and icon
+  // from catalog.scanStates. Matches _includes/scan-state.html. It is page
+  // content: no live role, no focus. opts.kind is a status.json type or a scan
+  // state kind; opts.tone picks another color; opts.heading (text or a Node)
+  // goes in an h2 after the icon, with opts.headingClass; opts.body is a Node.
+  // Links get alert-link, except buttons.
+  function scanState(opts) {
+    opts = opts || {};
+    const states = catalog.scanStates;
+    const def = states.kinds[opts.kind] || states.kinds.unknown;
+    const el = document.createElement('div');
+    el.className = 'alert ' + (states.tones[opts.tone] || states.tones[def.tone]) + (opts.className ? ' ' + opts.className : '');
+    if (opts.id) el.id = opts.id;
+    if (opts.kind) el.dataset.kind = opts.kind;
+    const iconEl = icon(def.icon.split(' ')[0]);
+    def.icon.split(' ').slice(1).forEach(function (c) { iconEl.classList.add(c); });
+    const place = function (into, part) {
+      if (part === undefined || part === null || part === '') return;
+      into.appendChild(typeof part === 'string' ? document.createTextNode(part) : part);
+    };
+    if (opts.heading) {
+      const h2 = document.createElement('h2');
+      if (opts.headingClass) h2.className = opts.headingClass;
+      h2.append(iconEl, ' ');
+      place(h2, opts.heading);
+      el.appendChild(h2);
+    } else {
+      el.append(iconEl, ' ');
+    }
+    place(el, opts.body);
+    el.querySelectorAll('a:not(.alert-link):not(.btn)').forEach(function (a) { a.classList.add('alert-link'); });
+    return el;
+  }
+
   // A confirm step on a native <dialog>. Cancel has focus first, so Enter does
   // not remove anything by accident. Escape, Cancel and the backdrop all cancel.
   // Focus goes back to the button that opened it.
@@ -199,5 +234,5 @@
     if (dialog.matches && dialog.matches('dialog[data-confirm]') && dialog.sgOpener) dialog.sgOpener.focus();
   }, true);
 
-  window.sgMessages = { get: get, text: text, render: render, confirm: confirm, icon: icon, catalog: catalog };
+  window.sgMessages = { get: get, text: text, render: render, scanState: scanState, confirm: confirm, icon: icon, catalog: catalog };
 })();
