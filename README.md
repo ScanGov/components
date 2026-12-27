@@ -147,6 +147,7 @@ The public scorecard (my.scangov.com `/public/:orgkey/:siteslug/report`) and the
 - Card parts: header (label and info icon), body (the grade in `div.display-1`), optional footer.
 - Color comes from the score (`text-bg-success`, `-warning`, `-danger`); the grade is always shown as a letter, so color is never the only signal.
 - Footers are left-aligned.
+- Stat cards (`_includes/stat-card.html`): the footer is 2 to 4 words with no period, such as "72 out of 100" or "Of 30,400 sites".
 - The theme follows the system setting (`prefers-color-scheme`). Do not add a theme toggle.
 - Info icons and links inside a status card (`text-bg-success`, `-warning`, `-danger`) take the card's text color in both themes: white on red, dark on green and yellow. `scangov.css` handles it; do not set a color on the icon.
 - Icon colors: black in light mode. Check `scangov.css` for a color rule when you add an icon, and sync the CSS to all sites.
