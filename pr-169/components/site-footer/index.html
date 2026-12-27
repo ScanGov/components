@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Site footer, CTA band, callouts, and 404 block (v0.1.0) - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-169/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-169/assets/catalog.css">
+  <link rel="stylesheet" href="/components/pr-169/assets/packages/site-footer/site-footer.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-169/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-169/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-169/">Components</a></li>
+          <li><a href="/components/pr-169/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-169/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-169/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-169/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-169/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <nav aria-label="Breadcrumb">
+      <ol class="sg-doc-breadcrumb">
+        <li><a href="/components/pr-169/">Components</a></li>
+        <li>Document templates</li>
+        <li aria-current="page">Site footer, CTA band, callouts, and 404 block</li>
+      </ol>
+    </nav>
+
+    <h1>Site footer, CTA band, callouts, and 404 block</h1>
+    <p class="sg-doc-lead">Multi-column ScanGov site footer, scroll-aware Get started / Schedule demo CTA band, role=&quot;note&quot; community and related callouts, and 404 recovery links.</p>
+    <ul class="sg-doc-meta-list">
+      <li>Package: @scangov/site-footer</li>
+      <li>Version: v0.1.0</li>
+      <li>Release tag: site-footer-v0.1.0</li>
+      <li>Delivery: Zero-JS HTML renderers + optional scroll-aware CTA observer</li>
+    </ul>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-169/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-169/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-169/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/nav-menu/"><span>Site header, sidenav, and table of contents</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-169/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-169/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/site-footer/" aria-current="page"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-169/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-169/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="interactive-preview">Interactive preview</h2>
+      <div class="sg-doc-stage">
+        <div class="sg-doc-toolbar">
+          <div class="sg-doc-toolgroup" role="group" aria-label="Example variant"><span class="sg-doc-toolgroup__label">Example</span><button type="button" class="sg-btn sg-btn--sm" data-fixture-btn="footer-columns" aria-pressed="true">Multi-column site footer</button><button type="button" class="sg-btn sg-btn--sm" data-fixture-btn="callouts-and-cta" aria-pressed="false">CTA band, callouts, and 404 helper</button></div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview surface theme">
+            <span class="sg-doc-toolgroup__label">Surface</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="inherit" aria-pressed="true">Match page</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview width">
+            <span class="sg-doc-toolgroup__label">Width</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="full" aria-pressed="true">Full</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="768" aria-pressed="false">768px</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="320" aria-pressed="false">320px</button>
+          </div>
+        </div>
+        <div class="sg-doc-canvas-outer">
+          <div class="sg-doc-canvas-inner">
+            <div class="sg-doc-fixture" data-fixture-panel="footer-columns"><footer class="sg-site-footer"><div class="sg-site-footer__grid"><div class="sg-site-footer__col"><p class="sg-site-footer__heading">Platform</p><ul class="sg-site-footer__list"><li><a class="sg-site-footer__link" href="https://scangov.com/plans/">Plans and pricing</a></li><li><a class="sg-site-footer__link" href="https://scangov.com/demo/">Schedule a demo</a></li></ul></div><div class="sg-site-footer__col"><p class="sg-site-footer__heading">Public data</p><ul class="sg-site-footer__list"><li><a class="sg-site-footer__link" href="https://scangov.org">Project ScanGov</a></li><li><a class="sg-site-footer__link" href="https://standards.scangov.org">ScanGov Standards</a></li></ul></div><div class="sg-site-footer__col"><p class="sg-site-footer__heading">Resources</p><ul class="sg-site-footer__list"><li><a class="sg-site-footer__link" href="https://docs.scangov.org">Documentation</a></li><li><a class="sg-site-footer__link" href="https://github.com/ScanGov">GitHub</a></li></ul></div></div><div class="sg-site-footer__credit"><p>Built with <svg class="sg-footer-icon" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Heart"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> by <a href="https://scangov.com" rel="noopener noreferrer">ScanGov</a></p></div></footer></div><div class="sg-doc-fixture" data-fixture-panel="callouts-and-cta" hidden><div style="display:grid;gap:1.25rem;"><div class="sg-cta-band sg-cta-band--inline" data-sg-cta-band role="region" aria-label="Preview get started actions"><div class="sg-cta-band__inner"><a class="sg-cta-btn sg-cta-btn--primary" href="https://scangov.com/plans/">Get started</a><a class="sg-cta-btn" href="https://scangov.com/demo/">Schedule demo</a></div></div><div class="sg-callout" role="note"><h3 class="sg-callout__title">Connect with ScanGov</h3><nav aria-label="Preview social links"><ul class="sg-connect-list"><li><a class="sg-connect-pill" href="https://scangov.com/plans">ScanGov plans</a></li><li><a class="sg-connect-pill" href="https://github.com/ScanGov">GitHub</a></li><li><a class="sg-connect-pill" href="https://www.linkedin.com/company/scangov/">LinkedIn</a></li><li><a class="sg-connect-pill" href="/feed.xml">RSS feed</a></li></ul></nav></div><div class="sg-callout" role="note"><h3 class="sg-callout__title">Related resources</h3><ul class="sg-callout__list"><li><a href="#wcag-guide">WCAG 2.2 AA checklist</a> — Required checks for public digital services</li></ul></div><div class="sg-not-found"><div class="sg-not-found__notice"><span class="sg-not-found__badge" aria-hidden="true"><svg class="sg-callout-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span>We can&#39;t find that page.</span></div><p class="sg-not-found__intro">These links may help:</p><ul class="sg-not-found__list"><li><a href="https://scangov.com">ScanGov</a></li><li><a href="https://scangov.org">Project ScanGov</a></li><li><a href="https://standards.scangov.org">ScanGov Standards</a></li><li><a href="https://docs.scangov.org">ScanGov Docs</a></li></ul></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="verification-and-install">Verification, install, and upgrade</h2>
+      <div class="sg-doc-verify-grid">
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
+          <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">wcag22-aa across 4 matrix states (2026-12-27).</p>
+        </div>
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
+          <div><span class="sg-badge sg-badge--warning">Not screen reader reviewed (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">Set &quot;validatedVersion&quot;: &quot;0.1.0&quot; in component.json after testing with a screen reader.</p>
+          
+          <p class="sg-doc-panel__detail">Set <code>"validatedVersion": "0.1.0"</code> in <a href="https://github.com/ScanGov/components/edit/main/packages/site-footer/component.json">packages/site-footer/component.json on GitHub</a> (<a href="/components/pr-169/guides/screen-reader-reviews/">review guide</a>).</p>
+        </div>
+      </div>
+
+      <div class="sg-doc-install-card">
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Add to package.json (GitHub Release tarball)</div>
+            <code id="install-dep-site-footer">&quot;@scangov/site-footer&quot;: &quot;https://github.com/ScanGov/components/releases/download/site-footer-v0.1.0/scangov-site-footer-0.1.0.tgz&quot;</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="install-dep-site-footer">Copy dependency</button>
+        </div>
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Install or upgrade to v0.1.0 via CLI</div>
+            <code id="upgrade-cmd-site-footer">npm install @scangov/site-footer@https://github.com/ScanGov/components/releases/download/site-footer-v0.1.0/scangov-site-footer-0.1.0.tgz</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="upgrade-cmd-site-footer">Copy command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="usage-and-source">Usage and source code</h2>
+      <div class="sg-doc-tabs">
+        <div role="tablist" aria-label="Framework examples and package source" class="sg-doc-tablist">
+          <button type="button" role="tab" class="sg-doc-tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">HTML / Template</button><button type="button" role="tab" class="sg-doc-tab" id="tab-eleventy" aria-controls="panel-eleventy" aria-selected="false" tabindex="-1">11ty &amp; Node</button><button type="button" role="tab" class="sg-doc-tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1">Vue 3</button><button type="button" role="tab" class="sg-doc-tab" id="tab-svelte" aria-controls="panel-svelte" aria-selected="false" tabindex="-1">Svelte 5</button><button type="button" role="tab" class="sg-doc-tab" id="tab-preact" aria-controls="panel-preact" aria-selected="false" tabindex="-1">Preact</button><button type="button" role="tab" class="sg-doc-tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source (3)</button>
+        </div>
+        <div role="tabpanel" class="sg-doc-tabpanel" id="panel-html" aria-labelledby="tab-html"><div class="sg-doc-codebar"><span class="sg-doc-filename">HTML / Template usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-site-footer-html">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-site-footer-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/site-footer.css&quot;&gt;
+
+&lt;footer class=&quot;sg-site-footer&quot;&gt;
+  &lt;div class=&quot;sg-site-footer__credit&quot;&gt;
+    &lt;p&gt;Built by &lt;a href=&quot;https://scangov.com&quot;&gt;ScanGov&lt;/a&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-eleventy" aria-labelledby="tab-eleventy" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">11ty &amp; Node usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-site-footer-eleventy">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-site-footer-eleventy">// eleventy.config.js
+import { renderSiteFooter, renderCtaBand, renderConnectCallout, renderNotFoundBlock } from &#39;@scangov/site-footer&#39;;
+
+eleventyConfig.addShortcode(&#39;sgSiteFooter&#39;, renderSiteFooter);
+eleventyConfig.addShortcode(&#39;sgCtaBand&#39;, renderCtaBand);
+eleventyConfig.addShortcode(&#39;sgConnect&#39;, renderConnectCallout);
+eleventyConfig.addShortcode(&#39;sgNotFound&#39;, renderNotFoundBlock);</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-site-footer-vue">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-site-footer-vue">&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/site-footer/site-footer.css&#39;;
+import { renderSiteFooter } from &#39;@scangov/site-footer&#39;;
+
+defineProps({ columns: Array });
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-html=&quot;renderSiteFooter({ columns })&quot; /&gt;
+&lt;/template&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-site-footer-svelte">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-site-footer-svelte">&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import &#39;@scangov/site-footer/site-footer.css&#39;;
+  import { renderSiteFooter } from &#39;@scangov/site-footer&#39;;
+
+  let { columns = [] } = $props();
+&lt;/script&gt;
+
+{@html renderSiteFooter({ columns })}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-preact" aria-labelledby="tab-preact" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-site-footer-preact">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-site-footer-preact">import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/site-footer/site-footer.css&#39;;
+import { renderSiteFooter } from &#39;@scangov/site-footer&#39;;
+
+export function Footer({ columns }) {
+  return &lt;div dangerouslySetInnerHTML={{ __html: renderSiteFooter({ columns }) }} /&gt;;
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/site-footer/index.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-site-footer-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-site-footer-0">// Zero-JS site footer, CTA band, social/connect callout, related links callout,
+// and 404 page block renderers for @scangov/site-footer.
+// Unifies footer.html, cta.html, feedback.html, connect.html, related.html,
+// scangov.html, and 404.html.
+
+function esc(value) {
+  return String(value ?? &#39;&#39;)
+    .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+    .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+    .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+    .replace(/&quot;/g, &#39;&amp;quot;&#39;)
+    .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+}
+
+const HEART_SVG = `&lt;svg class=&quot;sg-footer-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; role=&quot;img&quot; aria-label=&quot;Heart&quot;&gt;&lt;path d=&quot;M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z&quot;/&gt;&lt;/svg&gt;`;
+const INFO_CIRCLE_SVG = `&lt;svg class=&quot;sg-callout-svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot;/&gt;&lt;line x1=&quot;12&quot; y1=&quot;16&quot; x2=&quot;12&quot; y2=&quot;12&quot;/&gt;&lt;line x1=&quot;12&quot; y1=&quot;8&quot; x2=&quot;12.01&quot; y2=&quot;8&quot;/&gt;&lt;/svg&gt;`;
+
+/**
+ * Render the multi-column ScanGov site footer (replaces footer.html).
+ * Uses native &lt;footer&gt; without redundant role=&quot;contentinfo&quot; so it acts as a
+ * top-level landmark when placed in &lt;body&gt; and stays valid inside &lt;section&gt; previews.
+ */
+export function renderSiteFooter({
+  columns = [],
+  orgName = &#39;ScanGov&#39;,
+  orgUrl = &#39;https://scangov.com&#39;,
+} = {}) {
+  const colsHtml = columns.length
+    ? `&lt;div class=&quot;sg-site-footer__grid&quot;&gt;`
+      + columns.map((col) =&gt; {
+          const items = (col.items || col || []).map((item) =&gt; (
+            `&lt;li&gt;&lt;a class=&quot;sg-site-footer__link&quot; href=&quot;${esc(item.url || item.href)}&quot;&gt;${esc(item.title || item.label)}&lt;/a&gt;&lt;/li&gt;`
+          )).join(&#39;&#39;);
+          const heading = col.heading ? `&lt;p class=&quot;sg-site-footer__heading&quot;&gt;${esc(col.heading)}&lt;/p&gt;` : &#39;&#39;;
+          return `&lt;div class=&quot;sg-site-footer__col&quot;&gt;${heading}&lt;ul class=&quot;sg-site-footer__list&quot;&gt;${items}&lt;/ul&gt;&lt;/div&gt;`;
+        }).join(&#39;&#39;)
+      + `&lt;/div&gt;`
+    : &#39;&#39;;
+
+  const credit = orgName
+    ? `&lt;div class=&quot;sg-site-footer__credit&quot;&gt;&lt;p&gt;Built with ${HEART_SVG} by &lt;a href=&quot;${esc(orgUrl)}&quot; rel=&quot;noopener noreferrer&quot;&gt;${esc(orgName)}&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;`
+    : &#39;&#39;;
+
+  return `&lt;footer class=&quot;sg-site-footer&quot;&gt;${colsHtml}${credit}&lt;/footer&gt;`;
+}
+
+/**
+ * Render the ScanGov call-to-action band (replaces cta.html and feedback.html).
+ * Pass `inline: true` for in-flow placement or previews; default fixed band
+ * auto-hides while the hero or footer is in view when client.js is loaded.
+ */
+export function renderCtaBand({
+  primaryHref = &#39;https://scangov.com/plans/&#39;,
+  primaryLabel = &#39;Get started&#39;,
+  secondaryHref = &#39;https://scangov.com/demo/&#39;,
+  secondaryLabel = &#39;Schedule demo&#39;,
+  ariaLabel = &#39;Get started and schedule a demo&#39;,
+  inline = false,
+} = {}) {
+  return `&lt;div class=&quot;sg-cta-band${inline ? &#39; sg-cta-band--inline&#39; : &#39;&#39;}&quot; data-sg-cta-band role=&quot;region&quot; aria-label=&quot;${esc(ariaLabel)}&quot;&gt;`
+    + `&lt;div class=&quot;sg-cta-band__inner&quot;&gt;`
+    + `&lt;a class=&quot;sg-cta-btn sg-cta-btn--primary&quot; href=&quot;${esc(primaryHref)}&quot;&gt;${esc(primaryLabel)}&lt;/a&gt;`
+    + (secondaryHref ? `&lt;a class=&quot;sg-cta-btn&quot; href=&quot;${esc(secondaryHref)}&quot;&gt;${esc(secondaryLabel)}&lt;/a&gt;` : &#39;&#39;)
+    + `&lt;/div&gt;`
+    + `&lt;/div&gt;`;
+}
+
+/**
+ * Render the &quot;Connect with ScanGov&quot; callout with role=&quot;note&quot; (replaces connect.html).
+ */
+export function renderConnectCallout({
+  heading = &#39;Connect with ScanGov&#39;,
+  headingLevel = 2,
+  ariaLabel = &#39;Social and community links&#39;,
+  links = [
+    { label: &#39;ScanGov plans&#39;, href: &#39;https://scangov.com/plans&#39; },
+    { label: &#39;GitHub&#39;, href: &#39;https://github.com/ScanGov&#39; },
+    { label: &#39;LinkedIn&#39;, href: &#39;https://www.linkedin.com/company/scangov/&#39; },
+    { label: &#39;RSS feed&#39;, href: &#39;/feed.xml&#39; },
+  ],
+} = {}) {
+  const h = Math.min(Math.max(Number(headingLevel) || 2, 2), 6);
+  const items = links.map((l) =&gt; `&lt;li&gt;&lt;a class=&quot;sg-connect-pill&quot; href=&quot;${esc(l.href)}&quot;&gt;${esc(l.label)}&lt;/a&gt;&lt;/li&gt;`).join(&#39;&#39;);
+  return `&lt;div class=&quot;sg-callout&quot; role=&quot;note&quot;&gt;`
+    + `&lt;h${h} class=&quot;sg-callout__title&quot;&gt;${esc(heading)}&lt;/h${h}&gt;`
+    + `&lt;nav aria-label=&quot;${esc(ariaLabel)}&quot;&gt;&lt;ul class=&quot;sg-connect-list&quot;&gt;${items}&lt;/ul&gt;&lt;/nav&gt;`
+    + `&lt;/div&gt;`;
+}
+
+/**
+ * Render a related standards/guides note box with role=&quot;note&quot; (replaces related.html &amp; scangov.html).
+ */
+export function renderRelatedCallout(items = [], { heading = &#39;Related resources&#39;, headingLevel = 2, description = &#39;&#39; } = {}) {
+  const h = Math.min(Math.max(Number(headingLevel) || 2, 2), 6);
+  const list = items.length
+    ? `&lt;ul class=&quot;sg-callout__list&quot;&gt;${items.map((it) =&gt; `&lt;li&gt;&lt;a href=&quot;${esc(it.href)}&quot;&gt;${esc(it.label)}&lt;/a&gt;${it.summary ? ` — ${esc(it.summary)}` : &#39;&#39;}&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ul&gt;`
+    : &#39;&#39;;
+  return `&lt;div class=&quot;sg-callout&quot; role=&quot;note&quot;&gt;`
+    + `&lt;h${h} class=&quot;sg-callout__title&quot;&gt;${esc(heading)}&lt;/h${h}&gt;`
+    + (description ? `&lt;p class=&quot;sg-callout__desc&quot;&gt;${esc(description)}&lt;/p&gt;` : &#39;&#39;)
+    + list
+    + `&lt;/div&gt;`;
+}
+
+/**
+ * Render the ScanGov 404 recovery block (replaces 404.html, matching page.find.failed).
+ */
+export function renderNotFoundBlock({
+  messageText = &quot;We can&#39;t find that page.&quot;,
+  links = [
+    { label: &#39;ScanGov&#39;, href: &#39;https://scangov.com&#39; },
+    { label: &#39;Project ScanGov&#39;, href: &#39;https://scangov.org&#39; },
+    { label: &#39;ScanGov Standards&#39;, href: &#39;https://standards.scangov.org&#39; },
+    { label: &#39;ScanGov Docs&#39;, href: &#39;https://docs.scangov.org&#39; },
+  ],
+} = {}) {
+  return `&lt;div class=&quot;sg-not-found&quot;&gt;`
+    + `&lt;div class=&quot;sg-not-found__notice&quot;&gt;&lt;span class=&quot;sg-not-found__badge&quot; aria-hidden=&quot;true&quot;&gt;${INFO_CIRCLE_SVG}&lt;/span&gt;&lt;span&gt;${esc(messageText)}&lt;/span&gt;&lt;/div&gt;`
+    + `&lt;p class=&quot;sg-not-found__intro&quot;&gt;These links may help:&lt;/p&gt;`
+    + `&lt;ul class=&quot;sg-not-found__list&quot;&gt;${links.map((l) =&gt; `&lt;li&gt;&lt;a href=&quot;${esc(l.href)}&quot;&gt;${esc(l.label)}&lt;/a&gt;&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ul&gt;`
+    + `&lt;/div&gt;`;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/site-footer/client.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-site-footer-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-site-footer-1">// Optional progressive enhancement for @scangov/site-footer:
+// Hides fixed [data-sg-cta-band] bars while the page hero or footer is visible.
+
+export function initCtaBandObserver(root = document) {
+  if (typeof IntersectionObserver === &#39;undefined&#39;) return;
+  for (const band of root.querySelectorAll(&#39;[data-sg-cta-band]:not(.sg-cta-band--inline)&#39;)) {
+    if (band.dataset.sgCtaReady === &#39;true&#39;) continue;
+    band.dataset.sgCtaReady = &#39;true&#39;;
+    const h1 = root.querySelector(&#39;h1&#39;);
+    const hero = h1 ? (h1.closest(&#39;.sg-page-hero, .sg-doc-hero&#39;) || h1) : null;
+    const footer = root.querySelector(&#39;footer&#39;);
+    const targets = [hero, footer].filter(Boolean);
+    if (!targets.length) continue;
+
+    const inView = new Map();
+    const observer = new IntersectionObserver((entries) =&gt; {
+      for (const entry of entries) {
+        inView.set(entry.target, entry.isIntersecting);
+      }
+      band.classList.toggle(&#39;is-hidden&#39;, [...inView.values()].some(Boolean));
+    });
+    for (const target of targets) observer.observe(target);
+  }
+}
+
+if (typeof document !== &#39;undefined&#39;) {
+  if (document.readyState === &#39;loading&#39;) {
+    document.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; initCtaBandObserver());
+  } else {
+    initCtaBandObserver();
+  }
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/site-footer/site-footer.css (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-site-footer-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-site-footer-2">/* @scangov/site-footer — Site footer, CTA band, role=&quot;note&quot; callouts, and 404 helper */
+
+.sg-site-footer {
+  border-top: 1px solid var(--sg-border);
+  padding-top: 2.25rem;
+  color: var(--sg-text-muted);
+  font-size: 0.875rem;
+}
+
+.sg-site-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1.5rem 2rem;
+  padding-bottom: 2rem;
+}
+
+.sg-site-footer__heading {
+  margin: 0 0 0.6rem;
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+  color: var(--sg-text);
+  font-size: 0.875rem;
+}
+
+.sg-site-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.sg-site-footer__link {
+  color: var(--sg-text-muted);
+  text-decoration: none;
+}
+
+.sg-site-footer__link:hover {
+  color: var(--sg-link);
+  text-decoration: underline;
+}
+
+.sg-site-footer__credit {
+  border-top: 1px solid var(--sg-border);
+  padding: 1.25rem 0 0.5rem;
+  text-align: center;
+}
+
+.sg-site-footer__credit p {
+  margin: 0;
+}
+
+.sg-footer-icon {
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.12em;
+  color: var(--sg-primary);
+}
+
+/* Scroll-aware or inline CTA band */
+.sg-cta-band {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--sg-border);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.sg-cta-band.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(100%);
+  pointer-events: none;
+}
+
+.sg-cta-band--inline {
+  position: static;
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+  background: var(--sg-bg-subtle);
+}
+
+.sg-cta-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.sg-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.35rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+}
+
+.sg-cta-btn:hover {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-cta-btn--primary {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+}
+
+.sg-cta-btn--primary:hover {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+  filter: brightness(1.12);
+}
+
+/* Connect &amp; related callouts (role=&quot;note&quot;) */
+.sg-callout {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--sg-border-strong);
+  border-radius: var(--sg-radius-lg);
+  background: var(--sg-bg-subtle);
+  color: var(--sg-text);
+}
+
+.sg-callout__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--sg-font-bold);
+  font-size: 1.15rem;
+}
+
+.sg-callout__desc {
+  margin: 0 0 0.75rem;
+  color: var(--sg-text-muted);
+  font-size: 0.925rem;
+}
+
+.sg-callout__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.sg-connect-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sg-connect-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.sg-connect-pill:hover {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+}
+
+/* 404 helper block */
+.sg-not-found {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.sg-not-found__notice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--sg-border-strong);
+  border-inline-start: 0.3rem solid var(--sg-primary);
+  border-radius: var(--sg-radius-lg);
+  background: var(--sg-bg-subtle);
+}
+
+.sg-not-found__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--sg-radius-sm);
+  background: var(--sg-primary);
+  color: var(--sg-primary-text);
+  flex: none;
+}
+
+.sg-callout-svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.sg-not-found__intro {
+  margin: 0;
+}
+
+.sg-not-found__list {
+  margin: 0;
+  padding-left: 1.35rem;
+  display: grid;
+  gap: 0.4rem;
+}
+</code></pre></div></div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Load tokens.css + site-footer.css (plus @scangov/site-footer/client when using the fixed scroll-aware CTA band).</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Replaces footer.html, cta.html, feedback.html, connect.html, related.html, scangov.html, and 404.html.</p></div></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/pr-169/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Site footer, CTA band, callouts, and 404 block"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Site footer, CTA band, callouts, and 404 block</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-site-footer, .sg-site-footer__link</code></th><td><code>--sg-border, --sg-text-muted, --sg-link, --sg-primary</code></td><td>Multi-column footer and centered organization credit line.</td></tr><tr><th scope="row"><code>.sg-cta-band, .sg-cta-btn</code></th><td><code>--sg-bg, --sg-text, --sg-primary, --sg-primary-text, --sg-shadow-sm</code></td><td>Fixed or inline CTA band; client.js hides the fixed band while hero or footer is on screen.</td></tr><tr><th scope="row"><code>.sg-callout, .sg-connect-pill</code></th><td><code>--sg-bg-subtle, --sg-border-strong, --sg-text</code></td><td>Static role=&quot;note&quot; callout boxes for community links and related standards.</td></tr><tr><th scope="row"><code>.sg-not-found</code></th><td><code>--sg-bg-subtle, --sg-primary, --sg-primary-text</code></td><td>Plain-language 404 notice matching page.find.failed.</td></tr></tbody></table></div></section>
+
+    <section class="sg-doc-section">
+      <h2 id="properties">Properties and options</h2>
+      <div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Properties and options for Site footer, CTA band, callouts, and 404 block">
+        <table class="sg-doc-table">
+          <caption class="sg-visually-hidden">Properties and options for Site footer, CTA band, callouts, and 404 block</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>columns</code></th><td><code>Array&lt;{heading?, items}&gt;</code></td><td><code>[]</code></td><td>Footer link columns passed to renderSiteFooter().</td></tr><tr><th scope="row"><code>orgName / orgUrl</code></th><td><code>string</code></td><td><code>&quot;ScanGov&quot;</code></td><td>Credit line organization name and URL.</td></tr><tr><th scope="row"><code>inline</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Renders renderCtaBand() in page flow instead of fixed to viewport bottom.</td></tr><tr><th scope="row"><code>links / items</code></th><td><code>Array&lt;{label, href}&gt;</code></td><td><code>[]</code></td><td>Links rendered inside connect, related, and 404 blocks.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#interactive-preview">Interactive preview</a></li><li><a href="#verification-and-install">Verification, install, and upgrade</a></li><li><a href="#usage-and-source">Usage and source code</a></li><li><a href="#bootstrap-usage">Using with and without Bootstrap</a></li><li><a href="#token-inheritance">Classes and design token inheritance</a></li><li><a href="#properties">Properties and options</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-169/assets/catalog.js" defer></script>
+  <script type="module" src="/components/pr-169/assets/packages/site-footer/client.js"></script>
+</body>
+</html>

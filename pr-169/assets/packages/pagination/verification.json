@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "sourceHash": "caff4fc3e45c8de9f2d5d0f407b54aac7f074b44e01c4d8b2170bd24a5026f1f",
+  "status": "passed",
+  "target": "/harness/pagination/",
+  "tool": "ramp-check",
+  "policy": "wcag22-aa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-27T20:00:21.512Z"
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "document-head",
+  "title": "Document head and skip link",
+  "category": "templates",
+  "delivery": "template",
+  "deliveryLabel": "Copyable <head> template + server helper",
+  "summary": "Immediate-render document <head> tags, canonicals, Open Graph previews, structured data, and theme sync script. Never wrapped in a custom element.",
+  "requiresClientJs": false,
+  "stylesheets": [],
+  "sourceFiles": ["head.njk", "head.html", "index.js"],
+  "classTokens": [
+    { "selector": "html[data-sg-theme][data-bs-theme]", "tokens": "Activates dark or light palette in tokens.css and Bootstrap 5 simultaneously", "notes": "Inline THEME_SYNC_SCRIPT runs synchronously in <head> before first paint so pages never flash the wrong theme." },
+    { "selector": "a.sg-skip-link", "tokens": "--sg-primary, --sg-primary-text, --sg-radius", "notes": "Replaces Bootstrap's .visually-hidden-focusable skip link when Bootstrap is not loaded." }
+  ],
+  "bootstrapUsage": {
+    "withoutBootstrap": "Pass stylesheets: ['/css/tokens.css'] to renderDocumentHead(...) and place <a class=\"sg-skip-link\" href=\"#main-content\"> as the first child of <body>.",
+    "withBootstrap": "Pass stylesheets: ['/css/bootstrap.min.css', '/css/scangov.css', '/css/tokens.css', '/css/bootstrap-bridge.css']; THEME_SYNC_SCRIPT sets both data-sg-theme and data-bs-theme."
+  },
+  "props": [
+    { "name": "siteTitle", "type": "string", "default": "\"ScanGov\"", "description": "Site name used in <title>, og:site_name, and Organization structured data." },
+    { "name": "siteUrl", "type": "string", "default": "\"https://scangov.com\"", "description": "Canonical origin without a trailing slash." },
+    { "name": "pageUrl", "type": "string", "default": "\"/\"", "description": "Current page path starting with /." },
+    { "name": "title", "type": "string", "default": "\"\"", "description": "Sentence-case page title." },
+    { "name": "description", "type": "string", "default": "\"\"", "description": "Meta and Open Graph description." },
+    { "name": "stylesheets", "type": "Array<string>", "default": "[\"/css/tokens.css\"]", "description": "Stylesheet links emitted in <head> before the synchronous theme script." },
+    { "name": "schema", "type": "object | null", "default": "Organization object", "description": "Custom structured data object for dataset, docs, or standards pages." }
+  ],
+  "examples": {
+    "html": "<!-- Paste directly into static HTML (see head.html in Source tab for full boilerplate) -->\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"color-scheme\" content=\"dark light\">\n  <link rel=\"canonical\" href=\"https://scangov.org/rankings/\">\n  <title>Rankings - Project ScanGov</title>\n  <link rel=\"stylesheet\" href=\"/css/tokens.css\">\n</head>\n<body>\n  <a class=\"sg-skip-link\" href=\"#main-content\">Skip to main content</a>",
+    "eleventy": "// Option 1: Register renderDocumentHead in eleventy.config.js (eliminates drifted header.html copies):\nimport { renderDocumentHead } from '@scangov/document-head';\neleventyConfig.addShortcode('sgHead', renderDocumentHead);\n\n// In _includes/layouts/base.njk:\n// <head>{% sgHead { siteTitle: site.title, siteUrl: site.url, pageUrl: page.url, title: title, description: description } %}</head>\n\n// Option 2: Copy or include packages/document-head/head.njk directly.",
+    "vue": "<!-- Nuxt / Vue server head config using @unhead/vue or useHead -->\n<script setup>\nconst props = defineProps({ title: String, description: String, canonical: String });\nuseHead({\n  title: props.title ? `${props.title} - ScanGov` : 'ScanGov',\n  link: [{ rel: 'canonical', href: props.canonical }],\n  meta: [\n    { name: 'color-scheme', content: 'dark light' },\n    { name: 'description', content: props.description },\n    { property: 'og:title', content: props.title }\n  ]\n});\n</script>",
+    "svelte": "<script>\n  let { title = '', description = '', canonical = 'https://scangov.com/' } = $props();\n</script>\n\n<svelte:head>\n  <meta name=\"color-scheme\" content=\"dark light\" />\n  <title>{title ? `${title} - ScanGov` : 'ScanGov'}</title>\n  {#if description}<meta name=\"description\" content={description} />{/if}\n  <link rel=\"canonical\" href={canonical} />\n  <meta property=\"og:url\" content={canonical} />\n</svelte:head>",
+    "preact": "// Server-rendered layout shell (for example in Node or Architect with preact-render-to-string)\nimport { renderDocumentHead } from '@scangov/document-head';\n\nexport function renderPageShell({ meta, bodyHtml }) {\n  return `<!doctype html><html lang=\"en\" dir=\"ltr\"><head>${renderDocumentHead(meta)}</head>` +\n    `<body><a class=\"sg-skip-link\" href=\"#main-content\">Skip to main content</a>` +\n    `<main id=\"main-content\" tabindex=\"-1\">${bodyHtml}</main></body></html>`;\n}"
+  },
+  "screenReader": {
+    "validatedVersion": null,
+    "reviewedAt": null,
+    "reviewer": "",
+    "assistiveTech": "",
+    "notes": ""
+  }
+}
