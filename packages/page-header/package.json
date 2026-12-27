@@ -1,0 +1,24 @@
+{
+  "name": "@scangov/page-header",
+  "version": "0.1.0",
+  "description": "Zero-JS page hero band, domain scan metadata row, info icon link, topic badges, and resource link cards.",
+  "type": "module",
+  "main": "./index.js",
+  "style": "./page-header.css",
+  "exports": {
+    ".": "./index.js",
+    "./page-header.css": "./page-header.css",
+    "./page-header.njk": "./page-header.njk"
+  },
+  "files": [
+    "index.js",
+    "page-header.css",
+    "page-header.njk",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

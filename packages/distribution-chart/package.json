@@ -1,0 +1,24 @@
+{
+  "name": "@scangov/distribution-chart",
+  "version": "0.1.0",
+  "description": "Zero-JS 10-point score histogram and Silverman KDE Gaussian smoothed area distribution chart with data table twin.",
+  "type": "module",
+  "main": "./index.js",
+  "style": "./distribution-chart.css",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./distribution-chart.css": "./distribution-chart.css"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "distribution-chart.css",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

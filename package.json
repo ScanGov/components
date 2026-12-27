@@ -4,8 +4,13 @@
   "description": "Shared Eleventy templates and includes used across ScanGov sites.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/*.test.mjs",
     "serve": "http-server . -p 8080 -c-1 -o",
+    "catalog:build": "node scripts/build-catalog.mjs",
+    "catalog:serve": "node scripts/build-catalog.mjs && http-server dist -p 8081 -c-1",
+    "pack:component": "node scripts/pack-component.mjs",
+    "verify:a11y": "node scripts/verify-a11y.mjs",
+    "record:sr": "node scripts/record-sr-review.mjs",
     "build:messages": "node scripts/build-messages.js",
     "check:messages": "node scripts/build-messages.js --check",
     "lint:messages": "node content-lint/check-messages.js"

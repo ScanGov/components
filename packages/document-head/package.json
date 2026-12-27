@@ -1,0 +1,23 @@
+{
+  "name": "@scangov/document-head",
+  "version": "0.1.0",
+  "description": "Immediate-render document <head> metadata, canonicals, Open Graph, JSON-LD, and zero-flash theme sync script as a JS helper and copyable templates.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./head.njk": "./head.njk",
+    "./head.html": "./head.html"
+  },
+  "files": [
+    "index.js",
+    "head.njk",
+    "head.html",
+    "component.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ScanGov/components.git",
+    "directory": "packages/document-head"
+  },
+  "license": "ISC"
+}

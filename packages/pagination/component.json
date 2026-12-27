@@ -1,0 +1,41 @@
+{
+  "slug": "pagination",
+  "title": "Windowed pagination and filter pills",
+  "category": "ui",
+  "delivery": "template",
+  "deliveryLabel": "Zero-JS HTML renderers (static links or client buttons)",
+  "summary": "Windowed pagination with ellipses and page count summary for multi-page rankings, plus ScanGov topic filter pills and folder-style switcher tabs.",
+  "requiresClientJs": false,
+  "stylesheets": ["pagination.css"],
+  "sourceFiles": ["index.js", "pagination.css"],
+  "classTokens": [
+    { "selector": ".sg-pagination, .sg-page-link", "tokens": "--sg-bg, --sg-text, --sg-border-strong, --sg-primary, --sg-primary-text", "notes": "Tabular-numeral page links and buttons; active item switches to dark ink fill in light mode." },
+    { "selector": ".sg-page-ellipsis, .sg-pagination-summary", "tokens": "--sg-text-muted, --sg-border", "notes": "Gap indicator and Page X of Y footer." },
+    { "selector": ".sg-filter-pills, .sg-filter-pill", "tokens": "--sg-bg, --sg-text, --sg-border-strong, --sg-shadow-sm, --sg-font-mono", "notes": "Topic filter pills and folder-style tabs used on standards and rankings switchers." }
+  ],
+  "bootstrapUsage": {
+    "withoutBootstrap": "Load tokens.css + pagination.css. Works in static HTML (`mode: \"link\"`) and client tables (`mode: \"button\"`).",
+    "withBootstrap": "Replaces pagination.html, pagination.mjs, and filter-pill.html without leaking Bootstrap .page-link overrides."
+  },
+  "props": [
+    { "name": "currentPage", "type": "number", "default": "1", "description": "1-based active page number." },
+    { "name": "totalPages", "type": "number", "default": "1", "description": "Total page count; returns empty string when 1 or less." },
+    { "name": "mode", "type": "\"link\" | \"button\"", "default": "\"link\"", "description": "Emits <a href> links for static builds or <button data-page> controls for interactive views." },
+    { "name": "windowRadius", "type": "number", "default": "2", "description": "Pages shown on each side of currentPage before collapsing into ellipses." },
+    { "name": "variant", "type": "\"pills\" | \"tabs\"", "default": "\"pills\"", "description": "Visual treatment for renderFilterPills()." }
+  ],
+  "examples": {
+    "html": "<link rel=\"stylesheet\" href=\"/css/tokens.css\">\n<link rel=\"stylesheet\" href=\"/css/pagination.css\">\n\n<div class=\"sg-pagination-wrap\">\n  <nav aria-label=\"Page navigation\">\n    <ul class=\"sg-pagination\">\n      <li class=\"sg-page-item\"><a class=\"sg-page-link\" href=\"/rankings/counties/4/\">Previous</a></li>\n      <li class=\"sg-page-item\"><a class=\"sg-page-link\" href=\"/rankings/counties/\">1</a></li>\n      <li class=\"sg-page-item\"><span class=\"sg-page-ellipsis\" aria-hidden=\"true\">…</span></li>\n      <li class=\"sg-page-item\"><a class=\"sg-page-link is-active\" href=\"/rankings/counties/5/\" aria-current=\"page\">5</a></li>\n      <li class=\"sg-page-item\"><a class=\"sg-page-link\" href=\"/rankings/counties/6/\">Next</a></li>\n    </ul>\n  </nav>\n  <p class=\"sg-pagination-summary\">Page 5 of 29</p>\n</div>",
+    "eleventy": "// eleventy.config.js\nimport { renderPagination, renderFilterPills } from '@scangov/pagination';\n\neleventyConfig.addShortcode('sgPagination', renderPagination);\neleventyConfig.addShortcode('sgFilterPills', renderFilterPills);",
+    "vue": "<script setup>\nimport '@scangov/tokens/tokens.css';\nimport '@scangov/pagination/pagination.css';\nimport { renderPagination } from '@scangov/pagination';\n\ndefineProps({ page: Number, totalPages: Number });\ndefineEmits(['change']);\n</script>\n\n<template>\n  <div\n    @click=\"$event.target.closest('[data-page]') && $emit('change', Number($event.target.closest('[data-page]').dataset.page))\"\n    v-html=\"renderPagination({ currentPage: page, totalPages, mode: 'button' })\"\n  />\n</template>",
+    "svelte": "<script>\n  import '@scangov/tokens/tokens.css';\n  import '@scangov/pagination/pagination.css';\n  import { renderPagination } from '@scangov/pagination';\n\n  let { page = 1, totalPages = 10, onPageChange } = $props();\n</script>\n\n<div onclick={(e) => { const b = e.target.closest('[data-page]'); if (b) onPageChange?.(Number(b.dataset.page)); }}>\n  {@html renderPagination({ currentPage: page, totalPages, mode: 'button' })}\n</div>",
+    "preact": "import '@scangov/tokens/tokens.css';\nimport '@scangov/pagination/pagination.css';\nimport { renderPagination } from '@scangov/pagination';\n\nexport function Pager({ page, totalPages, onPageChange }) {\n  return (\n    <div\n      onClick={(e) => {\n        const btn = e.target.closest('[data-page]');\n        if (btn && onPageChange) onPageChange(Number(btn.dataset.page));\n      }}\n      dangerouslySetInnerHTML={{ __html: renderPagination({ currentPage: page, totalPages, mode: 'button' }) }}\n    />\n  );\n}"
+  },
+  "screenReader": {
+    "validatedVersion": null,
+    "reviewedAt": null,
+    "reviewer": "",
+    "assistiveTech": "",
+    "notes": ""
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "sourceHash": "640f8c7342680a1fb1f8d8e559fde3f4eccc40b9469458d2663031a701b58e7e",
+  "status": "passed",
+  "target": "/harness/grade-card/",
+  "tool": "ramp-check",
+  "policy": "wcag22-aa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-27T20:00:21.512Z"
+}

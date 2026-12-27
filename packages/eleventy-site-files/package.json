@@ -1,0 +1,27 @@
+{
+  "name": "@scangov/eleventy-site-files",
+  "version": "0.1.0",
+  "description": "Shared 11ty templates for robots.txt, sitemap.xml, and security.txt across ScanGov Eleventy properties.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./robots.njk": "./robots.njk",
+    "./sitemap.njk": "./sitemap.njk",
+    "./security.njk": "./security.njk",
+    "./security-root.njk": "./security-root.njk"
+  },
+  "files": [
+    "index.js",
+    "robots.njk",
+    "sitemap.njk",
+    "security.njk",
+    "security-root.njk",
+    "component.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ScanGov/components.git",
+    "directory": "packages/eleventy-site-files"
+  },
+  "license": "ISC"
+}

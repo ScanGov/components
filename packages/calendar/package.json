@@ -1,0 +1,27 @@
+{
+  "name": "@scangov/calendar",
+  "version": "0.1.0",
+  "description": "Accessible pre-rendered event list with progressive-enhancement month grid, category filtering, and iCalendar/RSS helpers.",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./client.js"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./calendar.css": "./calendar.css"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "calendar.css",
+    "component.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ScanGov/components.git",
+    "directory": "packages/calendar"
+  },
+  "license": "ISC"
+}

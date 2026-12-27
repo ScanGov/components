@@ -1,0 +1,24 @@
+{
+  "name": "@scangov/site-search",
+  "version": "0.1.0",
+  "description": "Accessible search form renderer and zero-server <sg-search> JSON index search element.",
+  "type": "module",
+  "main": "./index.js",
+  "style": "./site-search.css",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./site-search.css": "./site-search.css"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "site-search.css",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@scangov/tokens",
+  "version": "0.1.0",
+  "description": "ScanGov CSS custom properties, WCAG 2.2 AA status colors, data visualization ramps, and theme helpers.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./tokens-data": "./tokens-data.js",
+    "./tokens.css": "./tokens.css",
+    "./bootstrap-bridge.css": "./bootstrap-bridge.css"
+  },
+  "files": [
+    "index.js",
+    "tokens-data.js",
+    "tokens.css",
+    "bootstrap-bridge.css",
+    "component.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ScanGov/components.git",
+    "directory": "packages/tokens"
+  },
+  "license": "ISC"
+}

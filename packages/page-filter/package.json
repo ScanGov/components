@@ -1,0 +1,24 @@
+{
+  "name": "@scangov/page-filter",
+  "version": "0.1.0",
+  "description": "Progressive-enhancement <sg-filter> box and HTML list renderer for filtering long lists and collapsible sections.",
+  "type": "module",
+  "main": "./index.js",
+  "style": "./page-filter.css",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./page-filter.css": "./page-filter.css"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "page-filter.css",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}
