@@ -1,0 +1,24 @@
+{
+  "name": "@scangov/choropleth-map",
+  "version": "0.1.0",
+  "description": "Zero-JS inline SVG choropleth and dot map renderer (categorical grade + 45-degree partial hatch or sequential oklab ramp) with <details> data table twin.",
+  "type": "module",
+  "main": "./index.js",
+  "style": "./choropleth-map.css",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./choropleth-map.css": "./choropleth-map.css"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "choropleth-map.css",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

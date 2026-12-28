@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "sourceHash": "0c482872c8eccc35c63ff376bea40eed414136ad61004d73753e7ca0e7bf81bc",
+  "status": "passed",
+  "target": "/harness/bar-chart/",
+  "tool": "ramp-check",
+  "policy": "wcag22-aa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-27T20:00:21.512Z"
+}

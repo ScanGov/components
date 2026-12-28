@@ -1,0 +1,24 @@
+{
+  "name": "@scangov/nav-menu",
+  "version": "0.1.0",
+  "description": "ScanGov site header, cross-property tab strip, borderless sidenav, table-of-contents rail, and <sg-nav> enhancement.",
+  "type": "module",
+  "main": "./index.js",
+  "style": "./nav-menu.css",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./nav-menu.css": "./nav-menu.css"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "nav-menu.css",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

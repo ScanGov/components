@@ -1,0 +1,21 @@
+{
+  "name": "@scangov/eleventy-layouts",
+  "version": "0.1.0",
+  "description": "Eleventy Nunjucks documentation and 404 layout shells plus Schema.org BreadcrumbList and Article JSON-LD helpers.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./docs.njk": "./docs.njk",
+    "./404.njk": "./404.njk",
+    "./schema-docs.njk": "./schema-docs.njk"
+  },
+  "files": [
+    "index.js",
+    "docs.njk",
+    "404.njk",
+    "schema-docs.njk",
+    "component.json"
+  ],
+  "license": "SEE LICENSE IN LICENSE"
+}

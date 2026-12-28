@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "sourceHash": "b811539f2c1f612081878f782ef1418b4b7fed4bcf0dca69ad6512e7f8285e8e",
+  "status": "passed",
+  "target": "/harness/tokens/",
+  "tool": "ramp-check",
+  "policy": "wcag22-aa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-27T20:00:21.512Z"
+}

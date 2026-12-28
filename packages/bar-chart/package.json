@@ -1,0 +1,27 @@
+{
+  "name": "@scangov/bar-chart",
+  "version": "0.1.0",
+  "description": "Zero-JS pre-rendered bar, benchmark bar, and stacked bar charts with native details data table twin and optional client custom element.",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./client.js"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./bar-chart.css": "./bar-chart.css"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "bar-chart.css",
+    "component.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ScanGov/components.git",
+    "directory": "packages/bar-chart"
+  },
+  "license": "ISC"
+}

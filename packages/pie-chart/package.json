@@ -1,0 +1,24 @@
+{
+  "name": "@scangov/pie-chart",
+  "version": "0.1.0",
+  "description": "Zero-JS part-to-whole inline SVG pie chart with status or oklab sequential fills, swatch legend, and <details> data table twin.",
+  "type": "module",
+  "main": "./index.js",
+  "style": "./pie-chart.css",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./pie-chart.css": "./pie-chart.css"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "pie-chart.css",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

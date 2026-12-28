@@ -1,0 +1,24 @@
+{
+  "name": "@scangov/breadcrumbs",
+  "version": "0.1.0",
+  "description": "Zero-JS breadcrumb and scanned-domain profile breadcrumb renderers and copyable templates.",
+  "type": "module",
+  "main": "./index.js",
+  "style": "./breadcrumbs.css",
+  "exports": {
+    ".": "./index.js",
+    "./breadcrumbs.css": "./breadcrumbs.css",
+    "./breadcrumbs.njk": "./breadcrumbs.njk"
+  },
+  "files": [
+    "index.js",
+    "breadcrumbs.css",
+    "breadcrumbs.njk",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

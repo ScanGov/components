@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "sourceHash": "76ec0398f907b90fbc0945402fbd31eaca90f1e786a0264fdb93eb0f9a5e216b",
+  "status": "passed",
+  "target": "/harness/calendar/",
+  "tool": "ramp-check",
+  "policy": "wcag22-aa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-27T20:00:21.512Z"
+}

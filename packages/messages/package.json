@@ -1,0 +1,28 @@
+{
+  "name": "@scangov/messages",
+  "version": "0.1.0",
+  "description": "ScanGov plain-language message catalog, inline status/scan-state alerts, native confirm <dialog>, toasts, and accessible form field errors.",
+  "type": "module",
+  "main": "./index.js",
+  "style": "./messages.css",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./catalog": "./catalog-data.js",
+    "./messages.json": "./messages.json",
+    "./messages.css": "./messages.css"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "catalog-data.js",
+    "messages.json",
+    "messages.css",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

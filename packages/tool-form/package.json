@@ -1,0 +1,24 @@
+{
+  "name": "@scangov/tool-form",
+  "version": "0.1.0",
+  "description": "Accessible single-field ScanGov scanner and tool form renderer and copyable Nunjucks template.",
+  "type": "module",
+  "main": "./index.js",
+  "style": "./tool-form.css",
+  "exports": {
+    ".": "./index.js",
+    "./tool-form.css": "./tool-form.css",
+    "./tool-form.njk": "./tool-form.njk"
+  },
+  "files": [
+    "index.js",
+    "tool-form.css",
+    "tool-form.njk",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

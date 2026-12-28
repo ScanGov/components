@@ -1,0 +1,316 @@
+name: Deploy catalog to GitHub Pages
+
+# Publishes the browsable ScanGov component catalog to the `gh-pages` branch:
+#   - Pushes to `main` (or manual workflow_dispatch on `main`) publish to the
+#     root of `gh-pages` while preserving active `pr-<number>/` preview folders
+#     and any `CNAME` custom domain file.
+#   - Same-repo pull requests publish an isolated preview to `pr-<number>/` on
+#     `gh-pages` and post/update a sticky preview link comment on the PR.
+#   - Closing or merging a pull request removes `pr-<number>/` from `gh-pages`.
+#
+# One-time repository setting:
+#   GitHub -> Settings -> Pages -> Build and deployment ->
+#   Source: "Deploy from a branch" -> Branch: `gh-pages` / `/ (root)`
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - closed
+  workflow_dispatch:
+
+jobs:
+  verify:
+    if: github.event_name != 'pull_request' || github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: verify-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: Run unit tests and message checks
+        run: |
+          node --test test/*.test.mjs
+          node scripts/build-messages.js --check
+          node content-lint/check-messages.js
+
+      - name: Verify catalog build
+        run: node scripts/build-catalog.mjs
+
+  deploy-main:
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: Prepare gh-pages worktree and detect URL prefix
+        id: prep
+        run: |
+          WT="${RUNNER_TEMP}/gh-pages-tree"
+          rm -rf "${WT}"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch --no-tags --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+            git worktree add --detach "${WT}" refs/remotes/origin/gh-pages
+          else
+            git worktree add --detach "${WT}"
+            git -C "${WT}" checkout --orphan gh-pages
+            git -C "${WT}" rm -rf . >/dev/null 2>&1 || true
+            find "${WT}" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+            touch "${WT}/.nojekyll"
+          fi
+
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          OWNER_LOWER="$(printf '%s' "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          if [ -f "${WT}/CNAME" ] && [ -s "${WT}/CNAME" ]; then
+            DOMAIN="$(head -n 1 "${WT}/CNAME" | tr -d '[:space:]')"
+            PREFIX="/"
+            SITE_URL="https://${DOMAIN}/"
+          else
+            PREFIX="/${REPO_NAME}/"
+            SITE_URL="https://${OWNER_LOWER}.github.io/${REPO_NAME}/"
+          fi
+
+          echo "worktree=${WT}" >> "${GITHUB_OUTPUT}"
+          echo "prefix=${PREFIX}" >> "${GITHUB_OUTPUT}"
+          echo "site_url=${SITE_URL}" >> "${GITHUB_OUTPUT}"
+
+      - name: Build catalog for main site
+        env:
+          CATALOG_PATH_PREFIX: "${{ steps.prep.outputs.prefix }}"
+        run: node scripts/build-catalog.mjs
+
+      - name: Publish main catalog to gh-pages (preserving pr-* previews and CNAME)
+        env:
+          WT: "${{ steps.prep.outputs.worktree }}"
+        run: |
+          find "${WT}" -mindepth 1 -maxdepth 1 \
+            ! -name '.git' \
+            ! -name 'CNAME' \
+            ! -name 'pr-*' \
+            -exec rm -rf {} +
+          cp -a dist/. "${WT}/"
+          touch "${WT}/.nojekyll"
+
+          git -C "${WT}" config user.name "github-actions[bot]"
+          git -C "${WT}" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "${WT}" add -A
+          if ! git -C "${WT}" diff --cached --quiet; then
+            git -C "${WT}" commit -m "Deploy component catalog from ${GITHUB_SHA::7}"
+            git -C "${WT}" push origin HEAD:refs/heads/gh-pages
+          else
+            echo "No changes to publish on gh-pages."
+          fi
+
+  deploy-pr-preview:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    needs: verify
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: Prepare gh-pages worktree and compute PR preview URL
+        id: prep
+        env:
+          PR_NUMBER: "${{ github.event.pull_request.number }}"
+        run: |
+          WT="${RUNNER_TEMP}/gh-pages-tree"
+          rm -rf "${WT}"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch --no-tags --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+            git worktree add --detach "${WT}" refs/remotes/origin/gh-pages
+            CREATED_BRANCH="false"
+          else
+            git worktree add --detach "${WT}"
+            git -C "${WT}" checkout --orphan gh-pages
+            git -C "${WT}" rm -rf . >/dev/null 2>&1 || true
+            find "${WT}" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+            touch "${WT}/.nojekyll"
+            CREATED_BRANCH="true"
+          fi
+
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          OWNER_LOWER="$(printf '%s' "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          if [ -f "${WT}/CNAME" ] && [ -s "${WT}/CNAME" ]; then
+            DOMAIN="$(head -n 1 "${WT}/CNAME" | tr -d '[:space:]')"
+            PREFIX="/pr-${PR_NUMBER}/"
+            PREVIEW_URL="https://${DOMAIN}/pr-${PR_NUMBER}/"
+          else
+            PREFIX="/${REPO_NAME}/pr-${PR_NUMBER}/"
+            PREVIEW_URL="https://${OWNER_LOWER}.github.io/${REPO_NAME}/pr-${PR_NUMBER}/"
+          fi
+
+          echo "worktree=${WT}" >> "${GITHUB_OUTPUT}"
+          echo "prefix=${PREFIX}" >> "${GITHUB_OUTPUT}"
+          echo "preview_url=${PREVIEW_URL}" >> "${GITHUB_OUTPUT}"
+          echo "created_branch=${CREATED_BRANCH}" >> "${GITHUB_OUTPUT}"
+
+      - name: Build catalog for PR preview path
+        env:
+          CATALOG_PATH_PREFIX: "${{ steps.prep.outputs.prefix }}"
+        run: node scripts/build-catalog.mjs
+
+      - name: Publish pr-${{ github.event.pull_request.number }} preview to gh-pages
+        env:
+          WT: "${{ steps.prep.outputs.worktree }}"
+          PR_NUMBER: "${{ github.event.pull_request.number }}"
+          HEAD_SHA: "${{ github.event.pull_request.head.sha }}"
+        run: |
+          rm -rf "${WT}/pr-${PR_NUMBER}"
+          mkdir -p "${WT}/pr-${PR_NUMBER}"
+          cp -a dist/. "${WT}/pr-${PR_NUMBER}/"
+          touch "${WT}/.nojekyll"
+
+          git -C "${WT}" config user.name "github-actions[bot]"
+          git -C "${WT}" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "${WT}" add -A
+          if ! git -C "${WT}" diff --cached --quiet; then
+            git -C "${WT}" commit -m "Deploy preview for PR #${PR_NUMBER} (${HEAD_SHA::7})"
+            git -C "${WT}" push origin HEAD:refs/heads/gh-pages
+          else
+            echo "PR #${PR_NUMBER} preview is already up to date."
+          fi
+
+      - name: Post or update PR preview link comment
+        uses: actions/github-script@v7
+        env:
+          PREVIEW_URL: "${{ steps.prep.outputs.preview_url }}"
+          CREATED_BRANCH: "${{ steps.prep.outputs.created_branch }}"
+          HEAD_SHA: "${{ github.event.pull_request.head.sha }}"
+        with:
+          script: |
+            const marker = '<!-- scangov-catalog-pr-preview -->';
+            const prNumber = context.payload.pull_request.number;
+            const shortSha = (process.env.HEAD_SHA || '').slice(0, 7);
+            const previewUrl = process.env.PREVIEW_URL;
+            const firstRunNote = process.env.CREATED_BRANCH === 'true'
+              ? '\n\n> First-time setup check: make sure **Settings → Pages → Build and deployment** is set to **Deploy from a branch** → **`gh-pages`** (`/ (root)`).'
+              : '';
+            const body = [
+              marker,
+              `### Component catalog preview`,
+              `Browsable preview for PR #${prNumber} (\`${shortSha}\`): **${previewUrl}**`,
+              `(GitHub Pages usually takes 30–60 seconds to finish publishing after this comment updates.)${firstRunNote}`,
+            ].join('\n\n');
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: prNumber,
+            });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: prNumber,
+                body,
+              });
+            }
+
+  cleanup-pr-preview:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Remove pr-${{ github.event.pull_request.number }} directory from gh-pages
+        id: clean
+        env:
+          PR_NUMBER: "${{ github.event.pull_request.number }}"
+        run: |
+          if ! git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            echo "removed=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          WT="${RUNNER_TEMP}/gh-pages-tree"
+          rm -rf "${WT}"
+          git fetch --no-tags --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+          git worktree add --detach "${WT}" refs/remotes/origin/gh-pages
+
+          if [ -d "${WT}/pr-${PR_NUMBER}" ]; then
+            rm -rf "${WT}/pr-${PR_NUMBER}"
+            git -C "${WT}" config user.name "github-actions[bot]"
+            git -C "${WT}" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git -C "${WT}" add -A
+            git -C "${WT}" commit -m "Remove preview for closed PR #${PR_NUMBER}"
+            git -C "${WT}" push origin HEAD:refs/heads/gh-pages
+            echo "removed=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "removed=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Mark PR preview comment as cleaned up
+        if: steps.clean.outputs.removed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const marker = '<!-- scangov-catalog-pr-preview -->';
+            const prNumber = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: prNumber,
+            });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body: `${marker}\n\n### Component catalog preview\n\nPreview for PR #${prNumber} was cleaned up when the pull request closed.`,
+              });
+            }

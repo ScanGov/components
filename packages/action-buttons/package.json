@@ -1,0 +1,24 @@
+{
+  "name": "@scangov/action-buttons",
+  "version": "0.1.0",
+  "description": "ScanGov document and page action toolbar (Edit, Copy link, Copy, Download HTML/JSON/Markdown/Text/DOCX, Print, Reset) with zero Bootstrap JS.",
+  "type": "module",
+  "main": "./index.js",
+  "style": "./action-buttons.css",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./action-buttons.css": "./action-buttons.css"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "action-buttons.css",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

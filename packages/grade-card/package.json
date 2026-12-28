@@ -1,0 +1,26 @@
+{
+  "name": "@scangov/grade-card",
+  "version": "0.1.0",
+  "description": "Zero-JS pre-rendered scorecard and headline stat card with WCAG 2.2 AA status colors.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./grade-card.css": "./grade-card.css",
+    "./grade-card.njk": "./grade-card.njk"
+  },
+  "files": [
+    "index.js",
+    "grade-card.css",
+    "grade-card.njk",
+    "component.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ScanGov/components.git",
+    "directory": "packages/grade-card"
+  },
+  "license": "ISC"
+}
