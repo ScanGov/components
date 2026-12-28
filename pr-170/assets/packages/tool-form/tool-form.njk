@@ -1,0 +1,20 @@
+{# Copyable 11ty / Nunjucks template for @scangov/tool-form #}
+<form class="sg-tool-form" id="{{ toolFormId }}"{% if toolFormAction %} action="{{ toolFormAction }}"{% endif %}>
+  <div class="sg-tool-form__field">
+    <label class="sg-tool-form__label" for="{{ toolFieldName or 'site' }}">
+      {{ toolFieldLabel }} <span class="sg-tool-form__req" aria-hidden="true">*</span>
+    </label>
+    <input
+      type="text"
+      class="sg-tool-form__input"
+      name="{{ toolFieldName or 'site' }}"
+      id="{{ toolFieldName or 'site' }}"
+      placeholder="{{ toolPlaceholder }}"
+      required>
+  </div>
+  {% if toolFormExtra %}<div class="sg-tool-form__extra">{{ toolFormExtra | safe }}</div>{% endif %}
+  <div class="sg-tool-form__actions">
+    <button type="submit" class="sg-tool-btn sg-tool-btn--primary" id="submitbutton">{{ toolButtonLabel }}</button>
+    <button type="reset" class="sg-tool-btn" id="resetbutton">Reset</button>
+  </div>
+</form>
