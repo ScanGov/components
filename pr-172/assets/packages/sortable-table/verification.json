@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "sourceHash": "7e94a004e1f6a2a23b612daf94c44550d18aa0a7956c5c5094611014e87946e3",
+  "status": "passed",
+  "target": "/harness/sortable-table/",
+  "tool": "ramp-check",
+  "policy": "wcag22-aa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-28T16:35:15.576Z"
+}

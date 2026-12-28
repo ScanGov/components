@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Install and upgrade - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-172/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-172/assets/catalog.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-172/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-172/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-172/">Components</a></li>
+          <li><a href="/components/pr-172/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-172/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-172/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-172/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-172/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <h1>Install and upgrade components</h1>
+    <p class="sg-doc-lead">
+      Each component is versioned and packed independently as a tarball attached to a GitHub Release on
+      <code>ScanGov/components</code>. Other ScanGov repositories install exact versions with plain
+      <code>npm</code> and need no npm registry account or authentication token.
+    </p>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-172/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/guides/install-and-upgrade/" aria-current="page"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-172/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-172/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/nav-menu/"><span>Site header, sidenav, and table of contents</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-172/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-172/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-172/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-172/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="install-repo">Install a component in a ScanGov repository</h2>
+      <p class="sg-doc-note">
+        Add <code>@scangov/tokens</code> and the component tarball addresses you need to the consuming repository's
+        <code>package.json</code>, then run <code>npm install</code>. Standard <code>package-lock.json</code>
+        records a cryptographic integrity hash for each tarball.
+      </p>
+      <div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">package.json (all currently available packages)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="guide-install-json">Copy</button></div><pre class="sg-doc-code" tabindex="0"><code id="guide-install-json">{
+  &quot;dependencies&quot;: {
+    &quot;@scangov/action-buttons&quot;: &quot;https://github.com/ScanGov/components/releases/download/action-buttons-v0.1.0/scangov-action-buttons-0.1.0.tgz&quot;,
+    &quot;@scangov/bar-chart&quot;: &quot;https://github.com/ScanGov/components/releases/download/bar-chart-v0.1.0/scangov-bar-chart-0.1.0.tgz&quot;,
+    &quot;@scangov/breadcrumbs&quot;: &quot;https://github.com/ScanGov/components/releases/download/breadcrumbs-v0.1.0/scangov-breadcrumbs-0.1.0.tgz&quot;,
+    &quot;@scangov/calendar&quot;: &quot;https://github.com/ScanGov/components/releases/download/calendar-v0.1.0/scangov-calendar-0.1.0.tgz&quot;,
+    &quot;@scangov/choropleth-map&quot;: &quot;https://github.com/ScanGov/components/releases/download/choropleth-map-v0.1.0/scangov-choropleth-map-0.1.0.tgz&quot;,
+    &quot;@scangov/distribution-chart&quot;: &quot;https://github.com/ScanGov/components/releases/download/distribution-chart-v0.1.0/scangov-distribution-chart-0.1.0.tgz&quot;,
+    &quot;@scangov/document-head&quot;: &quot;https://github.com/ScanGov/components/releases/download/document-head-v0.1.0/scangov-document-head-0.1.0.tgz&quot;,
+    &quot;@scangov/eleventy-layouts&quot;: &quot;https://github.com/ScanGov/components/releases/download/eleventy-layouts-v0.1.0/scangov-eleventy-layouts-0.1.0.tgz&quot;,
+    &quot;@scangov/eleventy-site-files&quot;: &quot;https://github.com/ScanGov/components/releases/download/eleventy-site-files-v0.1.0/scangov-eleventy-site-files-0.1.0.tgz&quot;,
+    &quot;@scangov/embed&quot;: &quot;https://github.com/ScanGov/components/releases/download/embed-v0.1.0/scangov-embed-0.1.0.tgz&quot;,
+    &quot;@scangov/grade-card&quot;: &quot;https://github.com/ScanGov/components/releases/download/grade-card-v0.1.0/scangov-grade-card-0.1.0.tgz&quot;,
+    &quot;@scangov/messages&quot;: &quot;https://github.com/ScanGov/components/releases/download/messages-v0.1.0/scangov-messages-0.1.0.tgz&quot;,
+    &quot;@scangov/nav-menu&quot;: &quot;https://github.com/ScanGov/components/releases/download/nav-menu-v0.1.0/scangov-nav-menu-0.1.0.tgz&quot;,
+    &quot;@scangov/page-filter&quot;: &quot;https://github.com/ScanGov/components/releases/download/page-filter-v0.1.0/scangov-page-filter-0.1.0.tgz&quot;,
+    &quot;@scangov/page-header&quot;: &quot;https://github.com/ScanGov/components/releases/download/page-header-v0.1.0/scangov-page-header-0.1.0.tgz&quot;,
+    &quot;@scangov/pagination&quot;: &quot;https://github.com/ScanGov/components/releases/download/pagination-v0.1.0/scangov-pagination-0.1.0.tgz&quot;,
+    &quot;@scangov/pie-chart&quot;: &quot;https://github.com/ScanGov/components/releases/download/pie-chart-v0.1.0/scangov-pie-chart-0.1.0.tgz&quot;,
+    &quot;@scangov/site-footer&quot;: &quot;https://github.com/ScanGov/components/releases/download/site-footer-v0.1.0/scangov-site-footer-0.1.0.tgz&quot;,
+    &quot;@scangov/site-search&quot;: &quot;https://github.com/ScanGov/components/releases/download/site-search-v0.1.0/scangov-site-search-0.1.0.tgz&quot;,
+    &quot;@scangov/sortable-table&quot;: &quot;https://github.com/ScanGov/components/releases/download/sortable-table-v0.1.0/scangov-sortable-table-0.1.0.tgz&quot;,
+    &quot;@scangov/strip-plot&quot;: &quot;https://github.com/ScanGov/components/releases/download/strip-plot-v0.1.0/scangov-strip-plot-0.1.0.tgz&quot;,
+    &quot;@scangov/tokens&quot;: &quot;https://github.com/ScanGov/components/releases/download/tokens-v0.1.0/scangov-tokens-0.1.0.tgz&quot;,
+    &quot;@scangov/tool-form&quot;: &quot;https://github.com/ScanGov/components/releases/download/tool-form-v0.1.0/scangov-tool-form-0.1.0.tgz&quot;
+  }
+}</code></pre></div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="upgrade-one">Upgrade one component to a newer release</h2>
+      <p class="sg-doc-note">
+        Because each component has its own package name and release tag, you can upgrade
+        <code>@scangov/bar-chart</code> without changing <code>@scangov/tokens</code> or any other package in the same repository.
+      </p>
+      <div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">Upgrade one component in a consuming repo</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="guide-upgrade-cmd">Copy</button></div><pre class="sg-doc-code" tabindex="0"><code id="guide-upgrade-cmd"># Example: upgrade @scangov/bar-chart from v0.1.0 to v0.2.0
+npm install @scangov/bar-chart@https://github.com/ScanGov/components/releases/download/bar-chart-v0.2.0/scangov-bar-chart-0.2.0.tgz</code></pre></div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="local-dev">Test local changes across sibling repositories before tagging</h2>
+      <p class="sg-doc-note">
+        While developing locally across <code>~/dev/scangov/*</code>, point <code>package.json</code> at the local package folder, test, and switch to the GitHub Release address once tagged.
+      </p>
+      <div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">Local cross-repo dependency</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="guide-local-file">Copy</button></div><pre class="sg-doc-code" tabindex="0"><code id="guide-local-file">&quot;dependencies&quot;: {
+  &quot;@scangov/bar-chart&quot;: &quot;file:../components/packages/bar-chart&quot;
+}</code></pre></div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="publish-release">Publish a new component version on GitHub</h2>
+      <ol class="sg-doc-prose-list">
+        <li>Update <code>"version"</code> in <code>packages/&lt;slug&gt;/package.json</code> (for example <code>0.2.0</code>).</li>
+        <li>Run <code>npm test</code> and <code>npm run verify:a11y</code> so <code>verification.json</code> stamps the new version and file hash.</li>
+        <li>Commit and push to <code>main</code>, then tag and push <code>&lt;slug&gt;-v&lt;version&gt;</code>. The <code>Release component</code> GitHub Action packs the tarball and creates the GitHub Release automatically.</li>
+      </ol>
+      <div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">Tagging an independent component release</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="guide-release-tag">Copy</button></div><pre class="sg-doc-code" tabindex="0"><code id="guide-release-tag">git tag bar-chart-v0.2.0
+git push origin bar-chart-v0.2.0</code></pre></div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#install-repo">Install a component in a ScanGov repository</a></li><li><a href="#upgrade-one">Upgrade one component to a newer release</a></li><li><a href="#local-dev">Test local changes across sibling repositories before tagging</a></li><li><a href="#publish-release">Publish a new component version on GitHub</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-172/assets/catalog.js" defer></script>
+
+</body>
+</html>
