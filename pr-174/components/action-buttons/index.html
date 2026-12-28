@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Document and page action buttons (v0.1.0) - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-174/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-174/assets/catalog.css">
+  <link rel="stylesheet" href="/components/pr-174/assets/packages/action-buttons/action-buttons.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-174/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-174/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-174/">Components</a></li>
+          <li><a href="/components/pr-174/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-174/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-174/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-174/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-174/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <nav aria-label="Breadcrumb">
+      <ol class="sg-doc-breadcrumb">
+        <li><a href="/components/pr-174/">Components</a></li>
+        <li>UI components</li>
+        <li aria-current="page">Document and page action buttons</li>
+      </ol>
+    </nav>
+
+    <h1>Document and page action buttons</h1>
+    <p class="sg-doc-lead">Secondary icon-and-label toolbar for Edit, Copy link, Copy (Text, Markdown), Download (HTML, JSON, Markdown, Text, Word .docx), Print, and Reset with inline check feedback.</p>
+    <ul class="sg-doc-meta-list">
+      <li>Package: @scangov/action-buttons</li>
+      <li>Version: v0.1.0</li>
+      <li>Release tag: action-buttons-v0.1.0</li>
+      <li>Delivery: Zero-JS toolbar markup + &lt;sg-action-buttons&gt; export &amp; clipboard runtime</li>
+    </ul>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-174/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-174/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-174/components/action-buttons/" aria-current="page"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/nav-menu/"><span>Site header, sidenav, and table of contents</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-174/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-174/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-174/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-174/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="interactive-preview">Interactive preview</h2>
+      <div class="sg-doc-stage">
+        <div class="sg-doc-toolbar">
+          
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview surface theme">
+            <span class="sg-doc-toolgroup__label">Surface</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="inherit" aria-pressed="true">Match page</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview width">
+            <span class="sg-doc-toolgroup__label">Width</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="full" aria-pressed="true">Full</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="768" aria-pressed="false">768px</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="320" aria-pressed="false">320px</button>
+          </div>
+        </div>
+        <div class="sg-doc-canvas-outer">
+          <div class="sg-doc-canvas-inner">
+            <div class="sg-doc-fixture" data-fixture-panel="document-toolbar"><sg-action-buttons class="sg-actions-wrap"><div class="sg-actions-bar" data-actions data-content="#demo-exportable-doc" data-filename="accessibility-statement"><a href="#edit-statement" data-keep-query class="sg-action-btn" aria-label="Edit" title="Edit"><svg class="sg-action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a><button type="button" class="sg-action-btn" data-action="copy-link" aria-label="Copy link" title="Copy link"><svg class="sg-action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><svg class="sg-action-svg sg-action-svg--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" hidden><polyline points="20 6 9 17 4 12"/></svg></button><details class="sg-action-menu" data-menu="copy" name="preview-actions-menu"><summary class="sg-action-btn" aria-label="Copy document" title="Copy document"><svg class="sg-action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="sg-action-svg sg-action-svg--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" hidden><polyline points="20 6 9 17 4 12"/></svg></summary><ul class="sg-action-menu__list"><li><button type="button" class="sg-action-menu__item" data-copy="text">Text</button></li><li><button type="button" class="sg-action-menu__item" data-copy="md">Markdown</button></li></ul></details><details class="sg-action-menu" data-menu="download" name="preview-actions-menu"><summary class="sg-action-btn" aria-label="Download document" title="Download document"><svg class="sg-action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><svg class="sg-action-svg sg-action-svg--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" hidden><polyline points="20 6 9 17 4 12"/></svg></summary><ul class="sg-action-menu__list"><li><button type="button" class="sg-action-menu__item" data-download="html">HTML (.html)</button></li><li><button type="button" class="sg-action-menu__item" data-download="json">JSON (.json)</button></li><li><button type="button" class="sg-action-menu__item" data-download="md">Markdown (.md)</button></li><li><button type="button" class="sg-action-menu__item" data-download="txt">Text (.txt)</button></li><li><button type="button" class="sg-action-menu__item" data-download="docx">Word (.docx)</button></li></ul></details><button type="button" class="sg-action-btn" data-action="print" aria-label="Print" title="Print"><svg class="sg-action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button><a href="#reset-statement" class="sg-action-btn"><svg class="sg-action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg><span>Reset</span></a></div><span class="sg-visually-hidden" data-action-status role="status" aria-live="polite"></span></sg-action-buttons><div id="demo-exportable-doc" style="margin-top:1rem;"><h3 style="margin:0 0 0.5rem;font-size:1.15rem;">Sample accessibility statement</h3><p style="margin:0;">We test every release against WCAG 2.2 Level AA and welcome feedback from people using assistive technology.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="verification-and-install">Verification, install, and upgrade</h2>
+      <div class="sg-doc-verify-grid">
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
+          <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">wcag22-aa across 4 matrix states (2026-12-28).</p>
+        </div>
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
+          <div><span class="sg-badge sg-badge--warning">Not screen reader reviewed (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">Set &quot;validatedVersion&quot;: &quot;0.1.0&quot; in component.json after testing with a screen reader.</p>
+          
+          <p class="sg-doc-panel__detail">Set <code>"validatedVersion": "0.1.0"</code> in <a href="https://github.com/ScanGov/components/edit/main/packages/action-buttons/component.json">packages/action-buttons/component.json on GitHub</a> (<a href="/components/pr-174/guides/screen-reader-reviews/">review guide</a>).</p>
+        </div>
+      </div>
+
+      <div class="sg-doc-install-card">
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Add to package.json (GitHub Release tarball)</div>
+            <code id="install-dep-action-buttons">&quot;@scangov/action-buttons&quot;: &quot;https://github.com/ScanGov/components/releases/download/action-buttons-v0.1.0/scangov-action-buttons-0.1.0.tgz&quot;</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="install-dep-action-buttons">Copy dependency</button>
+        </div>
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Install or upgrade to v0.1.0 via CLI</div>
+            <code id="upgrade-cmd-action-buttons">npm install @scangov/action-buttons@https://github.com/ScanGov/components/releases/download/action-buttons-v0.1.0/scangov-action-buttons-0.1.0.tgz</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="upgrade-cmd-action-buttons">Copy command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="usage-and-source">Usage and source code</h2>
+      <div class="sg-doc-tabs">
+        <div role="tablist" aria-label="Framework examples and package source" class="sg-doc-tablist">
+          <button type="button" role="tab" class="sg-doc-tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">HTML / Template</button><button type="button" role="tab" class="sg-doc-tab" id="tab-eleventy" aria-controls="panel-eleventy" aria-selected="false" tabindex="-1">11ty &amp; Node</button><button type="button" role="tab" class="sg-doc-tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1">Vue 3</button><button type="button" role="tab" class="sg-doc-tab" id="tab-svelte" aria-controls="panel-svelte" aria-selected="false" tabindex="-1">Svelte 5</button><button type="button" role="tab" class="sg-doc-tab" id="tab-preact" aria-controls="panel-preact" aria-selected="false" tabindex="-1">Preact</button><button type="button" role="tab" class="sg-doc-tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source (3)</button>
+        </div>
+        <div role="tabpanel" class="sg-doc-tabpanel" id="panel-html" aria-labelledby="tab-html"><div class="sg-doc-codebar"><span class="sg-doc-filename">HTML / Template usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-action-buttons-html">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-action-buttons-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/action-buttons.css&quot;&gt;
+&lt;script type=&quot;module&quot; src=&quot;/js/action-buttons-client.js&quot;&gt;&lt;/script&gt;
+
+&lt;sg-action-buttons class=&quot;sg-actions-wrap&quot;&gt;
+  &lt;div class=&quot;sg-actions-bar&quot; data-actions data-content=&quot;#policy-doc&quot; data-filename=&quot;accessibility-statement&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;sg-action-btn&quot; data-action=&quot;copy-link&quot; aria-label=&quot;Copy link&quot;&gt;Copy link&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;span class=&quot;sg-visually-hidden&quot; data-action-status role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/span&gt;
+&lt;/sg-action-buttons&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-eleventy" aria-labelledby="tab-eleventy" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">11ty &amp; Node usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-action-buttons-eleventy">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-action-buttons-eleventy">// eleventy.config.js
+import { renderActionButtons } from &#39;@scangov/action-buttons&#39;;
+
+eleventyConfig.addShortcode(&#39;sgActionButtons&#39;, renderActionButtons);
+
+// Usage: {% sgActionButtons { contentSelector: &#39;#policy-content&#39;, filename: &#39;accessibility-policy&#39; } %}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-action-buttons-vue">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-action-buttons-vue">&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/action-buttons/action-buttons.css&#39;;
+import &#39;@scangov/action-buttons/client&#39;;
+import { renderActionButtons } from &#39;@scangov/action-buttons&#39;;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-html=&quot;renderActionButtons({ contentSelector: &#39;#doc-body&#39;, filename: &#39;report&#39; })&quot; /&gt;
+&lt;/template&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-action-buttons-svelte">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-action-buttons-svelte">&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import &#39;@scangov/action-buttons/action-buttons.css&#39;;
+  import &#39;@scangov/action-buttons/client&#39;;
+  import { renderActionButtons } from &#39;@scangov/action-buttons&#39;;
+&lt;/script&gt;
+
+{@html renderActionButtons({ contentSelector: &#39;#doc-body&#39;, filename: &#39;report&#39; })}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-preact" aria-labelledby="tab-preact" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-action-buttons-preact">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-action-buttons-preact">import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/action-buttons/action-buttons.css&#39;;
+import &#39;@scangov/action-buttons/client&#39;;
+import { renderActionButtons } from &#39;@scangov/action-buttons&#39;;
+
+export function ReportActions() {
+  return &lt;div dangerouslySetInnerHTML={{ __html: renderActionButtons({ contentSelector: &#39;#doc-body&#39;, filename: &#39;report&#39; }) }} /&gt;;
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/action-buttons/index.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-action-buttons-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-action-buttons-0">// Zero-JS toolbar renderer for @scangov/action-buttons.
+// Uses inline SVGs and native &lt;details class=&quot;sg-action-menu&quot;&gt; menus instead of
+// Font Awesome or Bootstrap dropdown.js, while preserving [data-action],
+// [data-copy], and [data-download] attributes across ScanGov sites.
+
+function esc(value) {
+  return String(value ?? &#39;&#39;)
+    .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+    .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+    .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+    .replace(/&quot;/g, &#39;&amp;quot;&#39;)
+    .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+}
+
+const SVG = {
+  pen: `&lt;svg class=&quot;sg-action-svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 20h9&quot;/&gt;&lt;path d=&quot;M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z&quot;/&gt;&lt;/svg&gt;`,
+  link: `&lt;svg class=&quot;sg-action-svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71&quot;/&gt;&lt;path d=&quot;M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71&quot;/&gt;&lt;/svg&gt;`,
+  copy: `&lt;svg class=&quot;sg-action-svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;13&quot; height=&quot;13&quot; rx=&quot;2&quot; ry=&quot;2&quot;/&gt;&lt;path d=&quot;M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1&quot;/&gt;&lt;/svg&gt;`,
+  download: `&lt;svg class=&quot;sg-action-svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;polyline points=&quot;7 10 12 15 17 10&quot;/&gt;&lt;line x1=&quot;12&quot; y1=&quot;15&quot; x2=&quot;12&quot; y2=&quot;3&quot;/&gt;&lt;/svg&gt;`,
+  print: `&lt;svg class=&quot;sg-action-svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;polyline points=&quot;6 9 6 2 18 2 18 9&quot;/&gt;&lt;path d=&quot;M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2&quot;/&gt;&lt;rect x=&quot;6&quot; y=&quot;14&quot; width=&quot;12&quot; height=&quot;8&quot;/&gt;&lt;/svg&gt;`,
+  reset: `&lt;svg class=&quot;sg-action-svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M3 12a9 9 0 1 0 3-6.7L3 8&quot;/&gt;&lt;polyline points=&quot;3 3 3 8 8 8&quot;/&gt;&lt;/svg&gt;`,
+  check: `&lt;svg class=&quot;sg-action-svg sg-action-svg--done&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot; hidden&gt;&lt;polyline points=&quot;20 6 9 17 4 12&quot;/&gt;&lt;/svg&gt;`,
+};
+
+const COPY_LABELS = {
+  text: &#39;Text&#39;,
+  md: &#39;Markdown&#39;,
+};
+
+const DOWNLOAD_LABELS = {
+  html: &#39;HTML (.html)&#39;,
+  json: &#39;JSON (.json)&#39;,
+  md: &#39;Markdown (.md)&#39;,
+  txt: &#39;Text (.txt)&#39;,
+  docx: &#39;Word (.docx)&#39;,
+};
+
+/**
+ * Render the ScanGov action button bar (Edit, Copy link, Copy menu, Download menu, Print, Reset).
+ */
+export function renderActionButtons({
+  contentSelector = &#39;&#39;,
+  filename = &#39;document&#39;,
+  editHref = &#39;&#39;,
+  printHref = &#39;&#39;,
+  resetHref = &#39;&#39;,
+  copyFormats = [&#39;text&#39;, &#39;md&#39;],
+  downloadFormats = [&#39;html&#39;, &#39;json&#39;, &#39;md&#39;, &#39;txt&#39;, &#39;docx&#39;],
+  showLabels = false,
+  menuGroupName = &#39;sg-actions-menu&#39;,
+} = {}) {
+  const labelSpan = (text) =&gt; (showLabels ? `&lt;span&gt;${esc(text)}&lt;/span&gt;` : &#39;&#39;);
+
+  const editHtml = editHref
+    ? `&lt;a href=&quot;${esc(editHref)}&quot; data-keep-query class=&quot;sg-action-btn&quot; aria-label=&quot;Edit&quot; title=&quot;Edit&quot;&gt;${SVG.pen}${labelSpan(&#39;Edit&#39;)}&lt;/a&gt;`
+    : &#39;&#39;;
+
+  const copyLinkHtml = `&lt;button type=&quot;button&quot; class=&quot;sg-action-btn&quot; data-action=&quot;copy-link&quot; aria-label=&quot;Copy link&quot; title=&quot;Copy link&quot;&gt;${SVG.link}${SVG.check}${labelSpan(&#39;Copy link&#39;)}&lt;/button&gt;`;
+
+  const validCopy = (copyFormats || []).filter((f) =&gt; COPY_LABELS[f]);
+  const copyMenuHtml = contentSelector &amp;&amp; validCopy.length
+    ? `&lt;details class=&quot;sg-action-menu&quot; data-menu=&quot;copy&quot; name=&quot;${esc(menuGroupName)}&quot;&gt;`
+      + `&lt;summary class=&quot;sg-action-btn&quot; aria-label=&quot;Copy document&quot; title=&quot;Copy document&quot;&gt;${SVG.copy}${SVG.check}${labelSpan(&#39;Copy&#39;)}&lt;/summary&gt;`
+      + `&lt;ul class=&quot;sg-action-menu__list&quot;&gt;`
+      + validCopy.map((f) =&gt; `&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;sg-action-menu__item&quot; data-copy=&quot;${esc(f)}&quot;&gt;${esc(COPY_LABELS[f])}&lt;/button&gt;&lt;/li&gt;`).join(&#39;&#39;)
+      + `&lt;/ul&gt;&lt;/details&gt;`
+    : &#39;&#39;;
+
+  const validDownload = (downloadFormats || []).filter((f) =&gt; DOWNLOAD_LABELS[f]);
+  const downloadMenuHtml = contentSelector &amp;&amp; validDownload.length
+    ? `&lt;details class=&quot;sg-action-menu&quot; data-menu=&quot;download&quot; name=&quot;${esc(menuGroupName)}&quot;&gt;`
+      + `&lt;summary class=&quot;sg-action-btn&quot; aria-label=&quot;Download document&quot; title=&quot;Download document&quot;&gt;${SVG.download}${SVG.check}${labelSpan(&#39;Download&#39;)}&lt;/summary&gt;`
+      + `&lt;ul class=&quot;sg-action-menu__list&quot;&gt;`
+      + validDownload.map((f) =&gt; `&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;sg-action-menu__item&quot; data-download=&quot;${esc(f)}&quot;&gt;${esc(DOWNLOAD_LABELS[f])}&lt;/button&gt;&lt;/li&gt;`).join(&#39;&#39;)
+      + `&lt;/ul&gt;&lt;/details&gt;`
+    : &#39;&#39;;
+
+  const printHtml = printHref
+    ? `&lt;a href=&quot;${esc(printHref)}&quot; data-keep-query class=&quot;sg-action-btn&quot; aria-label=&quot;Print&quot; title=&quot;Print&quot;&gt;${SVG.print}${labelSpan(&#39;Print&#39;)}&lt;/a&gt;`
+    : `&lt;button type=&quot;button&quot; class=&quot;sg-action-btn&quot; data-action=&quot;print&quot; aria-label=&quot;Print&quot; title=&quot;Print&quot;&gt;${SVG.print}${labelSpan(&#39;Print&#39;)}&lt;/button&gt;`;
+
+  const resetHtml = resetHref
+    ? `&lt;a href=&quot;${esc(resetHref)}&quot; class=&quot;sg-action-btn&quot;&gt;${SVG.reset}&lt;span&gt;Reset&lt;/span&gt;&lt;/a&gt;`
+    : &#39;&#39;;
+
+  return `&lt;sg-action-buttons class=&quot;sg-actions-wrap&quot;&gt;`
+    + `&lt;div class=&quot;sg-actions-bar&quot; data-actions data-content=&quot;${esc(contentSelector)}&quot; data-filename=&quot;${esc(filename)}&quot;&gt;`
+    + editHtml
+    + copyLinkHtml
+    + copyMenuHtml
+    + downloadMenuHtml
+    + printHtml
+    + resetHtml
+    + `&lt;/div&gt;`
+    + `&lt;span class=&quot;sg-visually-hidden&quot; data-action-status role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/span&gt;`
+    + `&lt;/sg-action-buttons&gt;`;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/action-buttons/client.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-action-buttons-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-action-buttons-1">// &lt;sg-action-buttons&gt; — Zero-dependency client behavior for Copy link, Copy
+// (Text / Markdown), Download (HTML / JSON / Markdown / Text / Word .docx), and Print.
+// Words match _data/messages.json verbatim.
+
+const WORDS = {
+  &#39;general.action.failed&#39;: [&#39;toast&#39;, &#39;danger&#39;, &quot;We couldn&#39;t finish that. Try again.&quot;],
+  &#39;copy.link.done&#39;: [&#39;instant&#39;, &#39;success&#39;, &#39;Link copied&#39;],
+  &#39;copy.link.failed&#39;: [&#39;toast&#39;, &#39;danger&#39;, &quot;We couldn&#39;t copy the link. Copy it from the address bar.&quot;],
+  &#39;copy.text.done&#39;: [&#39;instant&#39;, &#39;success&#39;, &#39;Copied&#39;],
+  &#39;copy.text.failed&#39;: [&#39;toast&#39;, &#39;danger&#39;, &quot;We couldn&#39;t copy the text. Select it and copy it yourself.&quot;],
+  &#39;copy.format.done&#39;: [&#39;instant&#39;, &#39;success&#39;, &#39;{format} copied&#39;],
+  &#39;copy.format.failed&#39;: [&#39;toast&#39;, &#39;danger&#39;, &quot;We couldn&#39;t copy the {format}. Select it and copy it yourself.&quot;],
+  &#39;download.file.done&#39;: [&#39;instant&#39;, &#39;success&#39;, &#39;Downloaded {file}&#39;],
+  &#39;download.file.failed&#39;: [&#39;toast&#39;, &#39;danger&#39;, &quot;We couldn&#39;t download the file. Try again.&quot;],
+};
+
+function resolveMessage(key, vars = {}) {
+  if (typeof window !== &#39;undefined&#39; &amp;&amp; window.sgMessages?.catalog?.entries?.[key]) {
+    return window.sgMessages.get(key, vars);
+  }
+  const entry = WORDS[key] || WORDS[&#39;general.action.failed&#39;];
+  const text = entry[2].replace(/\{(\w+)\}/g, (m, name) =&gt; (
+    vars &amp;&amp; vars[name] !== undefined &amp;&amp; vars[name] !== null ? String(vars[name]) : m
+  ));
+  return { key, type: entry[0], severity: entry[1], text };
+}
+
+function cleanText(node) {
+  return (node?.textContent || &#39;&#39;).replace(/\s+/g, &#39; &#39;).trim();
+}
+
+function inlineMarkdown(node) {
+  let out = &#39;&#39;;
+  for (const child of node.childNodes) {
+    if (child.nodeType === 3) out += child.textContent.replace(/\s+/g, &#39; &#39;);
+    else if (child.nodeName === &#39;STRONG&#39; || child.nodeName === &#39;B&#39;) out += `**${inlineMarkdown(child).trim()}**`;
+    else if (child.nodeName === &#39;EM&#39; || child.nodeName === &#39;I&#39;) out += `*${inlineMarkdown(child).trim()}*`;
+    else if (child.nodeName === &#39;A&#39;) out += `[${inlineMarkdown(child).trim()}](${child.href})`;
+    else if (child.nodeName === &#39;CODE&#39;) out += `\`${child.textContent}\``;
+    else if (child.nodeName === &#39;BR&#39;) out += &#39;  \n&#39;;
+    else out += inlineMarkdown(child);
+  }
+  return out;
+}
+
+function extractBlocks(root) {
+  const list = [];
+  if (!root) return list;
+  (function walk(node) {
+    for (const child of node.children) {
+      const name = child.nodeName;
+      if (/^H[1-6]$/.test(name)) list.push({ type: &#39;heading&#39;, level: Number(name[1]), text: cleanText(child) });
+      else if (name === &#39;P&#39;) list.push({ type: &#39;paragraph&#39;, text: cleanText(child), markdown: inlineMarkdown(child).trim() });
+      else if (name === &#39;UL&#39; || name === &#39;OL&#39;) {
+        list.push({
+          type: &#39;list&#39;,
+          ordered: name === &#39;OL&#39;,
+          items: [...child.children].map((li) =&gt; ({ text: cleanText(li), markdown: inlineMarkdown(li).trim() })),
+        });
+      } else if (name === &#39;HR&#39;) list.push({ type: &#39;rule&#39; });
+      else if (name !== &#39;SCRIPT&#39; &amp;&amp; name !== &#39;STYLE&#39;) walk(child);
+    }
+  })(root);
+  return list;
+}
+
+function pageHeading(root) {
+  const localH = root?.querySelector(&#39;h1, h2, h3&#39;);
+  const h1 = localH || document.querySelector(&#39;h1&#39;);
+  return { title: h1 ? cleanText(h1) : document.title };
+}
+
+function buildMarkdown(root) {
+  const head = pageHeading(root);
+  const lines = [`# ${head.title}`, &#39;&#39;];
+  for (const b of extractBlocks(root)) {
+    if (b.type === &#39;heading&#39;) lines.push(`${&#39;#&#39;.repeat(b.level)} ${b.text}`, &#39;&#39;);
+    else if (b.type === &#39;paragraph&#39;) lines.push(b.markdown, &#39;&#39;);
+    else if (b.type === &#39;rule&#39;) lines.push(&#39;---&#39;, &#39;&#39;);
+    else if (b.type === &#39;list&#39;) {
+      b.items.forEach((it, idx) =&gt; lines.push(`${b.ordered ? `${idx + 1}. ` : &#39;- &#39;}${it.markdown}`));
+      lines.push(&#39;&#39;);
+    }
+  }
+  return lines.join(&#39;\n&#39;).replace(/\n{3,}/g, &#39;\n\n&#39;);
+}
+
+function buildText(root) {
+  const head = pageHeading(root);
+  const lines = [head.title.toUpperCase(), &#39;&#39;];
+  for (const b of extractBlocks(root)) {
+    if (b.type === &#39;heading&#39;) lines.push(b.text, &#39;&#39;);
+    else if (b.type === &#39;paragraph&#39;) lines.push(b.text, &#39;&#39;);
+    else if (b.type === &#39;list&#39;) {
+      b.items.forEach((it, idx) =&gt; lines.push(`${b.ordered ? `${idx + 1}. ` : &#39;- &#39;}${it.text}`));
+      lines.push(&#39;&#39;);
+    }
+  }
+  return lines.join(&#39;\n&#39;).replace(/\n{3,}/g, &#39;\n\n&#39;);
+}
+
+function buildJson(root) {
+  const head = pageHeading(root);
+  return JSON.stringify({ title: head.title, blocks: extractBlocks(root) }, null, 2);
+}
+
+function buildHtml(root) {
+  const head = pageHeading(root);
+  const clone = root.cloneNode(true);
+  clone.querySelectorAll(&#39;script&#39;).forEach((s) =&gt; s.remove());
+  const safeTitle = head.title.replace(/&amp;/g, &#39;&amp;amp;&#39;).replace(/&lt;/g, &#39;&amp;lt;&#39;).replace(/&gt;/g, &#39;&amp;gt;&#39;);
+  return `&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;${safeTitle}&lt;/title&gt;&lt;/head&gt;&lt;body&gt;${clone.innerHTML}&lt;/body&gt;&lt;/html&gt;`;
+}
+
+// Zero-dependency uncompressed ZIP builder for .docx export
+const CRC_TABLE = Array.from({ length: 256 }, (_, n) =&gt; {
+  let c = n;
+  for (let k = 0; k &lt; 8; k++) c = c &amp; 1 ? 0xedb88320 ^ (c &gt;&gt;&gt; 1) : c &gt;&gt;&gt; 1;
+  return c &gt;&gt;&gt; 0;
+});
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (let i = 0; i &lt; bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) &amp; 0xff] ^ (crc &gt;&gt;&gt; 8);
+  return (crc ^ 0xffffffff) &gt;&gt;&gt; 0;
+}
+
+function storeZip(files) {
+  const enc = new TextEncoder();
+  const chunks = [];
+  const central = [];
+  let offset = 0;
+  const makeView = (len, fn) =&gt; {
+    const v = new DataView(new ArrayBuffer(len));
+    fn(v);
+    return new Uint8Array(v.buffer);
+  };
+  for (const f of files) {
+    const name = enc.encode(f.name);
+    const data = enc.encode(f.data);
+    const crc = crc32(data);
+    const local = makeView(30, (v) =&gt; {
+      v.setUint32(0, 0x04034b50, true);
+      v.setUint16(4, 20, true);
+      v.setUint16(6, 0x0800, true);
+      v.setUint32(14, crc, true);
+      v.setUint32(18, data.length, true);
+      v.setUint32(22, data.length, true);
+      v.setUint16(26, name.length, true);
+    });
+    chunks.push(local, name, data);
+    central.push(makeView(46, (v) =&gt; {
+      v.setUint32(0, 0x02014b50, true);
+      v.setUint16(4, 20, true);
+      v.setUint16(6, 20, true);
+      v.setUint16(8, 0x0800, true);
+      v.setUint32(16, crc, true);
+      v.setUint32(20, data.length, true);
+      v.setUint32(24, data.length, true);
+      v.setUint16(28, name.length, true);
+      v.setUint32(42, offset, true);
+    }), name);
+    offset += local.length + name.length + data.length;
+  }
+  const centralSize = central.reduce((s, p) =&gt; s + p.length, 0);
+  const end = makeView(22, (v) =&gt; {
+    v.setUint32(0, 0x06054b50, true);
+    v.setUint16(8, files.length, true);
+    v.setUint16(10, files.length, true);
+    v.setUint32(12, centralSize, true);
+    v.setUint32(16, offset, true);
+  });
+  return new Blob([...chunks, ...central, end], {
+    type: &#39;application/vnd.openxmlformats-officedocument.wordprocessingml.document&#39;,
+  });
+}
+
+function buildDocx(root) {
+  const head = pageHeading(root);
+  const xml = (s) =&gt; String(s).replace(/&amp;/g, &#39;&amp;amp;&#39;).replace(/&lt;/g, &#39;&amp;lt;&#39;).replace(/&gt;/g, &#39;&amp;gt;&#39;);
+  const p = (val) =&gt; `&lt;w:p&gt;&lt;w:r&gt;&lt;w:t xml:space=&quot;preserve&quot;&gt;${xml(val)}&lt;/w:t&gt;&lt;/w:r&gt;&lt;/w:p&gt;`;
+  let body = p(head.title);
+  for (const b of extractBlocks(root)) {
+    if (b.type === &#39;heading&#39; || b.type === &#39;paragraph&#39;) body += p(b.text);
+    else if (b.type === &#39;list&#39;) b.items.forEach((it, idx) =&gt; { body += p(`${b.ordered ? `${idx + 1}. ` : &#39;• &#39;}${it.text}`); });
+  }
+  const ns = &#39;xmlns:w=&quot;http://schemas.openxmlformats.org/wordprocessingml/2006/main&quot;&#39;;
+  return storeZip([
+    { name: &#39;[Content_Types].xml&#39;, data: &#39;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;&lt;Types xmlns=&quot;http://schemas.openxmlformats.org/package/2006/content-types&quot;&gt;&lt;Default Extension=&quot;rels&quot; ContentType=&quot;application/vnd.openxmlformats-package.relationships+xml&quot;/&gt;&lt;Default Extension=&quot;xml&quot; ContentType=&quot;application/xml&quot;/&gt;&lt;Override PartName=&quot;/word/document.xml&quot; ContentType=&quot;application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml&quot;/&gt;&lt;/Types&gt;&#39; },
+    { name: &#39;_rels/.rels&#39;, data: &#39;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;&lt;Relationships xmlns=&quot;http://schemas.openxmlformats.org/package/2006/relationships&quot;&gt;&lt;Relationship Id=&quot;rId1&quot; Type=&quot;http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument&quot; Target=&quot;word/document.xml&quot;/&gt;&lt;/Relationships&gt;&#39; },
+    { name: &#39;word/document.xml&#39;, data: `&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;&lt;w:document ${ns}&gt;&lt;w:body&gt;${body}&lt;/w:body&gt;&lt;/w:document&gt;` },
+  ]);
+}
+
+const FORMATS = {
+  text: { label: &#39;Text&#39;, ext: &#39;txt&#39;, mime: &#39;text/plain&#39;, build: buildText },
+  txt: { label: &#39;Text&#39;, ext: &#39;txt&#39;, mime: &#39;text/plain&#39;, build: buildText },
+  md: { label: &#39;Markdown&#39;, ext: &#39;md&#39;, mime: &#39;text/markdown&#39;, build: buildMarkdown },
+  html: { label: &#39;HTML&#39;, ext: &#39;html&#39;, mime: &#39;text/html&#39;, build: buildHtml },
+  json: { label: &#39;JSON&#39;, ext: &#39;json&#39;, mime: &#39;application/json&#39;, build: buildJson },
+  docx: { label: &#39;Word&#39;, ext: &#39;docx&#39;, mime: &#39;application/vnd.openxmlformats-officedocument.wordprocessingml.document&#39;, build: buildDocx },
+};
+
+const timers = new WeakMap();
+
+export class SgActionButtonsElement extends HTMLElement {
+  connectedCallback() {
+    this.status = this.querySelector(&#39;[data-action-status]&#39;);
+    this.addEventListener(&#39;click&#39;, this);
+    this.addEventListener(&#39;keydown&#39;, this);
+    document.addEventListener(&#39;click&#39;, this);
+  }
+
+  disconnectedCallback() {
+    document.removeEventListener(&#39;click&#39;, this);
+  }
+
+  announce(text) {
+    if (!this.status) return;
+    this.status.textContent = &#39;&#39;;
+    window.setTimeout(() =&gt; { this.status.textContent = text; }, 40);
+  }
+
+  flashDone(control, text) {
+    this.announce(text);
+    if (!control) return;
+    const svgs = control.querySelectorAll(&#39;svg&#39;);
+    if (svgs.length &gt;= 2) {
+      svgs[0].hidden = true;
+      svgs[1].hidden = false;
+      window.clearTimeout(timers.get(control));
+      timers.set(control, window.setTimeout(() =&gt; {
+        svgs[0].hidden = false;
+        svgs[1].hidden = true;
+      }, 2000));
+    }
+  }
+
+  notify(key, vars, control) {
+    const msg = resolveMessage(key, vars);
+    if (msg.type === &#39;instant&#39;) {
+      this.flashDone(control, msg.text);
+    } else if (typeof window !== &#39;undefined&#39; &amp;&amp; window.sgMessages?.toast) {
+      window.sgMessages.toast({ severity: msg.severity, text: msg.text });
+    } else {
+      this.announce(msg.text);
+    }
+  }
+
+  targetNode() {
+    const bar = this.querySelector(&#39;[data-actions]&#39;);
+    const sel = bar?.dataset?.content;
+    return sel ? document.querySelector(sel) : null;
+  }
+
+  filename() {
+    return this.querySelector(&#39;[data-actions]&#39;)?.dataset?.filename || &#39;document&#39;;
+  }
+
+  closeMenus() {
+    this.querySelectorAll(&#39;details[open]&#39;).forEach((d) =&gt; { d.open = false; });
+  }
+
+  async handleEvent(event) {
+    if (event.type === &#39;keydown&#39; &amp;&amp; event.key === &#39;Escape&#39;) {
+      const open = event.target.closest(&#39;details[open]&#39;);
+      if (open &amp;&amp; this.contains(open)) {
+        open.open = false;
+        open.querySelector(&#39;summary&#39;)?.focus();
+      }
+      return;
+    }
+
+    if (event.type === &#39;click&#39;) {
+      if (!this.contains(event.target)) {
+        this.closeMenus();
+        return;
+      }
+      const btn = event.target.closest(&#39;[data-action], [data-copy], [data-download]&#39;);
+      if (!btn) return;
+
+      const menu = btn.closest(&#39;details&#39;);
+      const owner = menu ? menu.querySelector(&#39;summary&#39;) : btn;
+
+      if (btn.dataset.action === &#39;copy-link&#39;) {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          this.notify(&#39;copy.link.done&#39;, {}, owner);
+        } catch {
+          this.notify(&#39;copy.link.failed&#39;, {}, owner);
+        }
+      } else if (btn.dataset.action === &#39;print&#39;) {
+        window.print();
+      } else if (btn.dataset.copy) {
+        const fmt = FORMATS[btn.dataset.copy];
+        const node = this.targetNode();
+        if (menu) menu.open = false;
+        try {
+          if (!fmt || !node) throw new Error(&#39;missing source&#39;);
+          await navigator.clipboard.writeText(fmt.build(node));
+          this.notify(&#39;copy.format.done&#39;, { format: fmt.label }, owner);
+        } catch {
+          this.notify(&#39;copy.format.failed&#39;, { format: (fmt?.label || &#39;text&#39;).toLowerCase() }, owner);
+        }
+      } else if (btn.dataset.download) {
+        const fmt = FORMATS[btn.dataset.download];
+        const node = this.targetNode();
+        if (menu) menu.open = false;
+        try {
+          if (!fmt || !node) throw new Error(&#39;missing source&#39;);
+          const built = fmt.build(node);
+          const blob = built instanceof Blob ? built : new Blob([built], { type: `${fmt.mime};charset=utf-8` });
+          const a = document.createElement(&#39;a&#39;);
+          a.href = URL.createObjectURL(blob);
+          a.download = `${this.filename()}-${new Date().toISOString().slice(0, 10)}.${fmt.ext}`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+          this.notify(&#39;download.file.done&#39;, { file: a.download }, owner);
+        } catch {
+          this.notify(&#39;download.file.failed&#39;, {}, owner);
+        }
+      }
+    }
+  }
+}
+
+if (typeof customElements !== &#39;undefined&#39; &amp;&amp; !customElements.get(&#39;sg-action-buttons&#39;)) {
+  customElements.define(&#39;sg-action-buttons&#39;, SgActionButtonsElement);
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/action-buttons/action-buttons.css (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-action-buttons-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-action-buttons-2">/* @scangov/action-buttons — Quiet secondary action toolbar with zero-JS &lt;details&gt; menus */
+
+sg-action-buttons,
+.sg-actions-wrap {
+  display: block;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sg-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.25rem;
+  min-height: 2.15rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: var(--sg-font-sans);
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sg-action-btn::-webkit-details-marker {
+  display: none;
+}
+
+.sg-action-btn:hover {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-action-svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.sg-action-svg[hidden] {
+  display: none;
+}
+
+.sg-action-menu {
+  position: relative;
+}
+
+.sg-action-menu[open] &gt; summary.sg-action-btn {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-action-menu__list {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 35;
+  min-width: 10.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  border: 1px solid var(--sg-border-strong);
+  border-radius: var(--sg-radius);
+  background: var(--sg-surface-raised);
+  box-shadow: var(--sg-shadow);
+}
+
+.sg-action-menu__list li + li {
+  border-top: 1px solid var(--sg-border);
+}
+
+.sg-action-menu__item {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 0;
+  border-radius: var(--sg-radius-sm);
+  background: transparent;
+  color: var(--sg-text);
+  font-family: var(--sg-font-sans);
+  font-size: 0.85rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sg-action-menu__item:hover {
+  color: var(--sg-link);
+  background: var(--sg-bg-subtle);
+}
+</code></pre></div></div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Load tokens.css + action-buttons.css and @scangov/action-buttons/client. Builds Markdown, JSON, HTML, Text, and .docx in the browser with zero external dependencies.</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Replaces action-buttons.html and actions.html while sharing catalog announcements with window.sgMessages if present.</p></div></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/pr-174/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Document and page action buttons"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Document and page action buttons</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-actions-wrap, .sg-actions-bar</code></th><td><code>--sg-border</code></td><td>Flex toolbar row with subtle bottom rule matching reports and policy tools.</td></tr><tr><th scope="row"><code>.sg-action-btn</code></th><td><code>--sg-bg, --sg-text, --sg-border-strong, --sg-radius, --sg-shadow-sm</code></td><td>ScanGov secondary button style; inverts ink and background on hover.</td></tr><tr><th scope="row"><code>.sg-action-menu, .sg-action-menu__list</code></th><td><code>--sg-surface-raised, --sg-border-strong, --sg-shadow, --sg-link</code></td><td>Native &lt;details&gt; Copy and Download menus that open without Popper or Bootstrap JS.</td></tr></tbody></table></div></section>
+
+    <section class="sg-doc-section">
+      <h2 id="properties">Properties and options</h2>
+      <div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Properties and options for Document and page action buttons">
+        <table class="sg-doc-table">
+          <caption class="sg-visually-hidden">Properties and options for Document and page action buttons</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>contentSelector</code></th><td><code>string</code></td><td><code>&quot;&quot;</code></td><td>CSS selector for the article or policy body exported by Copy and Download.</td></tr><tr><th scope="row"><code>filename</code></th><td><code>string</code></td><td><code>&quot;document&quot;</code></td><td>Base download filename before the YYYY-MM-DD date suffix.</td></tr><tr><th scope="row"><code>copyFormats</code></th><td><code>Array&lt;&quot;text&quot; | &quot;md&quot;&gt;</code></td><td><code>[&quot;text&quot;, &quot;md&quot;]</code></td><td>Clipboard export formats offered in the Copy menu.</td></tr><tr><th scope="row"><code>downloadFormats</code></th><td><code>Array&lt;string&gt;</code></td><td><code>[&quot;html&quot;, &quot;json&quot;, &quot;md&quot;, &quot;txt&quot;, &quot;docx&quot;]</code></td><td>File formats offered in the Download menu.</td></tr><tr><th scope="row"><code>editHref / resetHref</code></th><td><code>string</code></td><td><code>&quot;&quot;</code></td><td>Optional Edit and Reset links.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#interactive-preview">Interactive preview</a></li><li><a href="#verification-and-install">Verification, install, and upgrade</a></li><li><a href="#usage-and-source">Usage and source code</a></li><li><a href="#bootstrap-usage">Using with and without Bootstrap</a></li><li><a href="#token-inheritance">Classes and design token inheritance</a></li><li><a href="#properties">Properties and options</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-174/assets/catalog.js" defer></script>
+  <script type="module" src="/components/pr-174/assets/packages/action-buttons/client.js"></script>
+</body>
+</html>

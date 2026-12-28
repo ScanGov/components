@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Single-field scanner and tool form test fixture - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-174/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-174/assets/packages/tool-form/tool-form.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 1.5rem; background: var(--sg-bg); color: var(--sg-text); font-family: var(--sg-font-sans); line-height: 1.55; }
+    main { max-width: 64rem; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" tabindex="-1">
+    <h1>Single-field scanner and tool form fixture</h1>
+    <section aria-labelledby="fixture-bot-scanner" style="margin-bottom:2rem;"><h2 id="fixture-bot-scanner">Domain diagnostic form</h2><form class="sg-tool-form" id="preview-bot-form"><div class="sg-tool-form__field"><label class="sg-tool-form__label" for="preview-bot-site">Domain <span class="sg-tool-form__req" aria-hidden="true">*</span></label><input class="sg-tool-form__input" type="text" name="site" id="preview-bot-site" placeholder="traviscountytx.gov" value="" aria-describedby="preview-bot-site-help" required><p class="sg-tool-form__help" id="preview-bot-site-help">Enter a public domain to check robots.txt and automated crawler access.</p></div><div class="sg-tool-form__actions"><button type="submit" class="sg-tool-btn sg-tool-btn--primary" id="preview-bot-submit">Check bot access</button><button type="reset" class="sg-tool-btn" id="preview-bot-reset"><svg class="sg-tool-form__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg><span>Reset</span></button></div></form></section>
+  </main>
+
+</body>
+</html>

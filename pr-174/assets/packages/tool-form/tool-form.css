@@ -1,0 +1,93 @@
+/* @scangov/tool-form — Primary and secondary buttons with large tool input */
+
+.sg-tool-form {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 42rem;
+}
+
+.sg-tool-form__field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.sg-tool-form__label {
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--sg-text);
+}
+
+.sg-tool-form__req {
+  color: var(--sg-primary);
+}
+
+.sg-tool-form__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--sg-radius-lg);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: var(--sg-font-sans);
+  font-size: 1.0625rem;
+}
+
+.sg-tool-form__help {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--sg-text-muted);
+}
+
+.sg-tool-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.sg-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: var(--sg-font-sans);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+}
+
+.sg-tool-btn:hover {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-tool-btn--primary {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+}
+
+.sg-tool-btn--primary:hover {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+  filter: brightness(1.12);
+}
+
+.sg-tool-form__icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}

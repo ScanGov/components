@@ -1,0 +1,104 @@
+/* @scangov/action-buttons — Quiet secondary action toolbar with zero-JS <details> menus */
+
+sg-action-buttons,
+.sg-actions-wrap {
+  display: block;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sg-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.25rem;
+  min-height: 2.15rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: var(--sg-font-sans);
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sg-action-btn::-webkit-details-marker {
+  display: none;
+}
+
+.sg-action-btn:hover {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-action-svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.sg-action-svg[hidden] {
+  display: none;
+}
+
+.sg-action-menu {
+  position: relative;
+}
+
+.sg-action-menu[open] > summary.sg-action-btn {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-action-menu__list {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 35;
+  min-width: 10.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  border: 1px solid var(--sg-border-strong);
+  border-radius: var(--sg-radius);
+  background: var(--sg-surface-raised);
+  box-shadow: var(--sg-shadow);
+}
+
+.sg-action-menu__list li + li {
+  border-top: 1px solid var(--sg-border);
+}
+
+.sg-action-menu__item {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 0;
+  border-radius: var(--sg-radius-sm);
+  background: transparent;
+  color: var(--sg-text);
+  font-family: var(--sg-font-sans);
+  font-size: 0.85rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sg-action-menu__item:hover {
+  color: var(--sg-link);
+  background: var(--sg-bg-subtle);
+}
