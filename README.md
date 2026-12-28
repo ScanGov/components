@@ -16,6 +16,10 @@ All templates require `layout: false` in front matter to prevent directory-level
 
 `node scripts/check-structure.js <built-site-folder>` checks a site's built pages: one `<main>`, one page `<header>` and `<footer>`, a name on every `<nav>`, a breadcrumb on every page but home and 404 (from `_includes/breadcrumb-default.html`), icons hidden from screen readers or named, and no links that open a new tab. `npm run lint:structure` runs it on the pattern pages.
 
+## Plain language
+
+`_data/abbreviations.json` (abbreviation to full form) and `_data/glossary.json` (unusual words with plain definitions) are copied to every Eleventy site with `_config/plain-language.js`, which each site loads with `eleventyConfig.addPlugin(plainLanguage)`. On the first use on a page, write `{% abbr "WCAG" %}` for an abbreviation and `{% term "crawler" %}` (or `{% term "crawler", "crawlers" %}`) for a glossary word; an unknown key stops the build. Both lists build the glossary page on docs (`/glossary/`). To add a word, add it here, sync to the sites, and the content lint starts asking for it.
+
 ## Templates
 
 ### `robots.njk`

@@ -24,12 +24,26 @@ const ACRONYM_ALLOWLIST = new Set([
   'AA', 'AAA', // WCAG conformance levels, not acronyms in the "spell it out" sense
   'II', // Roman numeral used in ADA Title II / Section 508 references, not an acronym
   'YYYY', 'MM', 'DD', // date-format placeholders, not acronyms
+  'OK', // a word ("200 OK" status), not an abbreviation
 ]);
 
 const PROPER_NOUN_ALLOWLIST = new Set([
   'ScanGov', 'Google', 'Chrome', 'Firefox', 'Safari', 'Edge', 'GitHub',
   'WCAG', 'ADA', 'Lighthouse', 'Core', 'Web', 'Vitals', 'JavaScript',
 ]);
+
+// Shared word lists (WCAG 3.1.3, 3.1.4), kept in components/_data and copied
+// to each site. Sites' CI checks out components next to the site, so these
+// paths resolve there too.
+function readSharedJson(file, fallback) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, '..', '_data', file), 'utf8'));
+  } catch {
+    return fallback;
+  }
+}
+const ABBREVIATIONS = readSharedJson('abbreviations.json', {});
+const GLOSSARY = readSharedJson('glossary.json', []);
 
 const TERMINOLOGY = [
   { pattern: /\bcitizens?\b/gi, suggestion: 'users', severity: 'error' },
@@ -100,6 +114,7 @@ function checkSentenceCase(headings, violations) {
     const flagged = [];
     words.forEach((word, i) => {
       if (i === 0) return;
+      if (/:$/.test(words[i - 1])) return; // "Step 1: Create ..." starts a new sentence
       const clean = word.replace(/[^A-Za-z]/g, '');
       if (!/^[A-Z][a-z]+$/.test(clean)) return;
       if (PROPER_NOUN_ALLOWLIST.has(clean)) return;
@@ -167,6 +182,15 @@ function checkTerminology(line, lineNo, violations) {
   });
 }
 
+// An abbreviation counts as spelled out when the page gives its full form
+// in parentheses, wraps it in <abbr title>, or uses the {% abbr %} shortcode.
+function findMarkedAbbreviations(content) {
+  const marked = new Set();
+  for (const m of content.matchAll(/<abbr\b[^>]*\btitle=[^>]*>\s*([A-Z]{2,6})\s*<\/abbr>/g)) marked.add(m[1]);
+  for (const m of content.matchAll(/\{%-?\s*abbr\s+["']([A-Z]{2,6})["']/g)) marked.add(m[1]);
+  return marked;
+}
+
 function findDefinedAcronyms(proseLines) {
   const defined = new Set();
   const re = /\(([A-Z]{2,6})[,)]/g;
@@ -191,31 +215,124 @@ function checkAcronyms(line, lineNo, definedAcronyms, seen, violations) {
     // Part of a domain name (e.g. "CA.gov"), not a prose acronym.
     if (/^\.(gov|com|org|net|io)\b/.test(line.slice(m.index + acronym.length))) continue;
     if (definedAcronyms.has(acronym)) continue;
+    const known = ABBREVIATIONS[acronym];
     violations.push({
       line: lineNo,
       severity: 'error',
       rule: 'acronym-first-use',
-      message: `"${acronym}" is never spelled out on this page, e.g. "Full Term (${acronym})"`,
+      message: known
+        ? `"${acronym}" is never spelled out on this page: write "${known} (${acronym})" or {% abbr "${acronym}" %} on first use`
+        : `"${acronym}" is never spelled out on this page, e.g. "Full Term (${acronym})"; add it to components/_data/abbreviations.json`,
     });
     seen.add(acronym); // only flag the first occurrence
   }
 }
 
-function countSyllables(word) {
-  const w = word.toLowerCase().replace(/[^a-z]/g, '');
-  if (!w) return 0;
-  const groups = w.match(/[aeiouy]+/g);
-  let count = groups ? groups.length : 1;
-  if (w.endsWith('e') && count > 1) count -= 1;
-  return Math.max(count, 1);
+// Automated Readability Index of the page body, measured the way ramp-check
+// measures a rendered page (its src/checks/reading-level.js): headings and
+// code are left out, every line is its own sentence unless it ends in . ! ?,
+// and capitalized words that don't start a sentence are dropped as names.
+// Source lines are joined first so a paragraph wrapped over several lines
+// reads as one block, while list items, table rows and HTML blocks stay
+// separate, as they are on the page.
+const READING_LEVEL_MAX_GRADE = 9; // end of lower secondary (WCAG 3.1.5)
+const READING_LEVEL_MIN_WORDS = 100;
+
+function bodyText(lines, ext, startLine) {
+  const blocks = [];
+  let current = [];
+  const flush = () => {
+    if (current.length) blocks.push(current.join(' '));
+    current = [];
+  };
+  let inFence = false;
+  let inCode = false;
+  for (let i = startLine - 1; i < lines.length; i++) {
+    const raw = lines[i];
+    if (/^\s*(```|~~~)/.test(raw)) { inFence = !inFence; flush(); continue; }
+    if (inFence) continue;
+    if (/<(script|style|pre)\b/i.test(raw)) inCode = true;
+    if (inCode) {
+      if (/<\/(script|style|pre)>/i.test(raw)) inCode = false;
+      flush();
+      continue;
+    }
+    if (/<h[1-6]\b/i.test(raw) || (ext === '.md' && /^#{1,6}\s/.test(raw))) { flush(); continue; }
+    const plain = ext === '.md' ? stripMarkdown(stripTags(raw)) : stripTags(raw);
+    if (!plain) { flush(); continue; }
+    const ownLine = /^\s*([-*+]|\d+\.|\|)\s/.test(raw)
+      || /<\/?(p|li|td|th|tr|div|dt|dd|br|section|figcaption|blockquote)\b/i.test(raw);
+    if (ownLine) {
+      flush();
+      blocks.push(plain);
+    } else {
+      current.push(plain);
+    }
+  }
+  flush();
+  return blocks.join('\n');
 }
 
-function fleschKincaidGrade(text) {
-  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean);
-  const words = text.split(/\s+/).filter(Boolean);
-  if (!sentences.length || !words.length) return null;
-  const syllables = words.reduce((sum, w) => sum + countSyllables(w), 0);
-  return 0.39 * (words.length / sentences.length) + 11.8 * (syllables / words.length) - 15.59;
+function automatedReadabilityIndex(text) {
+  let words = 0;
+  let characters = 0;
+  let sentences = 0;
+  for (const raw of text.split(/(?<=[.!?])\s+|\n+/)) {
+    const tokens = raw
+      .split(/\s+/)
+      .map((w) => w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, ''))
+      .filter(Boolean);
+    if (tokens.length === 0) continue;
+    sentences++;
+    tokens.forEach((w, i) => {
+      if (i > 0 && /^[A-Z]/.test(w)) return;
+      words++;
+      characters += w.replace(/[^A-Za-z0-9]/g, '').length;
+    });
+  }
+  if (!words || !sentences) return { words, sentences, ari: null };
+  const ari = Math.round((4.71 * (characters / words) + 0.5 * (words / sentences) - 21.43) * 10) / 10;
+  return { words, sentences, ari };
+}
+
+function checkReadingLevel(lines, ext, startLine, violations) {
+  const { words, sentences, ari } = automatedReadabilityIndex(bodyText(lines, ext, startLine));
+  if (ari === null || words < READING_LEVEL_MIN_WORDS) return;
+  if (Math.round(ari) <= READING_LEVEL_MAX_GRADE) return;
+  violations.push({
+    line: null,
+    severity: 'warn',
+    rule: 'reading-level',
+    message: `Reads at grade ${Math.round(ari)} (Automated Readability Index ${ari}: ${words} words in ${sentences} sentences); aim for grade ${READING_LEVEL_MAX_GRADE} or below with shorter sentences and words (WCAG 3.1.5)`,
+  });
+}
+
+// Unusual words (WCAG 3.1.3): the first use of a glossary word on a page
+// links to its glossary entry, with {% term "slug" %} or a link to
+// /glossary/#slug.
+function checkGlossaryTerms(content, proseLines, violations) {
+  GLOSSARY.forEach((entry) => {
+    if (new RegExp(`\\{%-?\\s*term\\s+["']${entry.slug}["']`).test(content)) return;
+    if (content.includes(`glossary/#${entry.slug}`)) return;
+    const re = new RegExp(`(^|[^\\w.-])(${entry.match.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\w-])`, 'i');
+    // Not in headings, captions, labels or table headers, and not in card
+    // text: a card is one big link, which would cover a link inside it.
+    const hit = proseLines.find(({ plain, raw }) => re.test(plain)
+      && !/^\s*#{1,6}\s|<h[1-6]\b|<caption\b|<label\b|<th\b|class="card-text/i.test(raw));
+    if (!hit) return;
+    // The first use is already link text: a link to the page that explains
+    // the word is a definition too (WCAG technique G55).
+    const linkSpans = [...hit.raw.matchAll(/\[[^\]]*\]\([^)]*\)|<a\b[\s\S]*?<\/a>/gi)]
+      .map((m) => [m.index, m.index + m[0].length]);
+    const first = hit.raw.match(new RegExp(re.source, 'i'));
+    if (first && linkSpans.some(([a, b]) => first.index >= a && first.index < b)) return;
+    violations.push({
+      line: hit.lineNo,
+      severity: 'warn',
+      rule: 'glossary-term',
+      message: `"${hit.plain.match(re)[2]}" is in the glossary; link its first use with {% term "${entry.slug}" %} (WCAG 3.1.3)`,
+    });
+  });
 }
 
 // Warn-level: markdown-syntax tables (| a | b |) don't render as <table> in
@@ -456,7 +573,16 @@ function lintFile(filePath) {
   const ext = path.extname(filePath).toLowerCase();
   if (!['.html', '.njk', '.md'].includes(ext)) return [];
 
-  const content = fs.readFileSync(filePath, 'utf8');
+  // Template comments and scripts aren't page text. Blank them out but keep
+  // their line breaks so line numbers still match the file.
+  const keepLines = (m) => m.replace(/[^\n]/g, ' ');
+  const content = fs.readFileSync(filePath, 'utf8')
+    .replace(/\{#[\s\S]*?#\}/g, keepLines)
+    .replace(/<script\b[\s\S]*?<\/script>/gi, keepLines);
+  // Files that build robots.txt, sitemap.xml or other non-page output, and
+  // redirect stubs, have no reader-facing prose.
+  const notAPage = /^permalink:\s*["']?[^"'\n]*\.(txt|xml|json|webmanifest)["']?\s*$/m.test(content)
+    || /http-equiv=["']refresh["']/i.test(content);
   const violations = [];
   const headings = extractHeadings(content, ext);
   checkSentenceCase(headings, violations);
@@ -469,8 +595,10 @@ function lintFile(filePath) {
   checkLinkText(links, violations);
   checkDuplicateLinkText(links, violations);
 
-  const proseLines = []; // { lineNo, plain }
-  const lines = content.split('\n');
+  const proseLines = []; // { lineNo, plain, raw }
+  // Template tags can span lines ({% set %} blocks of data); their insides
+  // aren't page text either.
+  const lines = content.replace(/\{%[\s\S]*?%\}/g, keepLines).split('\n');
   const frontmatterOpen = lines[0] && lines[0].trim() === '---';
   let frontmatterClosed = false;
   lines.forEach((rawLine, i) => {
@@ -493,7 +621,7 @@ function lintFile(filePath) {
     }
     const plain = ext === '.md' ? stripMarkdown(stripTags(rawLine)) : stripTags(rawLine);
     if (!plain) return;
-    proseLines.push({ lineNo, plain });
+    proseLines.push({ lineNo, plain, raw: rawLine });
     checkOxfordComma(plain, lineNo, violations);
     checkTerminology(plain, lineNo, violations);
     checkPassiveVoice(plain, lineNo, violations);
@@ -510,19 +638,16 @@ function lintFile(filePath) {
   if (!/(^|[\\/])_includes[\\/]/.test(filePath)) checkSectionLength(lines, ext, bodyLine, violations);
 
   const definedAcronyms = findDefinedAcronyms(proseLines.map((p) => p.plain));
+  findMarkedAbbreviations(content).forEach((a) => definedAcronyms.add(a));
   const seenAcronyms = new Set();
   proseLines.forEach(({ lineNo, plain }) => {
     checkAcronyms(plain, lineNo, definedAcronyms, seenAcronyms, violations);
   });
 
-  const grade = fleschKincaidGrade(proseLines.map((p) => p.plain).join(' '));
-  if (grade !== null && grade > 6) {
-    violations.push({
-      line: null,
-      severity: 'warn',
-      rule: 'reading-level',
-      message: `Estimated reading grade level ${grade.toFixed(1)} exceeds the 6th-grade target`,
-    });
+  const isPartial = /(^|[\\/])_includes[\\/]/.test(filePath);
+  if (!isPartial && !notAPage) {
+    checkReadingLevel(lines, ext, bodyLine, violations);
+    checkGlossaryTerms(content, proseLines.filter((p) => p.lineNo >= bodyLine), violations);
   }
 
   return violations;

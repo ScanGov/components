@@ -56,6 +56,9 @@ const trackedFiles = [
   { source: '_data/messages.json', sibling: 'src/shared/messages.json' },
   'public/js/messages.js',
   'public/js/field-errors.js',
+  '_data/abbreviations.json',
+  '_data/glossary.json',
+  '_config/plain-language.js',
   { source: 'content-lint/check-messages.js', sibling: 'scripts/check-messages.cjs' },
   { source: 'scripts/scan-state-alert.mjs', sibling: 'src/shared/scanstatealert.mjs' },
   // Root templates are copied into each site's content/ directory (see README.md).
