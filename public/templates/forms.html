@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="../css/scangov.css">
+  <script src="theme.js"></script>
 </head>
 <body>
 
@@ -52,7 +53,7 @@
             <textarea class="form-control" id="input-textarea" rows="3"></textarea>
           </div>
         </form>
-        <pre class="border rounded p-3 small mb-5"><code>&lt;div class="mb-3"&gt;
+        <pre tabindex="0" class="border rounded p-3 small mb-5"><code>&lt;div class="mb-3"&gt;
   &lt;label for="input-email" class="form-label"&gt;Email address&lt;/label&gt;
   &lt;input type="email" class="form-control" id="input-email"&gt;
 &lt;/div&gt;</code></pre>
@@ -68,7 +69,7 @@
           <label for="input-search" class="form-label visually-hidden">Search</label>
           <input type="search" class="form-control shadow" id="input-search" placeholder="Search sites…" aria-label="Search">
         </div>
-        <pre class="border rounded p-3 small mb-5"><code>&lt;input type="search" class="form-control shadow" id="search"
+        <pre tabindex="0" class="border rounded p-3 small mb-5"><code>&lt;input type="search" class="form-control shadow" id="search"
   placeholder="Search…" aria-label="Search"&gt;</code></pre>
 
         <!-- Select -->
@@ -86,7 +87,7 @@
             <option>Usability</option>
           </select>
         </div>
-        <pre class="border rounded p-3 small mb-5"><code>&lt;label for="input-select" class="form-label"&gt;Indicator&lt;/label&gt;
+        <pre tabindex="0" class="border rounded p-3 small mb-5"><code>&lt;label for="input-select" class="form-label"&gt;Indicator&lt;/label&gt;
 &lt;select class="form-select" id="input-select"&gt;
   &lt;option selected&gt;All indicators&lt;/option&gt;
   &lt;option&gt;Accessibility&lt;/option&gt;
@@ -112,7 +113,7 @@
             <label class="form-check-label" for="check-3">example.gov (disabled)</label>
           </div>
         </div>
-        <pre class="border rounded p-3 small mb-5"><code>&lt;div class="form-check mb-2"&gt;
+        <pre tabindex="0" class="border rounded p-3 small mb-5"><code>&lt;div class="form-check mb-2"&gt;
   &lt;input class="form-check-input" type="checkbox" id="check-1"&gt;
   &lt;label class="form-check-label" for="check-1"&gt;Label&lt;/label&gt;
 &lt;/div&gt;</code></pre>
@@ -123,7 +124,7 @@
           <label for="input-file" class="form-label">Upload domain list</label>
           <input class="form-control" type="file" id="input-file" accept=".csv,.txt">
         </div>
-        <pre class="border rounded p-3 small mb-5"><code>&lt;label for="input-file" class="form-label"&gt;Upload domain list&lt;/label&gt;
+        <pre tabindex="0" class="border rounded p-3 small mb-5"><code>&lt;label for="input-file" class="form-label"&gt;Upload domain list&lt;/label&gt;
 &lt;input class="form-control" type="file" id="input-file" accept=".csv,.txt"&gt;</code></pre>
 
         <!-- Validation states -->
@@ -145,7 +146,7 @@
             <div class="invalid-feedback">Enter a valid domain, e.g. <code>agency.gov</code>.</div>
           </div>
         </form>
-        <pre class="border rounded p-3 small"><code>&lt;input type="text" class="form-control is-valid" id="..."&gt;
+        <pre tabindex="0" class="border rounded p-3 small"><code>&lt;input type="text" class="form-control is-valid" id="..."&gt;
 &lt;div class="valid-feedback"&gt;Looks good.&lt;/div&gt;
 
 &lt;input type="text" class="form-control is-invalid" id="..."&gt;
