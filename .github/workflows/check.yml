@@ -35,3 +35,6 @@ jobs:
 
       - name: No justified text (WCAG AAA 1.4.8)
         run: node scripts/check-css.js
+
+      - name: Pattern page structure (landmarks, breadcrumbs, icons, new tabs)
+        run: node scripts/check-structure.js public/templates --skip=email.html

@@ -16,7 +16,9 @@
     "lint:messages": "node content-lint/check-messages.js",
     "lint:contrast": "node scripts/check-contrast.js",
     "lint:css": "node scripts/check-css.js",
-    "lint": "npm run lint:messages && npm run lint:contrast && npm run lint:css",
+    "check:structure": "node scripts/check-structure.js",
+    "lint:structure": "node scripts/check-structure.js public/templates --skip=email.html",
+    "lint": "npm run lint:messages && npm run lint:contrast && npm run lint:css && npm run lint:structure",
     "serve:a11y": "node scripts/serve-site.mjs . 8080",
     "a11y": "ramp-check --config ramp-check.templates.config.mjs"
   },
