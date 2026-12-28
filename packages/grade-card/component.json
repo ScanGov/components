@@ -14,8 +14,8 @@
     { "selector": ".sg-grade-card__value", "tokens": "--sg-font-bold", "notes": "Tabular-numeral grade or headline count (3.25rem default, 2.375rem on .sg-grade-card--sm)." },
     { "selector": ".sg-grade-card--success", "tokens": "--sg-status-success-bg, --sg-status-success-fg", "notes": "Grade A palette (#13171f ink on green in both themes)." },
     { "selector": ".sg-grade-card--warning", "tokens": "--sg-status-warning-bg, --sg-status-warning-fg", "notes": "Grade B or C palette (#000000 ink on #face00)." },
-    { "selector": ".sg-grade-card--danger", "tokens": "--sg-status-danger-bg, --sg-status-danger-fg", "notes": "Grade D or F palette (#ffffff ink on #e41d3d; dark header tint preserves >= 4.5:1 contrast)." },
-    { "selector": ".sg-grade-card--inaccessible", "tokens": "--sg-status-inaccessible-bg, --sg-status-inaccessible-fg", "notes": "Unreachable or ungraded site palette (#ffffff ink on #6c757d)." }
+    { "selector": ".sg-grade-card--danger", "tokens": "--sg-status-danger-bg, --sg-status-danger-fg", "notes": "Grade D or F palette (#13171f ink on #ff8595 in dark, #ffffff ink on #a8102a in light; 7:1 or better, header tint follows the ink)." },
+    { "selector": ".sg-grade-card--inaccessible", "tokens": "--sg-status-inaccessible-bg, --sg-status-inaccessible-fg", "notes": "Unreachable or ungraded site palette (#13171f ink on #a0a8b2 in dark, #ffffff ink on #4b5563 in light)." }
   ],
   "bootstrapUsage": {
     "withoutBootstrap": "Wrap cards in <div class=\"sg-grade-grid\">...</div> with tokens.css + grade-card.css.",

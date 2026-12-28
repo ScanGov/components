@@ -16,10 +16,14 @@
   --sg-primary-text: var(--bs-primary-text, #13171f);
   --sg-link: var(--bs-link-color, #4fb8f0);
   --sg-focus-ring: var(--bs-link-color, #4fb8f0);
-  --sg-status-success-bg: var(--bs-success, #7e9c1d);
+  --sg-status-success-bg: var(--bs-success, #98ba2e);
   --sg-status-warning-bg: var(--bs-warning, #face00);
-  --sg-status-danger-bg: var(--bs-danger, #e41d3d);
-  --sg-status-inaccessible-bg: var(--bs-inaccessible, #6c757d);
+  --sg-status-danger-bg: var(--bs-danger, #ff8595);
+  --sg-status-inaccessible-bg: var(--sg-inaccessible-bg, #a0a8b2);
+  --sg-status-success-fg: var(--bs-text-success, #13171f);
+  --sg-status-warning-fg: var(--bs-text-warning, #000000);
+  --sg-status-danger-fg: var(--bs-text-danger, #13171f);
+  --sg-status-inaccessible-fg: var(--sg-on-inaccessible, #13171f);
 }
 
 [data-bs-theme="light"],
@@ -27,12 +31,16 @@
   --sg-bg: var(--bs-body-bg, #ffffff);
   --sg-bg-subtle: var(--bs-body-secondary-bg, #f4f6f9);
   --sg-text: var(--bs-body-color, #13171f);
-  --sg-primary: var(--bs-primary, #2563eb);
+  --sg-primary: var(--bs-primary, #1e42ad);
   --sg-primary-text: var(--bs-primary-text, #ffffff);
-  --sg-link: var(--bs-link-color, #2563eb);
-  --sg-focus-ring: var(--bs-link-color, #2563eb);
-  --sg-status-success-bg: var(--bs-success, #7fb135);
-  --sg-status-warning-bg: var(--bs-warning, #face00);
-  --sg-status-danger-bg: var(--bs-danger, #e41d3d);
-  --sg-status-inaccessible-bg: var(--bs-inaccessible, #6c757d);
+  --sg-link: var(--bs-link-color, #1e42ad);
+  --sg-focus-ring: var(--bs-link-color, #1e42ad);
+  --sg-status-success-bg: var(--bs-success, #165e2a);
+  --sg-status-warning-bg: var(--bs-warning, #684c00);
+  --sg-status-danger-bg: var(--bs-danger, #a8102a);
+  --sg-status-inaccessible-bg: var(--sg-inaccessible-bg, #4b5563);
+  --sg-status-success-fg: var(--bs-text-success, #ffffff);
+  --sg-status-warning-fg: var(--bs-text-warning, #ffffff);
+  --sg-status-danger-fg: var(--bs-text-danger, #ffffff);
+  --sg-status-inaccessible-fg: var(--sg-on-inaccessible, #ffffff);
 }

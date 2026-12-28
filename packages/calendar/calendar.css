@@ -5,7 +5,7 @@
 :where(sg-calendar) {
   --sg-cal-ink: var(--sg-text, inherit);
   --sg-cal-muted: var(--sg-text-muted, #4a5568);
-  --sg-cal-accent: var(--sg-primary, #2563eb);
+  --sg-cal-accent: var(--sg-primary, #1e42ad);
   --sg-cal-on-accent: var(--sg-primary-text, #ffffff);
   --sg-cal-line: var(--sg-border-strong, rgba(255, 255, 255, 0.26));
   --sg-cal-surface: transparent;

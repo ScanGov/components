@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "sourceHash": "0c482872c8eccc35c63ff376bea40eed414136ad61004d73753e7ca0e7bf81bc",
+  "sourceHash": "789678eb59117577a79cef82d0cb20759955cdb1b0e2bbe89b1dda0dcbf5186e",
   "status": "passed",
   "target": "/harness/bar-chart/",
   "tool": "ramp-check",
@@ -20,5 +20,5 @@
   },
   "cellsChecked": 4,
   "findingsCount": 0,
-  "checkedAt": "2026-12-27T20:00:21.512Z"
+  "checkedAt": "2026-12-28T16:35:15.576Z"
 }

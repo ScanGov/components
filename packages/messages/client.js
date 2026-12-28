@@ -61,7 +61,7 @@ export function renderMessageElement(key, vars = {}, opts = {}) {
 
 export function showToast({ severity = 'success', text = '', title = '' } = {}) {
   const cleanSeverity = ['danger', 'warning', 'info', 'success'].includes(severity) ? severity : 'success';
-  const stays = cleanSeverity === 'danger' || cleanSeverity === 'warning';
+  const problem = cleanSeverity === 'danger' || cleanSeverity === 'warning';
   let holder = document.getElementById('sg-toast-region');
   if (!holder) {
     holder = document.createElement('div');
@@ -76,7 +76,7 @@ export function showToast({ severity = 'success', text = '', title = '' } = {}) 
   const item = document.createElement('div');
   item.className = `sg-toast sg-toast--${cleanSeverity}`;
   item.dataset.text = text;
-  item.setAttribute('role', stays ? 'alert' : 'status');
+  item.setAttribute('role', problem ? 'alert' : 'status');
 
   const body = document.createElement('div');
   body.className = 'sg-toast__body';
@@ -91,17 +91,14 @@ export function showToast({ severity = 'success', text = '', title = '' } = {}) 
   body.appendChild(line);
   item.appendChild(body);
 
-  if (stays) {
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'sg-toast__close';
-    closeBtn.setAttribute('aria-label', 'Close notification');
-    closeBtn.textContent = '×';
-    closeBtn.addEventListener('click', () => item.remove());
-    item.appendChild(closeBtn);
-  } else {
-    window.setTimeout(() => item.remove(), 6000);
-  }
+  // Every toast stays until it is closed (WCAG AAA 2.2.3 no timing).
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'sg-toast__close';
+  closeBtn.setAttribute('aria-label', 'Close notification');
+  closeBtn.textContent = '×';
+  closeBtn.addEventListener('click', () => item.remove());
+  item.appendChild(closeBtn);
 
   holder.appendChild(item);
   return item;

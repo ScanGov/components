@@ -112,7 +112,7 @@ a.sg-grade-card:focus-visible,
 
 /* Status color variants — letter grade or numeric text always accompanies color */
 .sg-grade-card--success {
-  background-color: var(--sg-status-success-bg, #7e9c1d);
+  background-color: var(--sg-status-success-bg, #98ba2e);
   color: var(--sg-status-success-fg, #13171f);
   border-color: rgba(0, 0, 0, 0.18);
 }
@@ -124,38 +124,48 @@ a.sg-grade-card:focus-visible,
 }
 
 .sg-grade-card--danger {
-  background-color: var(--sg-status-danger-bg, #e41d3d);
-  color: var(--sg-status-danger-fg, #ffffff);
+  background-color: var(--sg-status-danger-bg, #ff8595);
+  color: var(--sg-status-danger-fg, #13171f);
   border-color: rgba(0, 0, 0, 0.22);
 }
 
 .sg-grade-card--inaccessible {
-  background-color: var(--sg-status-inaccessible-bg, #6c757d);
-  color: var(--sg-status-inaccessible-fg, #ffffff);
+  background-color: var(--sg-status-inaccessible-bg, #a0a8b2);
+  color: var(--sg-status-inaccessible-fg, #13171f);
   border-color: rgba(0, 0, 0, 0.22);
 }
 
 .sg-grade-card--success .sg-grade-card__header,
-.sg-grade-card--warning .sg-grade-card__header {
+.sg-grade-card--warning .sg-grade-card__header,
+.sg-grade-card--danger .sg-grade-card__header,
+.sg-grade-card--inaccessible .sg-grade-card__header {
   background-color: rgba(255, 255, 255, 0.16);
   border-bottom-color: rgba(0, 0, 0, 0.14);
 }
 
 .sg-grade-card--success .sg-grade-card__footer,
-.sg-grade-card--warning .sg-grade-card__footer {
+.sg-grade-card--warning .sg-grade-card__footer,
+.sg-grade-card--danger .sg-grade-card__footer,
+.sg-grade-card--inaccessible .sg-grade-card__footer {
   border-top-color: rgba(0, 0, 0, 0.14);
 }
 
-/* White text on red or gray loses 4.5:1 contrast under a white overlay or
-   hover brightness filter; use a subtle dark cap and shadow-only hover. */
-.sg-grade-card--danger .sg-grade-card__header,
-.sg-grade-card--inaccessible .sg-grade-card__header {
+/* Light theme: every status fill carries white text, which loses contrast
+   under a white overlay or a hover brightness filter; use a subtle dark cap
+   and shadow-only hover. In dark theme they carry dark text and take the
+   white cap above (7:1, WCAG AAA 1.4.6). */
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--success .sg-grade-card__header,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--warning .sg-grade-card__header,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--danger .sg-grade-card__header,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--inaccessible .sg-grade-card__header {
   background-color: rgba(0, 0, 0, 0.14);
   border-bottom-color: rgba(255, 255, 255, 0.2);
 }
 
-.sg-grade-card--danger .sg-grade-card__footer,
-.sg-grade-card--inaccessible .sg-grade-card__footer {
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--success .sg-grade-card__footer,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--warning .sg-grade-card__footer,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--danger .sg-grade-card__footer,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--inaccessible .sg-grade-card__footer {
   border-top-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -163,7 +173,13 @@ a.sg-grade-card--success:hover,
 a.sg-grade-card--warning:hover,
 .sg-grade-card--success.sg-grade-card--interactive:hover,
 .sg-grade-card--warning.sg-grade-card--interactive:hover {
-  filter: brightness(0.97);
+  /* Brighten, never darken, a fill with dark text (keeps 7:1). */
+  filter: brightness(1.08);
+}
+
+:is([data-sg-theme="light"], [data-bs-theme="light"]) :is(a.sg-grade-card--success, a.sg-grade-card--warning, .sg-grade-card--success.sg-grade-card--interactive, .sg-grade-card--warning.sg-grade-card--interactive):hover {
+  /* White text in light theme: shadow-only hover. */
+  filter: none;
 }
 
 @media (forced-colors: active) {

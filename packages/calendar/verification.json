@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "sourceHash": "76ec0398f907b90fbc0945402fbd31eaca90f1e786a0264fdb93eb0f9a5e216b",
+  "sourceHash": "effd668398e7e3b8a9c3cc0ea892025c474ddf237da700b6cad266add6c0fded",
   "status": "passed",
   "target": "/harness/calendar/",
   "tool": "ramp-check",
@@ -20,5 +20,5 @@
   },
   "cellsChecked": 4,
   "findingsCount": 0,
-  "checkedAt": "2026-12-27T20:00:21.512Z"
+  "checkedAt": "2026-12-28T16:35:15.576Z"
 }

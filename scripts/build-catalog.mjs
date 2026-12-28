@@ -440,7 +440,7 @@ function buildFixtures() {
         id: 'captioned-figure',
         label: 'Captioned figure image',
         html: renderFigureImage({
-          src: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240"><rect width="640" height="240" fill="#141525"/><rect x="36" y="44" width="180" height="152" rx="8" fill="#7e9c1d"/><rect x="236" y="44" width="180" height="152" rx="8" fill="#face00"/><rect x="436" y="44" width="168" height="152" rx="8" fill="#e41d3d"/></svg>'),
+          src: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240"><rect width="640" height="240" fill="#141525"/><rect x="36" y="44" width="180" height="152" rx="8" fill="#98ba2e"/><rect x="236" y="44" width="180" height="152" rx="8" fill="#face00"/><rect x="436" y="44" width="168" height="152" rx="8" fill="#ff8595"/></svg>'),
           alt: 'Three status cards illustrating Grade A green, Grade B yellow, and Grade F red fills',
           width: '640',
           height: '240',
