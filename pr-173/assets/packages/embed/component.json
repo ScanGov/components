@@ -1,0 +1,41 @@
+{
+  "slug": "embed",
+  "title": "Privacy-safe embeds, audio, and figures",
+  "category": "ui",
+  "delivery": "template-and-element",
+  "deliveryLabel": "Zero-JS media markup + click-to-load <sg-embed>",
+  "summary": "Click-to-load video and map frames that block third-party tracking until requested, native HTML audio cards with <details> transcripts, and captioned figures.",
+  "requiresClientJs": false,
+  "stylesheets": ["embed.css"],
+  "clientScripts": ["client.js"],
+  "sourceFiles": ["index.js", "client.js", "embed.css"],
+  "classTokens": [
+    { "selector": ".sg-embed, .sg-embed-start", "tokens": "--sg-bg-subtle, --sg-bg, --sg-text, --sg-border-strong, --sg-shadow", "notes": "16:9 click-to-load trigger button; allowlists youtube-nocookie.com, player.vimeo.com, and google.com/maps." },
+    { "selector": ".sg-audio-card, .sg-transcript", "tokens": "--sg-bg, --sg-bg-subtle, --sg-border, --sg-text-muted, --sg-shadow", "notes": "Native <audio controls> and zero-JS <details> transcript replacing Plyr and Bootstrap Collapse." },
+    { "selector": ".sg-figure, .sg-figure__caption", "tokens": "--sg-border, --sg-radius, --sg-text-muted, --sg-link", "notes": "Responsive bordered image and hairline-underlined caption." }
+  ],
+  "bootstrapUsage": {
+    "withoutBootstrap": "Load tokens.css + embed.css and @scangov/embed/client. Needs no Plyr JS, Font Awesome, or Bootstrap Collapse.",
+    "withBootstrap": "Replaces audio.html, transcript.html, image.html, and raw YouTube iframes inside Bootstrap layouts."
+  },
+  "props": [
+    { "name": "src", "type": "string", "default": "required", "description": "Embed URL (youtube-nocookie.com/embed/*, player.vimeo.com/video/*, google.com/maps/*) or media file path." },
+    { "name": "kind", "type": "\"video\" | \"map\"", "default": "\"video\"", "description": "Controls button wording and autoplay behavior on <sg-embed>." },
+    { "name": "title", "type": "string", "default": "\"Video\"", "description": "Accessible frame title announced on the activation button and iframe." },
+    { "name": "transcript", "type": "Array<string>", "default": "[]", "description": "Paragraphs rendered inside renderAudioOverview()'s <details> transcript." }
+  ],
+  "examples": {
+    "html": "<link rel=\"stylesheet\" href=\"/css/tokens.css\">\n<link rel=\"stylesheet\" href=\"/css/embed.css\">\n<script type=\"module\" src=\"/js/embed-client.js\"></script>\n\n<sg-embed class=\"sg-embed\" src=\"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ\" kind=\"video\" title=\"Accessibility audit walkthrough\">\n  <p class=\"sg-embed-fallback\"><a href=\"https://www.youtube.com/watch?v=dQw4w9WgXcQ\">Watch video: Accessibility audit walkthrough</a></p>\n</sg-embed>",
+    "eleventy": "// eleventy.config.js\nimport { renderEmbed, renderAudioOverview, renderFigureImage } from '@scangov/embed';\n\neleventyConfig.addShortcode('sgEmbed', renderEmbed);\neleventyConfig.addShortcode('sgAudio', renderAudioOverview);\neleventyConfig.addShortcode('sgFigure', renderFigureImage);",
+    "vue": "<script setup>\nimport '@scangov/tokens/tokens.css';\nimport '@scangov/embed/embed.css';\nimport '@scangov/embed/client';\n\ndefineProps({ src: String, href: String, title: String });\n</script>\n\n<template>\n  <sg-embed class=\"sg-embed\" :src=\"src\" kind=\"video\" :title=\"title\">\n    <p class=\"sg-embed-fallback\"><a :href=\"href || src\">Watch video: {{ title }}</a></p>\n  </sg-embed>\n</template>",
+    "svelte": "<script>\n  import '@scangov/tokens/tokens.css';\n  import '@scangov/embed/embed.css';\n  import '@scangov/embed/client';\n\n  let { src, href = '', title } = $props();\n</script>\n\n<sg-embed class=\"sg-embed\" {src} kind=\"video\" {title}>\n  <p class=\"sg-embed-fallback\"><a href={href || src}>Watch video: {title}</a></p>\n</sg-embed>",
+    "preact": "import '@scangov/tokens/tokens.css';\nimport '@scangov/embed/embed.css';\nimport '@scangov/embed/client';\n\nexport function VideoEmbed({ src, href, title }) {\n  return (\n    <sg-embed class=\"sg-embed\" src={src} kind=\"video\" title={title}>\n      <p class=\"sg-embed-fallback\"><a href={href || src}>Watch video: {title}</a></p>\n    </sg-embed>\n  );\n}"
+  },
+  "screenReader": {
+    "validatedVersion": null,
+    "reviewedAt": null,
+    "reviewer": "",
+    "assistiveTech": "",
+    "notes": ""
+  }
+}

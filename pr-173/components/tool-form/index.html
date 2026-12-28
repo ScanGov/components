@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Single-field scanner and tool form (v0.1.0) - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-173/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-173/assets/catalog.css">
+  <link rel="stylesheet" href="/components/pr-173/assets/packages/tool-form/tool-form.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-173/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-173/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-173/">Components</a></li>
+          <li><a href="/components/pr-173/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-173/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-173/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-173/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-173/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <nav aria-label="Breadcrumb">
+      <ol class="sg-doc-breadcrumb">
+        <li><a href="/components/pr-173/">Components</a></li>
+        <li>UI components</li>
+        <li aria-current="page">Single-field scanner and tool form</li>
+      </ol>
+    </nav>
+
+    <h1>Single-field scanner and tool form</h1>
+    <p class="sg-doc-lead">Large accessible input form with required indicator, optional extra fields slot, primary action button, and secondary Reset button for ScanGov diagnostic tools.</p>
+    <ul class="sg-doc-meta-list">
+      <li>Package: @scangov/tool-form</li>
+      <li>Version: v0.1.0</li>
+      <li>Release tag: tool-form-v0.1.0</li>
+      <li>Delivery: Zero-JS HTML renderer &amp; copyable template</li>
+    </ul>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-173/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-173/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-173/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/nav-menu/"><span>Site header, sidenav, and table of contents</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/tool-form/" aria-current="page"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-173/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-173/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-173/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-173/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="interactive-preview">Interactive preview</h2>
+      <div class="sg-doc-stage">
+        <div class="sg-doc-toolbar">
+          
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview surface theme">
+            <span class="sg-doc-toolgroup__label">Surface</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="inherit" aria-pressed="true">Match page</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview width">
+            <span class="sg-doc-toolgroup__label">Width</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="full" aria-pressed="true">Full</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="768" aria-pressed="false">768px</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="320" aria-pressed="false">320px</button>
+          </div>
+        </div>
+        <div class="sg-doc-canvas-outer">
+          <div class="sg-doc-canvas-inner">
+            <div class="sg-doc-fixture" data-fixture-panel="bot-scanner"><form class="sg-tool-form" id="preview-bot-form"><div class="sg-tool-form__field"><label class="sg-tool-form__label" for="preview-bot-site">Domain <span class="sg-tool-form__req" aria-hidden="true">*</span></label><input class="sg-tool-form__input" type="text" name="site" id="preview-bot-site" placeholder="traviscountytx.gov" value="" aria-describedby="preview-bot-site-help" required><p class="sg-tool-form__help" id="preview-bot-site-help">Enter a public domain to check robots.txt and automated crawler access.</p></div><div class="sg-tool-form__actions"><button type="submit" class="sg-tool-btn sg-tool-btn--primary" id="preview-bot-submit">Check bot access</button><button type="reset" class="sg-tool-btn" id="preview-bot-reset"><svg class="sg-tool-form__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg><span>Reset</span></button></div></form></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="verification-and-install">Verification, install, and upgrade</h2>
+      <div class="sg-doc-verify-grid">
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
+          <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">wcag22-aa across 4 matrix states (2026-12-28).</p>
+        </div>
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
+          <div><span class="sg-badge sg-badge--warning">Not screen reader reviewed (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">Set &quot;validatedVersion&quot;: &quot;0.1.0&quot; in component.json after testing with a screen reader.</p>
+          
+          <p class="sg-doc-panel__detail">Set <code>"validatedVersion": "0.1.0"</code> in <a href="https://github.com/ScanGov/components/edit/main/packages/tool-form/component.json">packages/tool-form/component.json on GitHub</a> (<a href="/components/pr-173/guides/screen-reader-reviews/">review guide</a>).</p>
+        </div>
+      </div>
+
+      <div class="sg-doc-install-card">
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Add to package.json (GitHub Release tarball)</div>
+            <code id="install-dep-tool-form">&quot;@scangov/tool-form&quot;: &quot;https://github.com/ScanGov/components/releases/download/tool-form-v0.1.0/scangov-tool-form-0.1.0.tgz&quot;</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="install-dep-tool-form">Copy dependency</button>
+        </div>
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Install or upgrade to v0.1.0 via CLI</div>
+            <code id="upgrade-cmd-tool-form">npm install @scangov/tool-form@https://github.com/ScanGov/components/releases/download/tool-form-v0.1.0/scangov-tool-form-0.1.0.tgz</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="upgrade-cmd-tool-form">Copy command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="usage-and-source">Usage and source code</h2>
+      <div class="sg-doc-tabs">
+        <div role="tablist" aria-label="Framework examples and package source" class="sg-doc-tablist">
+          <button type="button" role="tab" class="sg-doc-tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">HTML / Template</button><button type="button" role="tab" class="sg-doc-tab" id="tab-eleventy" aria-controls="panel-eleventy" aria-selected="false" tabindex="-1">11ty &amp; Node</button><button type="button" role="tab" class="sg-doc-tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1">Vue 3</button><button type="button" role="tab" class="sg-doc-tab" id="tab-svelte" aria-controls="panel-svelte" aria-selected="false" tabindex="-1">Svelte 5</button><button type="button" role="tab" class="sg-doc-tab" id="tab-preact" aria-controls="panel-preact" aria-selected="false" tabindex="-1">Preact</button><button type="button" role="tab" class="sg-doc-tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source (3)</button>
+        </div>
+        <div role="tabpanel" class="sg-doc-tabpanel" id="panel-html" aria-labelledby="tab-html"><div class="sg-doc-codebar"><span class="sg-doc-filename">HTML / Template usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-tool-form-html">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-tool-form-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tool-form.css&quot;&gt;
+
+&lt;form class=&quot;sg-tool-form&quot; id=&quot;bot-scan-form&quot;&gt;
+  &lt;div class=&quot;sg-tool-form__field&quot;&gt;
+    &lt;label class=&quot;sg-tool-form__label&quot; for=&quot;site&quot;&gt;Domain &lt;span class=&quot;sg-tool-form__req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input class=&quot;sg-tool-form__input&quot; type=&quot;text&quot; name=&quot;site&quot; id=&quot;site&quot; placeholder=&quot;county.gov&quot; required&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;sg-tool-form__actions&quot;&gt;
+    &lt;button type=&quot;submit&quot; class=&quot;sg-tool-btn sg-tool-btn--primary&quot; id=&quot;submitbutton&quot;&gt;Check bot access&lt;/button&gt;
+    &lt;button type=&quot;reset&quot; class=&quot;sg-tool-btn&quot; id=&quot;resetbutton&quot;&gt;Reset&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-eleventy" aria-labelledby="tab-eleventy" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">11ty &amp; Node usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-tool-form-eleventy">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-tool-form-eleventy">// eleventy.config.js
+import { renderToolForm } from &#39;@scangov/tool-form&#39;;
+
+eleventyConfig.addShortcode(&#39;sgToolForm&#39;, renderToolForm);</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-tool-form-vue">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-tool-form-vue">&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/tool-form/tool-form.css&#39;;
+import { renderToolForm } from &#39;@scangov/tool-form&#39;;
+
+defineEmits([&#39;submitDomain&#39;]);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div
+    @submit.prevent=&quot;$emit(&#39;submitDomain&#39;, new FormData($event.target).get(&#39;site&#39;))&quot;
+    v-html=&quot;renderToolForm({ label: &#39;Page address&#39;, placeholder: &#39;https://county.gov&#39;, submitLabel: &#39;Score readability&#39; })&quot;
+  /&gt;
+&lt;/template&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-tool-form-svelte">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-tool-form-svelte">&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import &#39;@scangov/tool-form/tool-form.css&#39;;
+  import { renderToolForm } from &#39;@scangov/tool-form&#39;;
+
+  let { onScan } = $props();
+&lt;/script&gt;
+
+&lt;div onsubmit={(e) =&gt; { e.preventDefault(); onScan?.(new FormData(e.target).get(&#39;site&#39;)); }}&gt;
+  {@html renderToolForm({ label: &#39;Domain&#39;, submitLabel: &#39;Check bot access&#39; })}
+&lt;/div&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-preact" aria-labelledby="tab-preact" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-tool-form-preact">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-tool-form-preact">import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/tool-form/tool-form.css&#39;;
+import { renderToolForm } from &#39;@scangov/tool-form&#39;;
+
+export function ScannerForm({ onScan }) {
+  return (
+    &lt;div
+      onSubmit={(e) =&gt; { e.preventDefault(); onScan?.(new FormData(e.target).get(&#39;site&#39;)); }}
+      dangerouslySetInnerHTML={{ __html: renderToolForm({ label: &#39;Domain&#39;, submitLabel: &#39;Check bot access&#39; }) }}
+    /&gt;
+  );
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/tool-form/index.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-tool-form-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-tool-form-0">// Zero-JS scanner &amp; tool form renderer for @scangov/tool-form.
+// Replaces _includes/tool-form.html for tools such as Readability Scan and Good Bot Scan.
+
+function esc(value) {
+  return String(value ?? &#39;&#39;)
+    .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+    .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+    .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+    .replace(/&quot;/g, &#39;&amp;quot;&#39;)
+    .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+}
+
+const RESET_SVG = `&lt;svg class=&quot;sg-tool-form__icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M3 12a9 9 0 1 0 3-6.7L3 8&quot;/&gt;&lt;polyline points=&quot;3 3 3 8 8 8&quot;/&gt;&lt;/svg&gt;`;
+
+/**
+ * Render an accessible single-field tool form with primary submit and secondary reset buttons.
+ */
+export function renderToolForm({
+  id = &#39;sg-tool-form&#39;,
+  action = &#39;&#39;,
+  method = &#39;get&#39;,
+  fieldName = &#39;site&#39;,
+  fieldId = &#39;&#39;,
+  inputType = &#39;text&#39;,
+  label = &#39;Domain&#39;,
+  placeholder = &#39;example.gov&#39;,
+  helpText = &#39;&#39;,
+  required = true,
+  value = &#39;&#39;,
+  submitLabel = &#39;Run scan&#39;,
+  submitId = &#39;submitbutton&#39;,
+  resetLabel = &#39;Reset&#39;,
+  resetId = &#39;resetbutton&#39;,
+  extraHtml = &#39;&#39;,
+} = {}) {
+  const resolvedFieldId = fieldId || fieldName || &#39;site&#39;;
+  const helpId = helpText ? `${resolvedFieldId}-help` : &#39;&#39;;
+  return `&lt;form class=&quot;sg-tool-form&quot; id=&quot;${esc(id)}&quot;${action ? ` action=&quot;${esc(action)}&quot; method=&quot;${esc(method)}&quot;` : &#39;&#39;}&gt;`
+    + `&lt;div class=&quot;sg-tool-form__field&quot;&gt;`
+    + `&lt;label class=&quot;sg-tool-form__label&quot; for=&quot;${esc(resolvedFieldId)}&quot;&gt;${esc(label)}`
+    + (required ? ` &lt;span class=&quot;sg-tool-form__req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;` : &#39;&#39;)
+    + `&lt;/label&gt;`
+    + `&lt;input class=&quot;sg-tool-form__input&quot; type=&quot;${esc(inputType)}&quot; name=&quot;${esc(fieldName)}&quot; id=&quot;${esc(resolvedFieldId)}&quot; placeholder=&quot;${esc(placeholder)}&quot; value=&quot;${esc(value)}&quot;${helpId ? ` aria-describedby=&quot;${esc(helpId)}&quot;` : &#39;&#39;}${required ? &#39; required&#39; : &#39;&#39;}&gt;`
+    + (helpText ? `&lt;p class=&quot;sg-tool-form__help&quot; id=&quot;${esc(helpId)}&quot;&gt;${esc(helpText)}&lt;/p&gt;` : &#39;&#39;)
+    + `&lt;/div&gt;`
+    + (extraHtml ? `&lt;div class=&quot;sg-tool-form__extra&quot;&gt;${extraHtml}&lt;/div&gt;` : &#39;&#39;)
+    + `&lt;div class=&quot;sg-tool-form__actions&quot;&gt;`
+    + `&lt;button type=&quot;submit&quot; class=&quot;sg-tool-btn sg-tool-btn--primary&quot; id=&quot;${esc(submitId)}&quot;&gt;${esc(submitLabel)}&lt;/button&gt;`
+    + `&lt;button type=&quot;reset&quot; class=&quot;sg-tool-btn&quot; id=&quot;${esc(resetId)}&quot;&gt;${RESET_SVG}&lt;span&gt;${esc(resetLabel)}&lt;/span&gt;&lt;/button&gt;`
+    + `&lt;/div&gt;`
+    + `&lt;/form&gt;`;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/tool-form/tool-form.css (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-tool-form-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-tool-form-1">/* @scangov/tool-form — Primary and secondary buttons with large tool input */
+
+.sg-tool-form {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 42rem;
+}
+
+.sg-tool-form__field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.sg-tool-form__label {
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--sg-text);
+}
+
+.sg-tool-form__req {
+  color: var(--sg-primary);
+}
+
+.sg-tool-form__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--sg-radius-lg);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: var(--sg-font-sans);
+  font-size: 1.0625rem;
+}
+
+.sg-tool-form__help {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--sg-text-muted);
+}
+
+.sg-tool-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.sg-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: var(--sg-font-sans);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+}
+
+.sg-tool-btn:hover {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-tool-btn--primary {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+}
+
+.sg-tool-btn--primary:hover {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+  filter: brightness(1.12);
+}
+
+.sg-tool-form__icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/tool-form/tool-form.njk (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-tool-form-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-tool-form-2">{# Copyable 11ty / Nunjucks template for @scangov/tool-form #}
+&lt;form class=&quot;sg-tool-form&quot; id=&quot;{{ toolFormId }}&quot;{% if toolFormAction %} action=&quot;{{ toolFormAction }}&quot;{% endif %}&gt;
+  &lt;div class=&quot;sg-tool-form__field&quot;&gt;
+    &lt;label class=&quot;sg-tool-form__label&quot; for=&quot;{{ toolFieldName or &#39;site&#39; }}&quot;&gt;
+      {{ toolFieldLabel }} &lt;span class=&quot;sg-tool-form__req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;input
+      type=&quot;text&quot;
+      class=&quot;sg-tool-form__input&quot;
+      name=&quot;{{ toolFieldName or &#39;site&#39; }}&quot;
+      id=&quot;{{ toolFieldName or &#39;site&#39; }}&quot;
+      placeholder=&quot;{{ toolPlaceholder }}&quot;
+      required&gt;
+  &lt;/div&gt;
+  {% if toolFormExtra %}&lt;div class=&quot;sg-tool-form__extra&quot;&gt;{{ toolFormExtra | safe }}&lt;/div&gt;{% endif %}
+  &lt;div class=&quot;sg-tool-form__actions&quot;&gt;
+    &lt;button type=&quot;submit&quot; class=&quot;sg-tool-btn sg-tool-btn--primary&quot; id=&quot;submitbutton&quot;&gt;{{ toolButtonLabel }}&lt;/button&gt;
+    &lt;button type=&quot;reset&quot; class=&quot;sg-tool-btn&quot; id=&quot;resetbutton&quot;&gt;Reset&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre></div></div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Load tokens.css + tool-form.css. Pairs directly with showFieldErrors() from @scangov/messages/client.</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Replaces tool-form.html while preserving #submitbutton and #resetbutton IDs expected by tool scripts.</p></div></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/pr-173/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Single-field scanner and tool form"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Single-field scanner and tool form</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-tool-form__label, .sg-tool-form__req</code></th><td><code>--sg-font-bold, --sg-text, --sg-primary</code></td><td>Field label paired with native required validation.</td></tr><tr><th scope="row"><code>.sg-tool-form__input</code></th><td><code>--sg-bg, --sg-text, --sg-border-strong, --sg-radius-lg, --sg-shadow-sm</code></td><td>Large 3rem input field sized for domain and URL entry.</td></tr><tr><th scope="row"><code>.sg-tool-btn, .sg-tool-btn--primary</code></th><td><code>--sg-primary, --sg-primary-text, --sg-bg, --sg-text</code></td><td>ScanGov two-button hierarchy: brand primary submit and quiet secondary reset.</td></tr></tbody></table></div></section>
+
+    <section class="sg-doc-section">
+      <h2 id="properties">Properties and options</h2>
+      <div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Properties and options for Single-field scanner and tool form">
+        <table class="sg-doc-table">
+          <caption class="sg-visually-hidden">Properties and options for Single-field scanner and tool form</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>id</code></th><td><code>string</code></td><td><code>&quot;sg-tool-form&quot;</code></td><td>Form element ID.</td></tr><tr><th scope="row"><code>fieldName</code></th><td><code>string</code></td><td><code>&quot;site&quot;</code></td><td>Input name and default ID.</td></tr><tr><th scope="row"><code>label</code></th><td><code>string</code></td><td><code>&quot;Domain&quot;</code></td><td>Visible field label.</td></tr><tr><th scope="row"><code>placeholder</code></th><td><code>string</code></td><td><code>&quot;example.gov&quot;</code></td><td>Example value shown before entry.</td></tr><tr><th scope="row"><code>submitLabel</code></th><td><code>string</code></td><td><code>&quot;Run scan&quot;</code></td><td>Primary submit button text.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#interactive-preview">Interactive preview</a></li><li><a href="#verification-and-install">Verification, install, and upgrade</a></li><li><a href="#usage-and-source">Usage and source code</a></li><li><a href="#bootstrap-usage">Using with and without Bootstrap</a></li><li><a href="#token-inheritance">Classes and design token inheritance</a></li><li><a href="#properties">Properties and options</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-173/assets/catalog.js" defer></script>
+
+</body>
+</html>
