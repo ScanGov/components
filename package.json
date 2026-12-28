@@ -13,7 +13,9 @@
     "record:sr": "node scripts/record-sr-review.mjs",
     "build:messages": "node scripts/build-messages.js",
     "check:messages": "node scripts/build-messages.js --check",
-    "lint:messages": "node content-lint/check-messages.js"
+    "lint:messages": "node content-lint/check-messages.js",
+    "serve:a11y": "node scripts/serve-site.mjs . 8080",
+    "a11y": "ramp-check --config ramp-check.templates.config.mjs"
   },
   "repository": {
     "type": "git",
@@ -28,6 +30,8 @@
   },
   "homepage": "https://github.com/ScanGov/components#readme",
   "devDependencies": {
-    "http-server": "^14.1.1"
+    "@playwright/test": "1.63.0",
+    "http-server": "^14.1.1",
+    "ramp-check": "github:Mayor-s-Office-of-Innovation/ramp-check#ca23f40"
   }
 }
