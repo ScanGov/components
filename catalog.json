@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T16:45:05.447Z",
+  "generatedAt": "2026-12-28T17:30:11.505Z",
   "pathPrefix": "/components/",
   "components": [
     {
@@ -34,7 +34,7 @@
       "version": "0.1.0",
       "category": "data-viz",
       "delivery": "template-and-element",
-      "sourceHash": "0c482872c8eccc35c63ff376bea40eed414136ad61004d73753e7ca0e7bf81bc",
+      "sourceHash": "789678eb59117577a79cef82d0cb20759955cdb1b0e2bbe89b1dda0dcbf5186e",
       "release": {
         "tag": "bar-chart-v0.1.0",
         "tarballName": "scangov-bar-chart-0.1.0.tgz",
@@ -86,7 +86,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "progressive",
-      "sourceHash": "76ec0398f907b90fbc0945402fbd31eaca90f1e786a0264fdb93eb0f9a5e216b",
+      "sourceHash": "effd668398e7e3b8a9c3cc0ea892025c474ddf237da700b6cad266add6c0fded",
       "release": {
         "tag": "calendar-v0.1.0",
         "tarballName": "scangov-calendar-0.1.0.tgz",
@@ -268,7 +268,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "template",
-      "sourceHash": "640f8c7342680a1fb1f8d8e559fde3f4eccc40b9469458d2663031a701b58e7e",
+      "sourceHash": "0facf72e15bf62a996902c08fde0b8dc7b0317fc1b5b1a31b82669f05fe5f907",
       "release": {
         "tag": "grade-card-v0.1.0",
         "tarballName": "scangov-grade-card-0.1.0.tgz",
@@ -294,7 +294,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "template-and-element",
-      "sourceHash": "afa0f8d16c47702eddf9e54e1a9062bbb8ef0a486864b7daa69a13afaab43ca9",
+      "sourceHash": "b47dd097b64f3ecf09a97afe3c6f284bcdcce99ebfdc1a5afd9ffaeb808f5691",
       "release": {
         "tag": "messages-v0.1.0",
         "tarballName": "scangov-messages-0.1.0.tgz",
@@ -554,7 +554,7 @@
       "version": "0.1.0",
       "category": "foundations",
       "delivery": "stylesheet",
-      "sourceHash": "b811539f2c1f612081878f782ef1418b4b7fed4bcf0dca69ad6512e7f8285e8e",
+      "sourceHash": "a90ac2c1e22956d7809591c83386d089e772290ddbd4f7866a197ecc3a1df913",
       "release": {
         "tag": "tokens-v0.1.0",
         "tarballName": "scangov-tokens-0.1.0.tgz",

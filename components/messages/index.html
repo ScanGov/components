@@ -124,7 +124,7 @@
         <div class="sg-doc-panel">
           <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
           <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
-          <p class="sg-doc-panel__detail">wcag22-aa across 4 matrix states (2026-12-27).</p>
+          <p class="sg-doc-panel__detail">wcag22-aa across 4 matrix states (2026-12-28).</p>
         </div>
         <div class="sg-doc-panel">
           <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
@@ -470,7 +470,7 @@ export function renderMessageElement(key, vars = {}, opts = {}) {
 
 export function showToast({ severity = &#39;success&#39;, text = &#39;&#39;, title = &#39;&#39; } = {}) {
   const cleanSeverity = [&#39;danger&#39;, &#39;warning&#39;, &#39;info&#39;, &#39;success&#39;].includes(severity) ? severity : &#39;success&#39;;
-  const stays = cleanSeverity === &#39;danger&#39; || cleanSeverity === &#39;warning&#39;;
+  const problem = cleanSeverity === &#39;danger&#39; || cleanSeverity === &#39;warning&#39;;
   let holder = document.getElementById(&#39;sg-toast-region&#39;);
   if (!holder) {
     holder = document.createElement(&#39;div&#39;);
@@ -485,7 +485,7 @@ export function showToast({ severity = &#39;success&#39;, text = &#39;&#39;, tit
   const item = document.createElement(&#39;div&#39;);
   item.className = `sg-toast sg-toast--${cleanSeverity}`;
   item.dataset.text = text;
-  item.setAttribute(&#39;role&#39;, stays ? &#39;alert&#39; : &#39;status&#39;);
+  item.setAttribute(&#39;role&#39;, problem ? &#39;alert&#39; : &#39;status&#39;);
 
   const body = document.createElement(&#39;div&#39;);
   body.className = &#39;sg-toast__body&#39;;
@@ -500,17 +500,14 @@ export function showToast({ severity = &#39;success&#39;, text = &#39;&#39;, tit
   body.appendChild(line);
   item.appendChild(body);
 
-  if (stays) {
-    const closeBtn = document.createElement(&#39;button&#39;);
-    closeBtn.type = &#39;button&#39;;
-    closeBtn.className = &#39;sg-toast__close&#39;;
-    closeBtn.setAttribute(&#39;aria-label&#39;, &#39;Close notification&#39;);
-    closeBtn.textContent = &#39;×&#39;;
-    closeBtn.addEventListener(&#39;click&#39;, () =&gt; item.remove());
-    item.appendChild(closeBtn);
-  } else {
-    window.setTimeout(() =&gt; item.remove(), 6000);
-  }
+  // Every toast stays until it is closed (WCAG AAA 2.2.3 no timing).
+  const closeBtn = document.createElement(&#39;button&#39;);
+  closeBtn.type = &#39;button&#39;;
+  closeBtn.className = &#39;sg-toast__close&#39;;
+  closeBtn.setAttribute(&#39;aria-label&#39;, &#39;Close notification&#39;);
+  closeBtn.textContent = &#39;×&#39;;
+  closeBtn.addEventListener(&#39;click&#39;, () =&gt; item.remove());
+  item.appendChild(closeBtn);
 
   holder.appendChild(item);
   return item;
@@ -983,7 +980,7 @@ if (typeof document !== &#39;undefined&#39;) {
     </section>
 
     <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Load tokens.css + messages.css and @scangov/messages/client. Uses inline SVGs and native &lt;dialog&gt; without Bootstrap Modal or Toast JS.</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Provides window.sgMessages and window.sgFieldErrors while keeping every message key synchronized with _data/messages.json.</p></div></div></section>
-    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Message catalog, alerts, dialogs, and field errors"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Message catalog, alerts, dialogs, and field errors</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-message, .sg-message--*</code></th><td><code>--sg-bg-subtle, --sg-text, --sg-border-strong, --sg-status-*-bg, --sg-status-*-fg</code></td><td>High-contrast surface with status badge icon so body text and inline links stay above 7:1 contrast in dark and light themes.</td></tr><tr><th scope="row"><code>.sg-dialog, .sg-dialog-btn</code></th><td><code>--sg-bg, --sg-text, --sg-border-strong, --sg-primary, --sg-status-danger-bg</code></td><td>Native &lt;dialog&gt; confirm modal that focuses Cancel by default and restores opener focus on close.</td></tr><tr><th scope="row"><code>.sg-field-note, .sg-is-invalid</code></th><td><code>--sg-status-danger-bg, --sg-text-muted</code></td><td>Inline field validation message linked via aria-describedby.</td></tr><tr><th scope="row"><code>.sg-toast, .sg-toast-region</code></th><td><code>--sg-surface-raised, --sg-text, --sg-shadow</code></td><td>Problem toasts stay visible until closed; success toasts dismiss automatically.</td></tr></tbody></table></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Message catalog, alerts, dialogs, and field errors"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Message catalog, alerts, dialogs, and field errors</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-message, .sg-message--*</code></th><td><code>--sg-bg-subtle, --sg-text, --sg-border-strong, --sg-status-*-bg, --sg-status-*-fg</code></td><td>High-contrast surface with status badge icon so body text and inline links stay above 7:1 contrast in dark and light themes.</td></tr><tr><th scope="row"><code>.sg-dialog, .sg-dialog-btn</code></th><td><code>--sg-bg, --sg-text, --sg-border-strong, --sg-primary, --sg-status-danger-bg</code></td><td>Native &lt;dialog&gt; confirm modal that focuses Cancel by default and restores opener focus on close.</td></tr><tr><th scope="row"><code>.sg-field-note, .sg-is-invalid</code></th><td><code>--sg-status-danger-bg, --sg-text-muted</code></td><td>Inline field validation message linked via aria-describedby.</td></tr><tr><th scope="row"><code>.sg-toast, .sg-toast-region</code></th><td><code>--sg-surface-raised, --sg-text, --sg-shadow</code></td><td>Every toast stays visible until closed.</td></tr></tbody></table></div></section>
 
     <section class="sg-doc-section">
       <h2 id="properties">Properties and options</h2>

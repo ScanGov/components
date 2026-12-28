@@ -123,7 +123,7 @@
         <div class="sg-doc-panel">
           <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
           <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
-          <p class="sg-doc-panel__detail">wcag22-aa across 4 matrix states (2026-12-27).</p>
+          <p class="sg-doc-panel__detail">wcag22-aa across 4 matrix states (2026-12-28).</p>
         </div>
         <div class="sg-doc-panel">
           <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
@@ -212,7 +212,7 @@ export function ScoreBadge({ score = 94 }) {
   --sg-bg-subtle: #141525;
   --sg-surface-raised: #202238;
   --sg-text: #ffffff;
-  --sg-text-muted: #b8c0d4;
+  --sg-text-muted: #b8bcc6;
   --sg-border: rgba(255, 255, 255, 0.10);
   --sg-border-strong: rgba(255, 255, 255, 0.22);
 
@@ -235,15 +235,15 @@ export function ScoreBadge({ score = 94 }) {
   --sg-shadow-sm: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.16);
   --sg-shadow-hover: 0 0.375rem 0.75rem rgba(0, 0, 0, 0.65);
 
-  /* WCAG 2.2 AA verified status fills and foregrounds */
-  --sg-status-success-bg: #7e9c1d;
+  /* Status fills and foregrounds: 7:1 or better (WCAG AAA 1.4.6) */
+  --sg-status-success-bg: #98ba2e;
   --sg-status-success-fg: #13171f;
   --sg-status-warning-bg: #face00;
   --sg-status-warning-fg: #000000;
-  --sg-status-danger-bg: #e41d3d;
-  --sg-status-danger-fg: #ffffff;
-  --sg-status-inaccessible-bg: #6c757d;
-  --sg-status-inaccessible-fg: #ffffff;
+  --sg-status-danger-bg: #ff8595;
+  --sg-status-danger-fg: #13171f;
+  --sg-status-inaccessible-bg: #a0a8b2;
+  --sg-status-inaccessible-fg: #13171f;
 
   /* Data visualization tokens (WCAG 2.2 AA 1.4.11 &gt;= 3:1 against --sg-bg) */
   --sg-chart-series-1: #3987e5;
@@ -265,26 +265,26 @@ export function ScoreBadge({ score = 94 }) {
   --sg-bg-subtle: #f4f6f9;
   --sg-surface-raised: #ffffff;
   --sg-text: #13171f;
-  --sg-text-muted: #4a5568;
+  --sg-text-muted: #424b5c;
   --sg-border: #d5dce8;
   --sg-border-strong: #94a3b8;
 
-  --sg-primary: #2563eb;
+  --sg-primary: #1e42ad;
   --sg-primary-text: #ffffff;
-  --sg-link: #2563eb;
-  --sg-focus-ring: #2563eb;
+  --sg-link: #1e42ad;
+  --sg-focus-ring: #1e42ad;
 
   --sg-shadow: 0.25rem 0.25rem 0 0 rgba(0, 0, 0, 0.18);
   --sg-shadow-sm: 0.0625rem 0.0625rem 0 0 rgba(0, 0, 0, 0.12);
   --sg-shadow-hover: 0.25rem 0.25rem 0 0 rgba(0, 0, 0, 0.85);
 
-  --sg-status-success-bg: #7fb135;
-  --sg-status-success-fg: #13171f;
-  --sg-status-warning-bg: #face00;
-  --sg-status-warning-fg: #000000;
-  --sg-status-danger-bg: #e41d3d;
+  --sg-status-success-bg: #165e2a;
+  --sg-status-success-fg: #ffffff;
+  --sg-status-warning-bg: #684c00;
+  --sg-status-warning-fg: #ffffff;
+  --sg-status-danger-bg: #a8102a;
   --sg-status-danger-fg: #ffffff;
-  --sg-status-inaccessible-bg: #6c757d;
+  --sg-status-inaccessible-bg: #4b5563;
   --sg-status-inaccessible-fg: #ffffff;
 
   --sg-chart-series-1: #1c5cab;
@@ -375,10 +375,14 @@ main[tabindex=&quot;-1&quot;]:focus {
   --sg-primary-text: var(--bs-primary-text, #13171f);
   --sg-link: var(--bs-link-color, #4fb8f0);
   --sg-focus-ring: var(--bs-link-color, #4fb8f0);
-  --sg-status-success-bg: var(--bs-success, #7e9c1d);
+  --sg-status-success-bg: var(--bs-success, #98ba2e);
   --sg-status-warning-bg: var(--bs-warning, #face00);
-  --sg-status-danger-bg: var(--bs-danger, #e41d3d);
-  --sg-status-inaccessible-bg: var(--bs-inaccessible, #6c757d);
+  --sg-status-danger-bg: var(--bs-danger, #ff8595);
+  --sg-status-inaccessible-bg: var(--sg-inaccessible-bg, #a0a8b2);
+  --sg-status-success-fg: var(--bs-text-success, #13171f);
+  --sg-status-warning-fg: var(--bs-text-warning, #000000);
+  --sg-status-danger-fg: var(--bs-text-danger, #13171f);
+  --sg-status-inaccessible-fg: var(--sg-on-inaccessible, #13171f);
 }
 
 [data-bs-theme=&quot;light&quot;],
@@ -386,14 +390,18 @@ main[tabindex=&quot;-1&quot;]:focus {
   --sg-bg: var(--bs-body-bg, #ffffff);
   --sg-bg-subtle: var(--bs-body-secondary-bg, #f4f6f9);
   --sg-text: var(--bs-body-color, #13171f);
-  --sg-primary: var(--bs-primary, #2563eb);
+  --sg-primary: var(--bs-primary, #1e42ad);
   --sg-primary-text: var(--bs-primary-text, #ffffff);
-  --sg-link: var(--bs-link-color, #2563eb);
-  --sg-focus-ring: var(--bs-link-color, #2563eb);
-  --sg-status-success-bg: var(--bs-success, #7fb135);
-  --sg-status-warning-bg: var(--bs-warning, #face00);
-  --sg-status-danger-bg: var(--bs-danger, #e41d3d);
-  --sg-status-inaccessible-bg: var(--bs-inaccessible, #6c757d);
+  --sg-link: var(--bs-link-color, #1e42ad);
+  --sg-focus-ring: var(--bs-link-color, #1e42ad);
+  --sg-status-success-bg: var(--bs-success, #165e2a);
+  --sg-status-warning-bg: var(--bs-warning, #684c00);
+  --sg-status-danger-bg: var(--bs-danger, #a8102a);
+  --sg-status-inaccessible-bg: var(--sg-inaccessible-bg, #4b5563);
+  --sg-status-success-fg: var(--bs-text-success, #ffffff);
+  --sg-status-warning-fg: var(--bs-text-warning, #ffffff);
+  --sg-status-danger-fg: var(--bs-text-danger, #ffffff);
+  --sg-status-inaccessible-fg: var(--sg-on-inaccessible, #ffffff);
 }
 </code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/tokens/tokens-data.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-tokens-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-tokens-2">// Complete structured registry of ScanGov design system tokens (--sg-*),
 // including dark values, light values, Bootstrap (--bs-*) equivalents, and usage rules.
@@ -408,7 +416,7 @@ export const TOKEN_GROUPS = [
       { name: &#39;--sg-bg-subtle&#39;, dark: &#39;#13141f&#39;, light: &#39;#f4f6f9&#39;, bootstrap: &#39;--bs-body-secondary-bg&#39;, kind: &#39;surface&#39;, usage: &#39;Recessed panels, sidebars, code toolbars, and closed data-table summaries.&#39; },
       { name: &#39;--sg-surface-raised&#39;, dark: &#39;#21233a&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;(card surface)&#39;, kind: &#39;surface&#39;, usage: &#39;Neutral cards, table headers, and elevated toolbars.&#39; },
       { name: &#39;--sg-text&#39;, dark: &#39;#ffffff&#39;, light: &#39;#13171f&#39;, bootstrap: &#39;--bs-body-color&#39;, kind: &#39;text&#39;, usage: &#39;Primary body and heading text (&gt;= 15:1 contrast on --sg-bg).&#39; },
-      { name: &#39;--sg-text-muted&#39;, dark: &#39;#b5bdd0&#39;, light: &#39;#4a5568&#39;, bootstrap: &#39;--bs-text-muted (light)&#39;, kind: &#39;text&#39;, usage: &#39;Subtitles, axis ticks, timestamps, and caveats (&gt;= 7.5:1 contrast on --sg-bg).&#39; },
+      { name: &#39;--sg-text-muted&#39;, dark: &#39;#b8bcc6&#39;, light: &#39;#424b5c&#39;, bootstrap: &#39;--bs-secondary-color&#39;, kind: &#39;text&#39;, usage: &#39;Subtitles, axis ticks, timestamps, and caveats (&gt;= 7:1 contrast on --sg-bg and --sg-bg-subtle).&#39; },
       { name: &#39;--sg-border&#39;, dark: &#39;rgba(255, 255, 255, 0.14)&#39;, light: &#39;#d5dce8&#39;, bootstrap: &#39;--bs-border-color&#39;, kind: &#39;border&#39;, usage: &#39;Card borders, table cells, and chart grid baselines.&#39; },
       { name: &#39;--sg-border-strong&#39;, dark: &#39;rgba(255, 255, 255, 0.26)&#39;, light: &#39;#94a3b8&#39;, bootstrap: &#39;(form border)&#39;, kind: &#39;border&#39;, usage: &#39;Form inputs, badges, and interactive frame boundaries.&#39; },
     ],
@@ -418,10 +426,10 @@ export const TOKEN_GROUPS = [
     title: &#39;Brand, links, and keyboard focus&#39;,
     description: &#39;Interactive accent colors and visible keyboard focus outlines.&#39;,
     tokens: [
-      { name: &#39;--sg-primary&#39;, dark: &#39;#4fb8f0&#39;, light: &#39;#2563eb&#39;, bootstrap: &#39;--bs-primary&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-primary-text&#39;, usage: &#39;Primary buttons, active navigation items, and selected tabs.&#39; },
-      { name: &#39;--sg-primary-text&#39;, dark: &#39;#13171f&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--bs-primary-text&#39;, kind: &#39;text&#39;, usage: &#39;Text and icons placed on --sg-primary fills (9.4:1 dark, 4.66:1 light).&#39; },
-      { name: &#39;--sg-link&#39;, dark: &#39;#4fb8f0&#39;, light: &#39;#2563eb&#39;, bootstrap: &#39;--bs-link-color&#39;, kind: &#39;text&#39;, usage: &#39;Underlined hyperlinks and outline buttons.&#39; },
-      { name: &#39;--sg-focus-ring&#39;, dark: &#39;#4fb8f0&#39;, light: &#39;#2563eb&#39;, bootstrap: &#39;--bs-link-color&#39;, kind: &#39;mark&#39;, usage: &#39;3px solid :focus-visible outline with 2px offset (WCAG 2.4.7 and 2.4.11).&#39; },
+      { name: &#39;--sg-primary&#39;, dark: &#39;#4fb8f0&#39;, light: &#39;#1e42ad&#39;, bootstrap: &#39;--bs-primary&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-primary-text&#39;, usage: &#39;Primary buttons, active navigation items, and selected tabs.&#39; },
+      { name: &#39;--sg-primary-text&#39;, dark: &#39;#13171f&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--bs-primary-text&#39;, kind: &#39;text&#39;, usage: &#39;Text and icons placed on --sg-primary fills (9.4:1 dark, 8.61:1 light).&#39; },
+      { name: &#39;--sg-link&#39;, dark: &#39;#4fb8f0&#39;, light: &#39;#1e42ad&#39;, bootstrap: &#39;--bs-link-color&#39;, kind: &#39;text&#39;, usage: &#39;Underlined hyperlinks and outline buttons.&#39; },
+      { name: &#39;--sg-focus-ring&#39;, dark: &#39;#4fb8f0&#39;, light: &#39;#1e42ad&#39;, bootstrap: &#39;--bs-link-color&#39;, kind: &#39;mark&#39;, usage: &#39;3px solid :focus-visible outline with 2px offset (WCAG 2.4.7, 2.4.11 and AAA 2.4.13).&#39; },
     ],
   },
   {
@@ -429,14 +437,14 @@ export const TOKEN_GROUPS = [
     title: &#39;Status and grade pairs&#39;,
     description: &#39;Paired background and foreground tokens for A to F grades. Always pair status color with a visible letter grade or text label.&#39;,
     tokens: [
-      { name: &#39;--sg-status-success-bg&#39;, dark: &#39;#7e9c1d&#39;, light: &#39;#7fb135&#39;, bootstrap: &#39;--bs-success&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-success-fg&#39;, usage: &#39;Grade A (90 to 100) fill. Paired with #13171f ink (5.69:1 dark, 4.65:1 light).&#39; },
-      { name: &#39;--sg-status-success-fg&#39;, dark: &#39;#13171f&#39;, light: &#39;#13171f&#39;, bootstrap: &#39;(#13171f)&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-success-bg.&#39; },
-      { name: &#39;--sg-status-warning-bg&#39;, dark: &#39;#face00&#39;, light: &#39;#face00&#39;, bootstrap: &#39;--bs-warning&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-warning-fg&#39;, usage: &#39;Grade B or C (70 to 89) fill. Paired with #000000 ink (15.18:1).&#39; },
-      { name: &#39;--sg-status-warning-fg&#39;, dark: &#39;#000000&#39;, light: &#39;#000000&#39;, bootstrap: &#39;--bs-text-warning&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-warning-bg.&#39; },
-      { name: &#39;--sg-status-danger-bg&#39;, dark: &#39;#e41d3d&#39;, light: &#39;#e41d3d&#39;, bootstrap: &#39;--bs-danger&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-danger-fg&#39;, usage: &#39;Grade D or F (below 70) fill. Paired with #ffffff ink (4.73:1); never lighten on hover.&#39; },
-      { name: &#39;--sg-status-danger-fg&#39;, dark: &#39;#ffffff&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--bs-text-danger&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-danger-bg.&#39; },
-      { name: &#39;--sg-status-inaccessible-bg&#39;, dark: &#39;#6c757d&#39;, light: &#39;#6c757d&#39;, bootstrap: &#39;--bs-inaccessible&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-inaccessible-fg&#39;, usage: &#39;Unreachable or unscanned sites (4.69:1 with #ffffff).&#39; },
-      { name: &#39;--sg-status-inaccessible-fg&#39;, dark: &#39;#ffffff&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;(#ffffff)&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-inaccessible-bg.&#39; },
+      { name: &#39;--sg-status-success-bg&#39;, dark: &#39;#98ba2e&#39;, light: &#39;#165e2a&#39;, bootstrap: &#39;--bs-success&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-success-fg&#39;, usage: &#39;Grade A (90 to 100) fill. Paired with #13171f ink in dark (8.03:1) and #ffffff in light (7.87:1).&#39; },
+      { name: &#39;--sg-status-success-fg&#39;, dark: &#39;#13171f&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--bs-text-success&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-success-bg.&#39; },
+      { name: &#39;--sg-status-warning-bg&#39;, dark: &#39;#face00&#39;, light: &#39;#684c00&#39;, bootstrap: &#39;--bs-warning&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-warning-fg&#39;, usage: &#39;Grade B or C (70 to 89) fill. Paired with #000000 ink in dark (15.18:1) and #ffffff in light (8.01:1).&#39; },
+      { name: &#39;--sg-status-warning-fg&#39;, dark: &#39;#000000&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--bs-text-warning&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-warning-bg.&#39; },
+      { name: &#39;--sg-status-danger-bg&#39;, dark: &#39;#ff8595&#39;, light: &#39;#a8102a&#39;, bootstrap: &#39;--bs-danger&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-danger-fg&#39;, usage: &#39;Grade D or F (below 70) fill. Paired with #13171f ink in dark (7.73:1) and #ffffff in light (7.57:1); never lighten a white-text fill on hover.&#39; },
+      { name: &#39;--sg-status-danger-fg&#39;, dark: &#39;#13171f&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--bs-text-danger&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-danger-bg.&#39; },
+      { name: &#39;--sg-status-inaccessible-bg&#39;, dark: &#39;#a0a8b2&#39;, light: &#39;#4b5563&#39;, bootstrap: &#39;--sg-inaccessible-bg&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-inaccessible-fg&#39;, usage: &#39;Unreachable or unscanned sites (7.47:1 with #13171f dark, 7.56:1 with #ffffff light).&#39; },
+      { name: &#39;--sg-status-inaccessible-fg&#39;, dark: &#39;#13171f&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--sg-on-inaccessible&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-inaccessible-bg.&#39; },
     ],
   },
   {

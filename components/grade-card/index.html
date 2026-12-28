@@ -124,7 +124,7 @@
         <div class="sg-doc-panel">
           <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
           <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
-          <p class="sg-doc-panel__detail">wcag22-aa across 4 matrix states (2026-12-27).</p>
+          <p class="sg-doc-panel__detail">wcag22-aa across 4 matrix states (2026-12-28).</p>
         </div>
         <div class="sg-doc-panel">
           <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
@@ -424,7 +424,7 @@ a.sg-grade-card:focus-visible,
 
 /* Status color variants — letter grade or numeric text always accompanies color */
 .sg-grade-card--success {
-  background-color: var(--sg-status-success-bg, #7e9c1d);
+  background-color: var(--sg-status-success-bg, #98ba2e);
   color: var(--sg-status-success-fg, #13171f);
   border-color: rgba(0, 0, 0, 0.18);
 }
@@ -436,38 +436,48 @@ a.sg-grade-card:focus-visible,
 }
 
 .sg-grade-card--danger {
-  background-color: var(--sg-status-danger-bg, #e41d3d);
-  color: var(--sg-status-danger-fg, #ffffff);
+  background-color: var(--sg-status-danger-bg, #ff8595);
+  color: var(--sg-status-danger-fg, #13171f);
   border-color: rgba(0, 0, 0, 0.22);
 }
 
 .sg-grade-card--inaccessible {
-  background-color: var(--sg-status-inaccessible-bg, #6c757d);
-  color: var(--sg-status-inaccessible-fg, #ffffff);
+  background-color: var(--sg-status-inaccessible-bg, #a0a8b2);
+  color: var(--sg-status-inaccessible-fg, #13171f);
   border-color: rgba(0, 0, 0, 0.22);
 }
 
 .sg-grade-card--success .sg-grade-card__header,
-.sg-grade-card--warning .sg-grade-card__header {
+.sg-grade-card--warning .sg-grade-card__header,
+.sg-grade-card--danger .sg-grade-card__header,
+.sg-grade-card--inaccessible .sg-grade-card__header {
   background-color: rgba(255, 255, 255, 0.16);
   border-bottom-color: rgba(0, 0, 0, 0.14);
 }
 
 .sg-grade-card--success .sg-grade-card__footer,
-.sg-grade-card--warning .sg-grade-card__footer {
+.sg-grade-card--warning .sg-grade-card__footer,
+.sg-grade-card--danger .sg-grade-card__footer,
+.sg-grade-card--inaccessible .sg-grade-card__footer {
   border-top-color: rgba(0, 0, 0, 0.14);
 }
 
-/* White text on red or gray loses 4.5:1 contrast under a white overlay or
-   hover brightness filter; use a subtle dark cap and shadow-only hover. */
-.sg-grade-card--danger .sg-grade-card__header,
-.sg-grade-card--inaccessible .sg-grade-card__header {
+/* Light theme: every status fill carries white text, which loses contrast
+   under a white overlay or a hover brightness filter; use a subtle dark cap
+   and shadow-only hover. In dark theme they carry dark text and take the
+   white cap above (7:1, WCAG AAA 1.4.6). */
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--success .sg-grade-card__header,
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--warning .sg-grade-card__header,
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--danger .sg-grade-card__header,
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--inaccessible .sg-grade-card__header {
   background-color: rgba(0, 0, 0, 0.14);
   border-bottom-color: rgba(255, 255, 255, 0.2);
 }
 
-.sg-grade-card--danger .sg-grade-card__footer,
-.sg-grade-card--inaccessible .sg-grade-card__footer {
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--success .sg-grade-card__footer,
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--warning .sg-grade-card__footer,
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--danger .sg-grade-card__footer,
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--inaccessible .sg-grade-card__footer {
   border-top-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -475,7 +485,13 @@ a.sg-grade-card--success:hover,
 a.sg-grade-card--warning:hover,
 .sg-grade-card--success.sg-grade-card--interactive:hover,
 .sg-grade-card--warning.sg-grade-card--interactive:hover {
-  filter: brightness(0.97);
+  /* Brighten, never darken, a fill with dark text (keeps 7:1). */
+  filter: brightness(1.08);
+}
+
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) :is(a.sg-grade-card--success, a.sg-grade-card--warning, .sg-grade-card--success.sg-grade-card--interactive, .sg-grade-card--warning.sg-grade-card--interactive):hover {
+  /* White text in light theme: shadow-only hover. */
+  filter: none;
 }
 
 @media (forced-colors: active) {
@@ -519,7 +535,7 @@ a.sg-grade-card--warning:hover,
     </section>
 
     <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Wrap cards in &lt;div class=&quot;sg-grade-grid&quot;&gt;...&lt;/div&gt; with tokens.css + grade-card.css.</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Place each renderGradeCard(...) inside &lt;div class=&quot;col-6 col-lg-3 d-flex align-items-stretch&quot;&gt; inside a Bootstrap &lt;div class=&quot;row g-3&quot;&gt;, or use .sg-grade-grid directly.</p></div></div></section>
-    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Grade and stat card"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Grade and stat card</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-grade-card</code></th><td><code>--sg-surface-raised, --sg-text, --sg-border, --sg-radius, --sg-shadow</code></td><td>Neutral base card; works standalone inside .sg-grade-grid or inside a Bootstrap .col-* column.</td></tr><tr><th scope="row"><code>.sg-grade-card--interactive</code></th><td><code>--sg-shadow-hover, --sg-focus-ring</code></td><td>Elevates shadow on hover and draws a 3px focus ring on keyboard focus.</td></tr><tr><th scope="row"><code>.sg-grade-card__value</code></th><td><code>--sg-font-bold</code></td><td>Tabular-numeral grade or headline count (3.25rem default, 2.375rem on .sg-grade-card--sm).</td></tr><tr><th scope="row"><code>.sg-grade-card--success</code></th><td><code>--sg-status-success-bg, --sg-status-success-fg</code></td><td>Grade A palette (#13171f ink on green in both themes).</td></tr><tr><th scope="row"><code>.sg-grade-card--warning</code></th><td><code>--sg-status-warning-bg, --sg-status-warning-fg</code></td><td>Grade B or C palette (#000000 ink on #face00).</td></tr><tr><th scope="row"><code>.sg-grade-card--danger</code></th><td><code>--sg-status-danger-bg, --sg-status-danger-fg</code></td><td>Grade D or F palette (#ffffff ink on #e41d3d; dark header tint preserves &gt;= 4.5:1 contrast).</td></tr><tr><th scope="row"><code>.sg-grade-card--inaccessible</code></th><td><code>--sg-status-inaccessible-bg, --sg-status-inaccessible-fg</code></td><td>Unreachable or ungraded site palette (#ffffff ink on #6c757d).</td></tr></tbody></table></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Grade and stat card"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Grade and stat card</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-grade-card</code></th><td><code>--sg-surface-raised, --sg-text, --sg-border, --sg-radius, --sg-shadow</code></td><td>Neutral base card; works standalone inside .sg-grade-grid or inside a Bootstrap .col-* column.</td></tr><tr><th scope="row"><code>.sg-grade-card--interactive</code></th><td><code>--sg-shadow-hover, --sg-focus-ring</code></td><td>Elevates shadow on hover and draws a 3px focus ring on keyboard focus.</td></tr><tr><th scope="row"><code>.sg-grade-card__value</code></th><td><code>--sg-font-bold</code></td><td>Tabular-numeral grade or headline count (3.25rem default, 2.375rem on .sg-grade-card--sm).</td></tr><tr><th scope="row"><code>.sg-grade-card--success</code></th><td><code>--sg-status-success-bg, --sg-status-success-fg</code></td><td>Grade A palette (#13171f ink on green in both themes).</td></tr><tr><th scope="row"><code>.sg-grade-card--warning</code></th><td><code>--sg-status-warning-bg, --sg-status-warning-fg</code></td><td>Grade B or C palette (#000000 ink on #face00).</td></tr><tr><th scope="row"><code>.sg-grade-card--danger</code></th><td><code>--sg-status-danger-bg, --sg-status-danger-fg</code></td><td>Grade D or F palette (#13171f ink on #ff8595 in dark, #ffffff ink on #a8102a in light; 7:1 or better, header tint follows the ink).</td></tr><tr><th scope="row"><code>.sg-grade-card--inaccessible</code></th><td><code>--sg-status-inaccessible-bg, --sg-status-inaccessible-fg</code></td><td>Unreachable or ungraded site palette (#13171f ink on #a0a8b2 in dark, #ffffff ink on #4b5563 in light).</td></tr></tbody></table></div></section>
 
     <section class="sg-doc-section">
       <h2 id="properties">Properties and options</h2>
