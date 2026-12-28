@@ -1,0 +1,40 @@
+{
+  "slug": "pie-chart",
+  "title": "Part-to-whole pie chart",
+  "category": "data-viz",
+  "delivery": "template-and-element",
+  "deliveryLabel": "Zero-JS inline SVG renderer + optional <sg-pie-chart>",
+  "summary": "Part-to-whole SVG pie slices using status tokens or oklab single-hue shades, paired with a count-and-percentage legend and a native <details> data table twin.",
+  "requiresClientJs": false,
+  "stylesheets": ["pie-chart.css"],
+  "sourceFiles": ["index.js", "client.js", "pie-chart.css"],
+  "classTokens": [
+    { "selector": ".sg-pie", "tokens": "--sg-bg, --sg-chart-series-1, --sg-status-*-bg", "notes": "Responsive unit-circle SVG capped to min(12.5rem, 100%) so 320px viewports never overflow." },
+    { "selector": ".sg-legend, .sg-swatch", "tokens": "--sg-text, --sg-border-strong, --sg-link", "notes": "Every slice carries a written label, count, and share so color never carries meaning alone." },
+    { "selector": ".sg-chart-details, .sg-chart-table", "tokens": "--sg-bg-subtle, --sg-surface-raised, --sg-border", "notes": "Native <details> data table built from the exact same rows." }
+  ],
+  "bootstrapUsage": {
+    "withoutBootstrap": "Load tokens.css + pie-chart.css. Zero D3, Chart.js, or client scripts required.",
+    "withBootstrap": "Matches scangov/scripts/charts/pie.js and scangov.css .sg-pie rules."
+  },
+  "props": [
+    { "name": "id", "type": "string", "default": "required", "description": "Unique figure ID." },
+    { "name": "title / subtitle", "type": "string", "default": "required", "description": "Figure heading and population total." },
+    { "name": "rows", "type": "Array<{label, value, color?, href?}>", "default": "[]", "description": "Slices summing to 100% of the population." },
+    { "name": "indicator", "type": "string", "default": "\"\"", "description": "Optional single-hue indicator override when slice colors are omitted." }
+  ],
+  "examples": {
+    "html": "<link rel=\"stylesheet\" href=\"/css/tokens.css\">\n<link rel=\"stylesheet\" href=\"/css/pie-chart.css\">\n\n<figure class=\"sg-chart sg-chart--pie\" id=\"grade-share\" aria-labelledby=\"grade-share-title\">\n  <figcaption><h3 class=\"sg-chart-title\" id=\"grade-share-title\">County sites by grade band</h3></figcaption>\n</figure>",
+    "eleventy": "// eleventy.config.js\nimport { renderPieChart } from '@scangov/pie-chart';\n\neleventyConfig.addShortcode('sgPieChart', renderPieChart);",
+    "vue": "<script setup>\nimport '@scangov/tokens/tokens.css';\nimport '@scangov/pie-chart/pie-chart.css';\nimport '@scangov/pie-chart/client';\n\ndefineProps({ spec: { type: Object, required: true } });\n</script>\n\n<template>\n  <sg-pie-chart .spec=\"spec\" />\n</template>",
+    "svelte": "<script>\n  import '@scangov/tokens/tokens.css';\n  import '@scangov/pie-chart/pie-chart.css';\n  import '@scangov/pie-chart/client';\n\n  let { spec } = $props();\n</script>\n\n<sg-pie-chart {spec}></sg-pie-chart>",
+    "preact": "import '@scangov/tokens/tokens.css';\nimport '@scangov/pie-chart/pie-chart.css';\nimport '@scangov/pie-chart/client';\n\nexport function GradePie({ spec }) {\n  return <sg-pie-chart spec={spec} />;\n}"
+  },
+  "screenReader": {
+    "validatedVersion": null,
+    "reviewedAt": null,
+    "reviewer": "",
+    "assistiveTech": "",
+    "notes": ""
+  }
+}
