@@ -313,6 +313,145 @@ function checkPassiveVoice(line, lineNo, violations) {
   }
 }
 
+// Link text must say where the link goes on its own (WCAG 2.4.9).
+const VAGUE_LINK_TEXT = new Set([
+  'here', 'click here', 'click', 'click this', 'tap here', 'more', 'learn more',
+  'read more', 'see more', 'more info', 'more information', 'details', 'link',
+  'this', 'this link', 'this page', 'go', 'continue reading',
+]);
+
+function hasTemplate(s) {
+  return /\{\{|\{%/.test(s);
+}
+
+// Every link in the file: { line, text, href }. HTML <a> tags (across
+// lines) and markdown [text](url). Links with no visible text (icon
+// links named by aria-label) use the aria-label as their text.
+function extractLinks(content, ext) {
+  const links = [];
+  const lineOf = (i) => content.slice(0, i).split('\n').length;
+  const aRe = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = aRe.exec(content))) {
+    const attrs = m[1];
+    const href = (attrs.match(/\bhref=(["'])(.*?)\1/i) || [])[2];
+    if (!href) continue;
+    let text = stripTags(m[2]);
+    const label = (attrs.match(/\baria-label=(["'])(.*?)\1/i) || [])[2];
+    if (label) text = label;
+    links.push({ line: lineOf(m.index), text, href, rawText: m[2] });
+  }
+  if (ext === '.md') {
+    const mdRe = /(^|[^!])\[([^\]\n]+)\]\(([^)\s]+)[^)]*\)/g;
+    while ((m = mdRe.exec(content))) {
+      links.push({ line: lineOf(m.index), text: stripMarkdown(m[2]), href: m[3], rawText: m[2] });
+    }
+  }
+  return links;
+}
+
+function checkLinkText(links, violations) {
+  links.forEach(({ line, text, href, rawText }) => {
+    if (hasTemplate(rawText)) return;
+    const clean = text.toLowerCase().replace(/[.:!…→»>\s]+$/g, '').trim();
+    if (VAGUE_LINK_TEXT.has(clean)) {
+      violations.push({
+        line,
+        severity: 'error',
+        rule: 'link-text',
+        message: `Link text "${text}" doesn't say where it goes; name the page instead (WCAG 2.4.9)`,
+      });
+    } else if (/^(https?:\/\/|www\.)\S+$/i.test(text.trim())) {
+      violations.push({
+        line,
+        severity: 'warn',
+        rule: 'link-text',
+        message: `Link text is a bare URL ("${text}"); name the page instead, unless showing the address is the point`,
+      });
+    }
+  });
+}
+
+// Two links on one page with the same text should go to the same place.
+function checkDuplicateLinkText(links, violations) {
+  const byText = new Map();
+  links.forEach((l) => {
+    if (hasTemplate(l.rawText) || hasTemplate(l.href)) return;
+    if (l.href.startsWith('#')) return;
+    const key = l.text.toLowerCase().trim();
+    if (!key) return;
+    const href = l.href.replace(/\/$/, '').replace(/#.*$/, '');
+    if (!byText.has(key)) { byText.set(key, { href, line: l.line }); return; }
+    const first = byText.get(key);
+    if (first.href === href || first.reported) return;
+    first.reported = true;
+    violations.push({
+      line: l.line,
+      severity: 'warn',
+      rule: 'link-text',
+      message: `Two links named "${l.text}" go to different places (line ${first.line}: ${first.href}, here: ${href}); give each its own name (WCAG 2.4.9)`,
+    });
+  });
+}
+
+// Redirects must be instant (WCAG 2.2.1, 3.2.5): no meta refresh delay above 0.
+function checkMetaRefresh(content, violations) {
+  const re = /<meta\b[^>]*http-equiv=(["'])refresh\1[^>]*>/gi;
+  let m;
+  while ((m = re.exec(content))) {
+    const value = (m[0].match(/\bcontent=(["'])(.*?)\1/i) || [])[2] || '';
+    const delay = parseFloat(value);
+    if (!(delay > 0)) continue;
+    violations.push({
+      line: content.slice(0, m.index).split('\n').length,
+      severity: 'error',
+      rule: 'meta-refresh',
+      message: `meta refresh waits ${delay} seconds; use 0 so the redirect is instant (WCAG 3.2.5)`,
+    });
+  }
+}
+
+// A long run of text with no heading is hard to scan (WCAG 2.4.10). Warn
+// once per run of more than SECTION_WORD_LIMIT words between headings.
+const SECTION_WORD_LIMIT = 300;
+
+function checkSectionLength(lines, ext, startLine, violations) {
+  let words = 0;
+  let sectionStart = startLine;
+  let reported = false;
+  let inFence = false;
+  let inCode = false; // inside <script>, <style> or <pre>
+  for (let i = startLine - 1; i < lines.length; i++) {
+    const raw = lines[i];
+    if (/^\s*(```|~~~)/.test(raw)) { inFence = !inFence; continue; }
+    if (inFence) continue;
+    if (/<(script|style|pre)\b/i.test(raw)) inCode = true;
+    if (inCode) {
+      if (/<\/(script|style|pre)>/i.test(raw)) inCode = false;
+      continue;
+    }
+    const isHeading = /<h[1-6]\b/i.test(raw) || (ext === '.md' && /^#{1,6}\s/.test(raw));
+    if (isHeading) {
+      words = 0;
+      sectionStart = i + 1;
+      reported = false;
+      continue;
+    }
+    const plain = ext === '.md' ? stripMarkdown(stripTags(raw)) : stripTags(raw);
+    if (!plain) continue;
+    words += plain.split(/\s+/).filter((w) => /[A-Za-z]/.test(w)).length;
+    if (words > SECTION_WORD_LIMIT && !reported) {
+      reported = true;
+      violations.push({
+        line: sectionStart,
+        severity: 'warn',
+        rule: 'section-headings',
+        message: `More than ${SECTION_WORD_LIMIT} words with no heading from here; break the text up with headings (WCAG 2.4.10)`,
+      });
+    }
+  }
+}
+
 function lintFile(filePath) {
   const ext = path.extname(filePath).toLowerCase();
   if (!['.html', '.njk', '.md'].includes(ext)) return [];
@@ -325,6 +464,10 @@ function lintFile(filePath) {
   checkTables(content, violations);
   checkOrderedLists(content, violations);
   checkReportStructure(content, headings, violations);
+  checkMetaRefresh(content, violations);
+  const links = extractLinks(content, ext);
+  checkLinkText(links, violations);
+  checkDuplicateLinkText(links, violations);
 
   const proseLines = []; // { lineNo, plain }
   const lines = content.split('\n');
@@ -342,6 +485,8 @@ function lintFile(filePath) {
       // frontmatter (e.g. a `faq:` data array that renders into the page) is
       // real content and still gets checked.
       if (/^(title|description|ogImageAlt|ogTitle):\s/.test(rawLine)) return;
+      // IDs, slugs and addresses (a YouTube id like "-THbBQxi-FY") aren't prose.
+      if (/^\s*(-\s+)?(id|slug|url|href|src|permalink):\s/.test(rawLine)) return;
       // Bare single-token list items are taxonomy (topics:, indicators:, tags:),
       // not prose — a real prose list item is more than one word.
       if (/^\s*-\s+\S+\s*$/.test(rawLine)) return;
@@ -353,6 +498,16 @@ function lintFile(filePath) {
     checkTerminology(plain, lineNo, violations);
     checkPassiveVoice(plain, lineNo, violations);
   });
+
+  // Body text only: frontmatter data arrays (faq:, items:) render in places
+  // the file order doesn't show.
+  let bodyLine = 1;
+  if (frontmatterOpen) {
+    const close = lines.findIndex((l, i) => i > 0 && l.trim() === '---');
+    bodyLine = close >= 0 ? close + 2 : lines.length + 1;
+  }
+  // Partials in _includes are template logic, not a page's prose.
+  if (!/(^|[\\/])_includes[\\/]/.test(filePath)) checkSectionLength(lines, ext, bodyLine, violations);
 
   const definedAcronyms = findDefinedAcronyms(proseLines.map((p) => p.plain));
   const seenAcronyms = new Set();

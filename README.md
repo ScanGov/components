@@ -12,6 +12,10 @@ Always do a full sync. When a shared file changes here (`public/css/scangov.css`
 
 All templates require `layout: false` in front matter to prevent directory-level layout defaults from wrapping non-HTML output.
 
+## Page structure
+
+`node scripts/check-structure.js <built-site-folder>` checks a site's built pages: one `<main>`, one page `<header>` and `<footer>`, a name on every `<nav>`, a breadcrumb on every page but home and 404 (from `_includes/breadcrumb-default.html`), icons hidden from screen readers or named, and no links that open a new tab. `npm run lint:structure` runs it on the pattern pages.
+
 ## Templates
 
 ### `robots.njk`
