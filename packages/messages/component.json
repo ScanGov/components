@@ -13,7 +13,7 @@
     { "selector": ".sg-message, .sg-message--*", "tokens": "--sg-bg-subtle, --sg-text, --sg-border-strong, --sg-status-*-bg, --sg-status-*-fg", "notes": "High-contrast surface with status badge icon so body text and inline links stay above 7:1 contrast in dark and light themes." },
     { "selector": ".sg-dialog, .sg-dialog-btn", "tokens": "--sg-bg, --sg-text, --sg-border-strong, --sg-primary, --sg-status-danger-bg", "notes": "Native <dialog> confirm modal that focuses Cancel by default and restores opener focus on close." },
     { "selector": ".sg-field-note, .sg-is-invalid", "tokens": "--sg-status-danger-bg, --sg-text-muted", "notes": "Inline field validation message linked via aria-describedby." },
-    { "selector": ".sg-toast, .sg-toast-region", "tokens": "--sg-surface-raised, --sg-text, --sg-shadow", "notes": "Problem toasts stay visible until closed; success toasts dismiss automatically." }
+    { "selector": ".sg-toast, .sg-toast-region", "tokens": "--sg-surface-raised, --sg-text, --sg-shadow", "notes": "Every toast stays visible until closed." }
   ],
   "bootstrapUsage": {
     "withoutBootstrap": "Load tokens.css + messages.css and @scangov/messages/client. Uses inline SVGs and native <dialog> without Bootstrap Modal or Toast JS.",

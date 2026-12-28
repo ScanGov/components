@@ -26,6 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const mutedColor = rootStyle.getPropertyValue('--report-chart-muted').trim() || '#8a8986';
   const textColor = rootStyle.getPropertyValue('--bs-secondary-color').trim();
   const gridColor = rootStyle.getPropertyValue('--bs-border-color').trim();
+  // No grow-in animation for people who ask for less motion (WCAG AAA 2.3.3).
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll('canvas[data-report-chart]').forEach((canvas) => {
     if (!canvas.dataset.rows) return;
@@ -54,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
       options: {
         indexAxis: 'y',
         responsive: true,
+        ...(reduceMotion ? { animation: false } : {}),
         plugins: {
           legend: {
             display: !!(mainLabel || mutedLabel),

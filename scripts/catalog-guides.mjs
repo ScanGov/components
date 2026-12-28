@@ -88,7 +88,7 @@ export function renderTokensPage() {
   const cascadeCode = `/* 1. Global tokens (@scangov/tokens/tokens.css) */
 :root, [data-sg-theme="dark"], [data-bs-theme="dark"] {
   --sg-primary: #4fb8f0;
-  --sg-status-success-bg: #7e9c1d;
+  --sg-status-success-bg: #98ba2e;
 }
 
 /* 2. Optional Bootstrap bridge (@scangov/tokens/bootstrap-bridge.css) */

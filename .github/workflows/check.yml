@@ -1,8 +1,9 @@
 name: Check
 
 # components' own checks. The message catalog and the browser file built from
-# it must agree, and components' own code passes the message lint. Sites run
-# the same lint through message-lint.yml.
+# it must agree, components' own code passes the message lint, and the shared
+# color tokens pass AAA contrast. Sites run the message lint through
+# message-lint.yml.
 
 on:
   push:
@@ -28,3 +29,9 @@ jobs:
 
       - name: Check messages
         run: node content-lint/check-messages.js
+
+      - name: Color contrast of the shared tokens (WCAG AAA)
+        run: node scripts/check-contrast.js
+
+      - name: No justified text (WCAG AAA 1.4.8)
+        run: node scripts/check-css.js

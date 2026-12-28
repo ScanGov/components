@@ -135,36 +135,55 @@
         <!-- WCAG color reference -->
         <h2 class="h4 mt-5">Color reference</h2>
         <p class="small text-body-secondary">
-          These are the actual hex values <code>scangov.css</code> injects for the three status colors.
-          All pass WCAG 2.2 AA contrast (ratios in comments in the CSS).
+          These are the actual hex values <code>scangov.css</code> sets for the status colors.
+          Each fill and its text reach 7:1 or better (WCAG AAA, ratios in comments in the CSS).
+          In dark mode every fill is light with dark text; in light mode every fill is dark
+          with white text, so it also stands out from the white page (3:1).
         </p>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Status color hex values">
         <table class="table table-sm small">
-          <caption class="visually-hidden">Hex values for status badge colors</caption>
+          <caption class="visually-hidden">Hex values for status badge colors in light and dark mode</caption>
           <thead>
             <tr>
               <th scope="col">Class</th>
-              <th scope="col">Background</th>
-              <th scope="col">Text</th>
+              <th scope="col">Light background</th>
+              <th scope="col">Light text</th>
+              <th scope="col">Dark background</th>
+              <th scope="col">Dark text</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><code>text-bg-success</code></td>
-              <td><code>#70e17b</code></td>
+              <td><code>#165e2a</code></td>
+              <td><code>#ffffff</code></td>
+              <td><code>#98ba2e</code></td>
               <td><code>#13171f</code></td>
             </tr>
             <tr>
               <td><code>text-bg-warning</code></td>
+              <td><code>#684c00</code></td>
+              <td><code>#ffffff</code></td>
               <td><code>#face00</code></td>
               <td><code>#000000</code></td>
             </tr>
             <tr>
               <td><code>text-bg-danger</code></td>
-              <td><code>#e41d3d</code></td>
+              <td><code>#a8102a</code></td>
               <td><code>#ffffff</code></td>
+              <td><code>#ff8595</code></td>
+              <td><code>#13171f</code></td>
+            </tr>
+            <tr>
+              <td><code>text-bg-inaccessible</code></td>
+              <td><code>#4b5563</code></td>
+              <td><code>#ffffff</code></td>
+              <td><code>#a0a8b2</code></td>
+              <td><code>#13171f</code></td>
             </tr>
           </tbody>
         </table>
+        </div>
 
       </div>
     </div>

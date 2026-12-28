@@ -46,9 +46,9 @@
 
         <h2 class="h4 mt-5">Toast</h2>
         <p class="small text-body-secondary">
-          Bottom center. A problem (danger, warning) has <code>role="alert"</code> and a Close button,
-          and stays until it is closed, so there is time to read it. Success and info have
-          <code>role="status"</code> and close after 6 seconds. The same words twice do not stack.
+          Bottom center. Every toast has a Close button and stays until it is closed, so there
+          is time to read it. A problem (danger, warning) has <code>role="alert"</code>; success
+          and info have <code>role="status"</code>. The same words twice do not stack.
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
           <button type="button" class="btn btn-outline-primary" id="demo-toast-done">Show success</button>
@@ -56,12 +56,15 @@
         </div>
         <div class="d-flex flex-column gap-2 mb-3 align-items-start">
           <div class="toast show border-0 text-bg-success position-static" role="status">
-            <div class="d-flex align-items-start"><div class="toast-body"><div>Scan started.</div></div></div>
+            <div class="d-flex align-items-start">
+              <div class="toast-body"><div>Scan started.</div></div>
+              <button type="button" class="btn-close me-2 mt-2" aria-label="Close"></button>
+            </div>
           </div>
           <div class="toast show border-0 text-bg-danger position-static" role="alert">
             <div class="d-flex align-items-start">
               <div class="toast-body"><div>We couldn't start the scan. Try again in a few minutes.</div></div>
-              <button type="button" class="btn-close me-2 mt-2" data-bs-theme="dark" aria-label="Close"></button>
+              <button type="button" class="btn-close me-2 mt-2" aria-label="Close"></button>
             </div>
           </div>
         </div>

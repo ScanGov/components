@@ -39,10 +39,10 @@
 .sg-fill-series-1 { background-color: var(--sg-chart-series-1, #3987e5); }
 .sg-fill-muted { background-color: var(--sg-chart-muted, #8a93a3); }
 .sg-fill-track { background-color: var(--sg-chart-track, rgba(255, 255, 255, 0.10)); }
-.sg-fill-success { background-color: var(--sg-status-success-bg, #7e9c1d); color: var(--sg-status-success-fg, #13171f); }
+.sg-fill-success { background-color: var(--sg-status-success-bg, #98ba2e); color: var(--sg-status-success-fg, #13171f); }
 .sg-fill-warning { background-color: var(--sg-status-warning-bg, #face00); color: var(--sg-status-warning-fg, #000000); }
-.sg-fill-danger { background-color: var(--sg-status-danger-bg, #e41d3d); color: var(--sg-status-danger-fg, #ffffff); }
-.sg-fill-inaccessible { background-color: var(--sg-status-inaccessible-bg, #6c757d); color: var(--sg-status-inaccessible-fg, #ffffff); }
+.sg-fill-danger { background-color: var(--sg-status-danger-bg, #ff8595); color: var(--sg-status-danger-fg, #13171f); }
+.sg-fill-inaccessible { background-color: var(--sg-status-inaccessible-bg, #a0a8b2); color: var(--sg-status-inaccessible-fg, #13171f); }
 
 .sg-series-accessibility { --sg-chart-series-1: var(--sg-indicator-accessibility, #3987e5); }
 .sg-series-botability { --sg-chart-series-1: var(--sg-indicator-botability, #199e70); }
