@@ -14,6 +14,8 @@
     actionsResetHref    address of the blank form. Without it, there is no Reset.
     actionsCopy         copy formats, default ["text", "md"]
     actionsDownload     download formats, default ["html", "json", "md", "txt", "docx"]
+                        ("csv" has a label too; the site registers it with
+                        window.sgActions.register)
     actionsWrapperClass default "mb-4 pb-4 border-bottom"
 
   A format that does not apply is left out by the script. A menu with one
@@ -22,7 +24,7 @@
 {% set copyFormats = actionsCopy or ["text", "md"] %}
 {% set downloadFormats = actionsDownload or ["html", "json", "md", "txt", "docx"] %}
 {% set copyLabels = { text: "Text", md: "Markdown" } %}
-{% set downloadLabels = { html: "HTML (.html)", json: "JSON (.json)", md: "Markdown (.md)", txt: "Text (.txt)", docx: "Word (.docx)" } %}
+{% set downloadLabels = { csv: "CSV (.csv)", html: "HTML (.html)", json: "JSON (.json)", md: "Markdown (.md)", txt: "Text (.txt)", docx: "Word (.docx)" } %}
 <div class="{{ actionsWrapperClass or 'mb-4 pb-4 border-bottom' }}">
   <div class="d-flex flex-wrap gap-2 mt-2 mb-2" data-actions data-content="{{ actionsContentId }}" data-filename="{{ actionsFileName }}">
     {% if actionsEditHref %}
