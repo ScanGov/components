@@ -21,7 +21,7 @@ import { renderCalendar } from '../packages/calendar/index.js';
 import { renderDocumentHead } from '../packages/document-head/index.js';
 import { renderRobotsTxt, renderSecurityTxt, renderSitemapPreview } from '../packages/eleventy-site-files/index.js';
 import { renderFilterableList } from '../packages/page-filter/index.js';
-import { renderSiteHeader, renderSidenav, renderToc } from '../packages/nav-menu/index.js';
+import { renderSiteHeader, renderSidenav } from '../packages/nav-menu/index.js';
 import { renderSearchForm, renderSiteSearch } from '../packages/site-search/index.js';
 import { renderAudioOverview, renderEmbed, renderFigureImage } from '../packages/embed/index.js';
 import { renderConfirmDialog, renderMessage, renderScanState } from '../packages/messages/index.js';
@@ -348,26 +348,19 @@ function buildFixtures() {
         }),
       },
       {
-        id: 'sidenav-and-toc',
-        label: 'Sidenav and table of contents',
-        html: `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem;">`
-          + renderSidenav([
-              {
-                title: 'Audit indicators',
-                items: [
-                  { title: 'Accessibility', url: '/standards/accessibility/' },
-                  { title: 'Botability', url: '/standards/botability/' },
-                  { title: 'Security', url: '/standards/security/' },
-                ],
-              },
-              { title: 'Scoring guide', url: '/standards/scoring/' },
-            ], { currentUrl: '/standards/accessibility/', ariaLabel: 'Preview standards sections' })
-          + renderToc([
-              { id: 'overview-sec', title: 'What this check tests', level: 2 },
-              { id: 'why-sec', title: 'Why it matters for users', level: 2 },
-              { id: 'fix-sec', title: 'How to fix failing pages', level: 3 },
-            ], { ariaLabel: 'Preview page contents' })
-          + `</div>`,
+        id: 'sidenav',
+        label: 'Sidenav',
+        html: renderSidenav([
+          {
+            title: 'Audit indicators',
+            items: [
+              { title: 'Accessibility', url: '/standards/accessibility/' },
+              { title: 'Botability', url: '/standards/botability/' },
+              { title: 'Security', url: '/standards/security/' },
+            ],
+          },
+          { title: 'Scoring guide', url: '/standards/scoring/' },
+        ], { currentUrl: '/standards/accessibility/', ariaLabel: 'Preview standards sections' }),
       },
     ],
     'site-search': [
