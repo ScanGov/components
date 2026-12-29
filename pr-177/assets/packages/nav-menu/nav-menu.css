@@ -1,0 +1,329 @@
+/* @scangov/nav-menu — Site header, cross-property tabs, sidenav, and TOC styles */
+
+.sg-site-header {
+  background: var(--sg-bg);
+  color: var(--sg-text);
+}
+
+/* Cross-property top tab strip */
+.sg-sites-bar {
+  border-bottom: 1px solid var(--sg-border);
+  padding-top: 0.35rem;
+}
+
+.sg-sites-bar__inner {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 1.25rem;
+}
+
+.sg-sites-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+.sg-sites-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--sg-border);
+  border-bottom: 0;
+  border-radius: var(--sg-radius) var(--sg-radius) 0 0;
+  color: var(--sg-text);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sg-sites-tab:hover,
+.sg-sites-tab.is-active {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+}
+
+.sg-sites-tab.is-active {
+  font-weight: 700;
+}
+
+[data-sg-theme="light"] .sg-sites-tab.is-active,
+[data-bs-theme="light"] .sg-sites-tab.is-active {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+/* Primary navbar */
+sg-nav {
+  display: block;
+}
+
+.sg-navbar {
+  border-bottom: 1px solid var(--sg-border);
+  background: var(--sg-bg);
+}
+
+.sg-navbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  padding: 0.85rem 1.25rem;
+}
+
+.sg-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--sg-text);
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.sg-nav-logo {
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: none;
+}
+
+.sg-nav-toggle {
+  display: none;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: var(--sg-font-sans);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.sg-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sg-nav-item {
+  position: relative;
+}
+
+.sg-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--sg-radius-sm);
+  color: var(--sg-text);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sg-nav-link::-webkit-details-marker {
+  display: none;
+}
+
+.sg-nav-submenu > summary.sg-nav-link::after {
+  content: "▾";
+  font-size: 0.75em;
+}
+
+.sg-nav-link:hover {
+  color: var(--sg-link);
+}
+
+.sg-nav-link.is-active {
+  background: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+}
+
+[data-sg-theme="light"] .sg-nav-link.is-active,
+[data-bs-theme="light"] .sg-nav-link.is-active {
+  background: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-nav-flyout {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 30;
+  min-width: 13rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid var(--sg-border-strong);
+  border-radius: var(--sg-radius);
+  background: var(--sg-surface-raised);
+  box-shadow: var(--sg-shadow);
+}
+
+.sg-nav-sublink {
+  display: block;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--sg-radius-sm);
+  color: var(--sg-text);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.sg-nav-sublink:hover,
+.sg-nav-sublink.is-active {
+  background: var(--sg-bg-subtle);
+  color: var(--sg-link);
+}
+
+@media (max-width: 44rem) and (scripting: enabled) {
+  .sg-sites-bar {
+    display: none;
+  }
+
+  .sg-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  sg-nav:not([open]) .sg-nav-list {
+    display: none;
+  }
+
+  sg-nav[open] .sg-nav-list {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--sg-border);
+  }
+
+  .sg-nav-flyout {
+    position: static;
+    box-shadow: none;
+    margin-top: 0.25rem;
+  }
+}
+
+/* Open borderless sticky sidenav */
+.sg-sidenav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.sg-sidenav__group {
+  margin: 1.25rem 0 0.35rem;
+  padding: 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--sg-text-muted);
+}
+
+.sg-sidenav__group:first-child {
+  margin-top: 0;
+}
+
+.sg-sidenav__item {
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-sidenav__link {
+  display: block;
+  padding: 0.5rem 0.6rem;
+  margin: 0.125rem 0;
+  border-radius: var(--sg-radius-sm);
+  color: var(--sg-text);
+  text-decoration: none;
+}
+
+.sg-sidenav__link--nested {
+  padding-left: 1.25rem;
+}
+
+.sg-sidenav__link:hover {
+  color: var(--sg-link);
+}
+
+.sg-sidenav__link.is-active {
+  background: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+}
+
+[data-sg-theme="light"] .sg-sidenav__link.is-active,
+[data-bs-theme="light"] .sg-sidenav__link.is-active {
+  background: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+/* Table of contents ("On this page") */
+.sg-toc {
+  font-size: 0.875rem;
+}
+
+.sg-toc__heading {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--sg-border);
+  font-weight: 700;
+  color: var(--sg-text);
+}
+
+.sg-toc__details {
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius);
+  padding: 0.65rem 0.9rem;
+  background: var(--sg-bg-subtle);
+}
+
+.sg-toc__summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.sg-toc__list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.sg-toc:not(.sg-toc--mobile) .sg-toc__list {
+  margin-top: 0;
+}
+
+.sg-toc__item + .sg-toc__item {
+  margin-top: 0.4rem;
+}
+
+.sg-toc__item--nested {
+  padding-left: 0.85rem;
+}
+
+.sg-toc__link {
+  display: block;
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--sg-radius-sm);
+  color: var(--sg-text-muted);
+  text-decoration: none;
+}
+
+.sg-toc__link:hover,
+.sg-toc__link.is-active {
+  color: var(--sg-text);
+  background: var(--sg-bg-subtle);
+}

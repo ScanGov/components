@@ -1,0 +1,100 @@
+/* @scangov/page-filter — Scoped styles backed by @scangov/tokens */
+
+sg-filter {
+  display: block;
+}
+
+.sg-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.sg-filter-label {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--sg-text);
+}
+
+.sg-filter-input {
+  flex: 1 1 15rem;
+  max-width: 24rem;
+  min-height: 2.45rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: var(--sg-font-sans);
+  font-size: 0.9375rem;
+}
+
+.sg-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.45rem;
+  padding: 0.45rem 0.875rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: var(--sg-font-sans);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sg-filter-toggle:hover {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-filter-status {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--sg-text-muted);
+}
+
+.sg-filter-section {
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius);
+  background: var(--sg-bg);
+  margin-bottom: 0.65rem;
+  overflow: hidden;
+}
+
+.sg-filter-summary {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--sg-text);
+  background: var(--sg-bg-subtle);
+}
+
+.sg-filter-section[open] > .sg-filter-summary {
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-filter-list {
+  margin: 0;
+  padding: 0.75rem 1.25rem 0.75rem 2.15rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.sg-filter-list a {
+  color: var(--sg-link);
+}
+
+.sg-filter-meta {
+  font-family: var(--sg-font-mono);
+  font-size: 0.8125rem;
+  color: var(--sg-text-muted);
+}

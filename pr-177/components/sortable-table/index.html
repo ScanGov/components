@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Sortable data table and WCAG cell (v0.1.0) - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-177/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-177/assets/catalog.css">
+  <link rel="stylesheet" href="/components/pr-177/assets/packages/sortable-table/sortable-table.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-177/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-177/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-177/">Components</a></li>
+          <li><a href="/components/pr-177/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-177/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-177/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-177/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-177/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <nav aria-label="Breadcrumb">
+      <ol class="sg-doc-breadcrumb">
+        <li><a href="/components/pr-177/">Components</a></li>
+        <li>UI components</li>
+        <li aria-current="page">Sortable data table and WCAG cell</li>
+      </ol>
+    </nav>
+
+    <h1>Sortable data table and WCAG cell</h1>
+    <p class="sg-doc-lead">Airy horizontal-rule data tables with zero-padded WCAG 2.2 criterion sort keys (1.4.3 before 1.4.10), keyboard sort buttons, aria-sort states, and polite announcements.</p>
+    <ul class="sg-doc-meta-list">
+      <li>Package: @scangov/sortable-table</li>
+      <li>Version: v0.1.0</li>
+      <li>Release tag: sortable-table-v0.1.0</li>
+      <li>Delivery: Zero-JS HTML table + &lt;sg-sortable-table&gt; keyboard column sort</li>
+    </ul>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-177/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-177/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-177/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/nav-menu/"><span>Site header, sidenav, and table of contents</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/sortable-table/" aria-current="page"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-177/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-177/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-177/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-177/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="interactive-preview">Interactive preview</h2>
+      <div class="sg-doc-stage">
+        <div class="sg-doc-toolbar">
+          
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview surface theme">
+            <span class="sg-doc-toolgroup__label">Surface</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="inherit" aria-pressed="true">Match page</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview width">
+            <span class="sg-doc-toolgroup__label">Width</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="full" aria-pressed="true">Full</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="768" aria-pressed="false">768px</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="320" aria-pressed="false">320px</button>
+          </div>
+        </div>
+        <div class="sg-doc-canvas-outer">
+          <div class="sg-doc-canvas-inner">
+            <div class="sg-doc-fixture" data-fixture-panel="standards-grid"><sg-sortable-table class="sg-sortable-table"><div class="sg-table-responsive" tabindex="0" role="region" aria-label="Sample accessibility checks table"><table class="sg-table"><caption class="sg-visually-hidden">Sample accessibility checks and failing share</caption><thead><tr><th scope="col" data-sort-col="check">Check</th><th scope="col" data-sort-col="wcag">WCAG 2.2 criterion</th><th scope="col" class="sg-table-num" data-sort-col="failing" data-sort-type="number" aria-sort="descending">Failing sites</th></tr></thead><tbody><tr><th scope="row"><a href="#check-contrast">Color contrast</a></th><td data-sort="010403"><div class="sg-wcag-cell"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum">1.4.3 Contrast (Minimum)</a>, Level AA</div></td><td class="sg-table-num" data-sort="961">961 (41%)</td></tr><tr><th scope="row"><a href="#check-reflow">Reflow at 320px</a></th><td data-sort="010410"><div class="sg-wcag-cell"><a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow">1.4.10 Reflow</a>, Level AA</div></td><td class="sg-table-num" data-sort="312">312 (13%)</td></tr><tr><th scope="row"><a href="#check-sitemap">Sitemap in robots.txt</a></th><td data-sort="999999"><span class="sg-wcag-cell sg-wcag-cell--none">Not a direct WCAG match</span></td><td class="sg-table-num" data-sort="680">680 (29%)</td></tr></tbody></table></div><p class="sg-visually-hidden" data-sort-status role="status" aria-live="polite"></p></sg-sortable-table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="verification-and-install">Verification, install, and upgrade</h2>
+      <div class="sg-doc-verify-grid">
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
+          <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">wcag-aaa across 4 matrix states (2026-12-29).</p>
+        </div>
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
+          <div><span class="sg-badge sg-badge--warning">Not screen reader reviewed (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">Set &quot;validatedVersion&quot;: &quot;0.1.0&quot; in component.json after testing with a screen reader.</p>
+          
+          <p class="sg-doc-panel__detail">Set <code>"validatedVersion": "0.1.0"</code> in <a href="https://github.com/ScanGov/components/edit/main/packages/sortable-table/component.json">packages/sortable-table/component.json on GitHub</a> (<a href="/components/pr-177/guides/screen-reader-reviews/">review guide</a>).</p>
+        </div>
+      </div>
+
+      <div class="sg-doc-install-card">
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Add to package.json (GitHub Release tarball)</div>
+            <code id="install-dep-sortable-table">&quot;@scangov/sortable-table&quot;: &quot;https://github.com/ScanGov/components/releases/download/sortable-table-v0.1.0/scangov-sortable-table-0.1.0.tgz&quot;</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="install-dep-sortable-table">Copy dependency</button>
+        </div>
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Install or upgrade to v0.1.0 via CLI</div>
+            <code id="upgrade-cmd-sortable-table">npm install @scangov/sortable-table@https://github.com/ScanGov/components/releases/download/sortable-table-v0.1.0/scangov-sortable-table-0.1.0.tgz</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="upgrade-cmd-sortable-table">Copy command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="usage-and-source">Usage and source code</h2>
+      <div class="sg-doc-tabs">
+        <div role="tablist" aria-label="Framework examples and package source" class="sg-doc-tablist">
+          <button type="button" role="tab" class="sg-doc-tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">HTML / Template</button><button type="button" role="tab" class="sg-doc-tab" id="tab-eleventy" aria-controls="panel-eleventy" aria-selected="false" tabindex="-1">11ty &amp; Node</button><button type="button" role="tab" class="sg-doc-tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1">Vue 3</button><button type="button" role="tab" class="sg-doc-tab" id="tab-svelte" aria-controls="panel-svelte" aria-selected="false" tabindex="-1">Svelte 5</button><button type="button" role="tab" class="sg-doc-tab" id="tab-preact" aria-controls="panel-preact" aria-selected="false" tabindex="-1">Preact</button><button type="button" role="tab" class="sg-doc-tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source (3)</button>
+        </div>
+        <div role="tabpanel" class="sg-doc-tabpanel" id="panel-html" aria-labelledby="tab-html"><div class="sg-doc-codebar"><span class="sg-doc-filename">HTML / Template usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-sortable-table-html">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-sortable-table-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/sortable-table.css&quot;&gt;
+&lt;script type=&quot;module&quot; src=&quot;/js/sortable-table-client.js&quot;&gt;&lt;/script&gt;
+
+&lt;sg-sortable-table&gt;
+  &lt;div class=&quot;sg-table-responsive&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;County scores&quot;&gt;
+    &lt;table class=&quot;sg-table&quot;&gt;
+      &lt;caption class=&quot;sg-visually-hidden&quot;&gt;County accessibility scores&lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;col&quot; data-sort-col=&quot;site&quot;&gt;Site&lt;/th&gt;
+          &lt;th scope=&quot;col&quot; class=&quot;sg-table-num&quot; data-sort-col=&quot;score&quot; data-sort-type=&quot;number&quot; aria-sort=&quot;descending&quot;&gt;Score&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;&lt;a href=&quot;/profile/travis-tx/&quot;&gt;traviscountytx.gov&lt;/a&gt;&lt;/th&gt;&lt;td class=&quot;sg-table-num&quot; data-sort=&quot;96&quot;&gt;96%&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;sg-visually-hidden&quot; data-sort-status role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;/sg-sortable-table&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-eleventy" aria-labelledby="tab-eleventy" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">11ty &amp; Node usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-sortable-table-eleventy">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-sortable-table-eleventy">// eleventy.config.js
+import { renderSortableTable, renderWcagCell } from &#39;@scangov/sortable-table&#39;;
+
+eleventyConfig.addShortcode(&#39;sgSortableTable&#39;, renderSortableTable);
+eleventyConfig.addShortcode(&#39;sgWcagCell&#39;, renderWcagCell);</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-sortable-table-vue">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-sortable-table-vue">&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/sortable-table/sortable-table.css&#39;;
+import &#39;@scangov/sortable-table/client&#39;;
+import { renderSortableTable } from &#39;@scangov/sortable-table&#39;;
+
+defineProps({ columns: Array, rows: Array, caption: String });
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-html=&quot;renderSortableTable({ caption, columns, rows })&quot; /&gt;
+&lt;/template&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-sortable-table-svelte">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-sortable-table-svelte">&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import &#39;@scangov/sortable-table/sortable-table.css&#39;;
+  import &#39;@scangov/sortable-table/client&#39;;
+  import { renderSortableTable } from &#39;@scangov/sortable-table&#39;;
+
+  let { caption = &#39;Scores&#39;, columns = [], rows = [] } = $props();
+&lt;/script&gt;
+
+{@html renderSortableTable({ caption, columns, rows })}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-preact" aria-labelledby="tab-preact" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-sortable-table-preact">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-sortable-table-preact">import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/sortable-table/sortable-table.css&#39;;
+import &#39;@scangov/sortable-table/client&#39;;
+import { renderSortableTable } from &#39;@scangov/sortable-table&#39;;
+
+export function DataGrid({ caption, columns, rows }) {
+  return &lt;div dangerouslySetInnerHTML={{ __html: renderSortableTable({ caption, columns, rows }) }} /&gt;;
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/sortable-table/index.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-sortable-table-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-sortable-table-0">// Zero-JS accessible data table and WCAG success-criterion cell renderers
+// for @scangov/sortable-table. Replaces tablesort-vendor.js, tablesort-init.js,
+// public/templates/tables.html, and _includes/wcag-cell.html.
+
+function esc(value) {
+  return String(value ?? &#39;&#39;)
+    .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+    .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+    .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+    .replace(/&quot;/g, &#39;&amp;quot;&#39;)
+    .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+}
+
+/**
+ * Compute zero-padded 6-digit sort key so WCAG 1.4.3 (&quot;010403&quot;) sorts before
+ * 1.4.10 (&quot;010410&quot;). Unmapped criteria sort last (&quot;999999&quot;).
+ */
+export function wcagSortKey(wcagInfo) {
+  if (!wcagInfo || !Array.isArray(wcagInfo.criteria) || !wcagInfo.criteria.length || wcagInfo.related) {
+    return &#39;999999&#39;;
+  }
+  const first = String(wcagInfo.criteria[0].num || &#39;&#39;);
+  const parts = first.split(&#39;.&#39;).map((p) =&gt; p.padStart(2, &#39;0&#39;));
+  return parts.join(&#39;&#39;) || &#39;999999&#39;;
+}
+
+/**
+ * Render a `&lt;td&gt;` cell for the WCAG column of an accessibility standards table.
+ */
+export function renderWcagCell(wcagInfo, { className = &#39;&#39; } = {}) {
+  const cls = className ? ` class=&quot;${esc(className)}&quot;` : &#39;&#39;;
+  const sortKey = wcagSortKey(wcagInfo);
+  if (sortKey === &#39;999999&#39;) {
+    return `&lt;td${cls} data-sort=&quot;999999&quot;&gt;&lt;span class=&quot;sg-wcag-cell sg-wcag-cell--none&quot;&gt;Not a direct WCAG match&lt;/span&gt;&lt;/td&gt;`;
+  }
+  const lines = wcagInfo.criteria.map((criterion) =&gt; (
+    `&lt;div class=&quot;sg-wcag-cell&quot;&gt;`
+    + `&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/${esc(criterion.id)}&quot;&gt;${esc(criterion.num)} ${esc(criterion.name)}&lt;/a&gt;`
+    + `, Level ${esc(wcagInfo.level)}`
+    + `&lt;/div&gt;`
+  )).join(&#39;&#39;);
+  return `&lt;td${cls} data-sort=&quot;${esc(sortKey)}&quot;&gt;${lines}&lt;/td&gt;`;
+}
+
+/**
+ * Render an accessible ScanGov data table wrapped in a keyboard-scrollable region
+ * and &lt;sg-sortable-table&gt; progressive enhancement.
+ *
+ * @param {object} options
+ * @param {string} options.caption - Visually hidden (or visible) table caption
+ * @param {boolean} [options.showCaption=false]
+ * @param {boolean} [options.dense=false]
+ * @param {string} [options.regionLabel]
+ * @param {Array&lt;{key: string, label: string, sortable?: boolean, numeric?: boolean, defaultSort?: &#39;ascending&#39;|&#39;descending&#39;}&gt;} options.columns
+ * @param {Array&lt;Record&lt;string, any&gt;&gt;} options.rows
+ */
+export function renderSortableTable({
+  caption = &#39;Data table&#39;,
+  showCaption = false,
+  dense = false,
+  regionLabel = &#39;&#39;,
+  columns = [],
+  rows = [],
+} = {}) {
+  const theadCells = columns.map((col) =&gt; {
+    const attrs = [
+      &#39;scope=&quot;col&quot;&#39;,
+      col.numeric ? &#39;class=&quot;sg-table-num&quot;&#39; : &#39;&#39;,
+      col.sortable !== false ? `data-sort-col=&quot;${esc(col.key)}&quot;` : &#39;&#39;,
+      col.numeric ? &#39;data-sort-type=&quot;number&quot;&#39; : &#39;&#39;,
+      col.defaultSort ? `aria-sort=&quot;${esc(col.defaultSort)}&quot;` : &#39;&#39;,
+    ].filter(Boolean).join(&#39; &#39;);
+    return `&lt;th ${attrs}&gt;${esc(col.label)}&lt;/th&gt;`;
+  }).join(&#39;&#39;);
+
+  const tbodyRows = rows.map((row) =&gt; {
+    const cells = columns.map((col, colIdx) =&gt; {
+      const cell = row[col.key];
+      if (cell &amp;&amp; typeof cell === &#39;object&#39; &amp;&amp; cell.wcag !== undefined) {
+        return renderWcagCell(cell.wcag, { className: col.numeric ? &#39;sg-table-num&#39; : &#39;&#39; });
+      }
+      const isObj = cell &amp;&amp; typeof cell === &#39;object&#39;;
+      const text = isObj ? cell.text : cell;
+      const html = isObj &amp;&amp; cell.html
+        ? cell.html
+        : (isObj &amp;&amp; cell.href ? `&lt;a href=&quot;${esc(cell.href)}&quot;&gt;${esc(text)}&lt;/a&gt;` : esc(text));
+      const sortAttr = isObj &amp;&amp; cell.sortValue !== undefined ? ` data-sort=&quot;${esc(cell.sortValue)}&quot;` : &#39;&#39;;
+      const cls = col.numeric ? &#39; class=&quot;sg-table-num&quot;&#39; : &#39;&#39;;
+      if (colIdx === 0) {
+        return `&lt;th scope=&quot;row&quot;${cls}${sortAttr}&gt;${html}&lt;/th&gt;`;
+      }
+      return `&lt;td${cls}${sortAttr}&gt;${html}&lt;/td&gt;`;
+    }).join(&#39;&#39;);
+    return `&lt;tr&gt;${cells}&lt;/tr&gt;`;
+  }).join(&#39;&#39;);
+
+  const capClass = showCaption ? &#39;sg-table-caption&#39; : &#39;sg-visually-hidden&#39;;
+  return `&lt;sg-sortable-table class=&quot;sg-sortable-table&quot;&gt;`
+    + `&lt;div class=&quot;sg-table-responsive&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;${esc(regionLabel || caption)}&quot;&gt;`
+    + `&lt;table class=&quot;sg-table${dense ? &#39; sg-table--dense&#39; : &#39;&#39;}&quot;&gt;`
+    + `&lt;caption class=&quot;${capClass}&quot;&gt;${esc(caption)}&lt;/caption&gt;`
+    + `&lt;thead&gt;&lt;tr&gt;${theadCells}&lt;/tr&gt;&lt;/thead&gt;`
+    + `&lt;tbody&gt;${tbodyRows}&lt;/tbody&gt;`
+    + `&lt;/table&gt;`
+    + `&lt;/div&gt;`
+    + `&lt;p class=&quot;sg-visually-hidden&quot; data-sort-status role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;`
+    + `&lt;/sg-sortable-table&gt;`;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/sortable-table/client.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-sortable-table-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-sortable-table-1">// &lt;sg-sortable-table&gt; — Zero-dependency accessible column sorting.
+// Upgrades `th[data-sort-col]` headers into keyboard `&lt;button&gt;` controls,
+// updates `aria-sort=&quot;ascending&quot; | &quot;descending&quot; | &quot;none&quot;`, respects `data-sort`
+// (such as zero-padded WCAG criterion keys), and announces sort changes politely.
+
+const SORT_SVG = `&lt;svg class=&quot;sg-sort-icon&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;m5 6 3-3 3 3&quot;/&gt;&lt;path d=&quot;m5 10 3 3 3-3&quot;/&gt;&lt;/svg&gt;`;
+
+function cellValue(cell, isNumber) {
+  if (!cell) return isNumber ? -Infinity : &#39;&#39;;
+  const raw = cell.hasAttribute(&#39;data-sort&#39;)
+    ? cell.getAttribute(&#39;data-sort&#39;)
+    : cell.textContent;
+  const clean = String(raw ?? &#39;&#39;).trim();
+  if (isNumber) {
+    const num = Number(clean.replace(/[,%$\s]/g, &#39;&#39;));
+    return Number.isFinite(num) ? num : -Infinity;
+  }
+  return clean;
+}
+
+export class SgSortableTableElement extends HTMLElement {
+  connectedCallback() {
+    this.table = this.querySelector(&#39;table&#39;);
+    this.status = this.querySelector(&#39;[data-sort-status]&#39;);
+    if (!this.table) return;
+
+    const headers = [...this.table.querySelectorAll(&#39;thead th[data-sort-col]&#39;)];
+    headers.forEach((th, index) =&gt; {
+      if (th.querySelector(&#39;.sg-sort-btn&#39;)) return;
+      if (!th.hasAttribute(&#39;aria-sort&#39;)) th.setAttribute(&#39;aria-sort&#39;, &#39;none&#39;);
+      const label = th.textContent.trim();
+      const btn = document.createElement(&#39;button&#39;);
+      btn.type = &#39;button&#39;;
+      btn.className = &#39;sg-sort-btn&#39;;
+      btn.innerHTML = `&lt;span&gt;${label.replace(/&amp;/g, &#39;&amp;amp;&#39;).replace(/&lt;/g, &#39;&amp;lt;&#39;)}&lt;/span&gt;${SORT_SVG}`;
+      btn.addEventListener(&#39;click&#39;, () =&gt; this.sortByColumn(th, index, label));
+      th.textContent = &#39;&#39;;
+      th.appendChild(btn);
+    });
+  }
+
+  sortByColumn(activeTh, colIndex, label) {
+    const tbody = this.table?.tBodies?.[0];
+    if (!tbody) return;
+
+    const current = activeTh.getAttribute(&#39;aria-sort&#39;);
+    const isNumber = activeTh.getAttribute(&#39;data-sort-type&#39;) === &#39;number&#39;;
+    const nextDir = current === &#39;ascending&#39;
+      ? &#39;descending&#39;
+      : current === &#39;descending&#39;
+        ? &#39;ascending&#39;
+        : (isNumber ? &#39;descending&#39; : &#39;ascending&#39;);
+
+    for (const th of this.table.querySelectorAll(&#39;thead th[data-sort-col]&#39;)) {
+      th.setAttribute(&#39;aria-sort&#39;, th === activeTh ? nextDir : &#39;none&#39;);
+    }
+
+    const rows = [...tbody.rows];
+    const dirFactor = nextDir === &#39;ascending&#39; ? 1 : -1;
+    rows.sort((a, b) =&gt; {
+      const av = cellValue(a.cells[colIndex], isNumber);
+      const bv = cellValue(b.cells[colIndex], isNumber);
+      if (isNumber) return (av - bv) * dirFactor;
+      return String(av).localeCompare(String(bv), undefined, { numeric: true, sensitivity: &#39;base&#39; }) * dirFactor;
+    });
+
+    tbody.append(...rows);
+    if (this.status) {
+      this.status.textContent = `Sorted by ${label}, ${nextDir}.`;
+    }
+    this.dispatchEvent(new CustomEvent(&#39;sg-sort&#39;, {
+      bubbles: true,
+      detail: { column: activeTh.getAttribute(&#39;data-sort-col&#39;), direction: nextDir, label },
+    }));
+  }
+}
+
+if (typeof customElements !== &#39;undefined&#39; &amp;&amp; !customElements.get(&#39;sg-sortable-table&#39;)) {
+  customElements.define(&#39;sg-sortable-table&#39;, SgSortableTableElement);
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/sortable-table/sortable-table.css (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-sortable-table-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-sortable-table-2">/* @scangov/sortable-table — Airy horizontal-rule ScanGov data tables and accessible sort headers */
+
+sg-sortable-table,
+.sg-sortable-table {
+  display: block;
+}
+
+.sg-table-responsive {
+  overflow-x: auto;
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+  background: var(--sg-bg);
+  box-shadow: var(--sg-shadow);
+}
+
+.sg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  color: var(--sg-text);
+}
+
+.sg-table-caption {
+  padding: 0.85rem 1.05rem;
+  text-align: start;
+  font-weight: 700;
+  color: var(--sg-text-muted);
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-table th,
+.sg-table td {
+  padding: 0.85rem 1.05rem;
+  border-bottom: 1px solid var(--sg-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.sg-table--dense {
+  font-size: 0.875rem;
+}
+
+.sg-table--dense th,
+.sg-table--dense td {
+  padding: 0.55rem 0.75rem;
+}
+
+.sg-table tbody tr:last-child &gt; * {
+  border-bottom: 0;
+}
+
+.sg-table tbody tr:hover &gt; * {
+  background: var(--sg-bg-subtle);
+}
+
+.sg-table thead th {
+  background: var(--sg-bg-subtle);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sg-table .sg-table-num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sg-table .sg-table-num .sg-sort-btn {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.sg-sort-btn:hover {
+  color: var(--sg-link);
+}
+
+.sg-sort-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  color: var(--sg-text-muted);
+}
+
+th[aria-sort=&quot;ascending&quot;] .sg-sort-icon,
+th[aria-sort=&quot;descending&quot;] .sg-sort-icon {
+  color: var(--sg-primary);
+}
+
+.sg-wcag-cell {
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.sg-wcag-cell + .sg-wcag-cell {
+  margin-top: 0.25rem;
+}
+
+.sg-wcag-cell--none {
+  color: var(--sg-text-muted);
+}
+</code></pre></div></div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Load tokens.css + sortable-table.css and @scangov/sortable-table/client. Replaces third-party tablesort-vendor.js with 90 lines of accessible vanilla JS.</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Can wrap existing server-rendered tables or replace wcag-cell.html and tablesort-init.js on rankings and standards pages.</p></div></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/pr-177/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Sortable data table and WCAG cell"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Sortable data table and WCAG cell</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-table-responsive, .sg-table</code></th><td><code>--sg-bg, --sg-text, --sg-border, --sg-radius-lg, --sg-shadow</code></td><td>Keyboard-focusable scrollable region for 320px reflow with automatic hover and horizontal rules.</td></tr><tr><th scope="row"><code>.sg-sort-btn, .sg-sort-icon</code></th><td><code>--sg-link, --sg-text-muted, --sg-primary</code></td><td>Header button injected on enhancement; highlights active aria-sort column.</td></tr><tr><th scope="row"><code>.sg-wcag-cell</code></th><td><code>--sg-link, --sg-text-muted</code></td><td>WCAG Understanding link and conformance level with 6-digit zero-padded data-sort.</td></tr></tbody></table></div></section>
+
+    <section class="sg-doc-section">
+      <h2 id="properties">Properties and options</h2>
+      <div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Properties and options for Sortable data table and WCAG cell">
+        <table class="sg-doc-table">
+          <caption class="sg-visually-hidden">Properties and options for Sortable data table and WCAG cell</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>caption</code></th><td><code>string</code></td><td><code>&quot;Data table&quot;</code></td><td>Accessible caption describing the table contents.</td></tr><tr><th scope="row"><code>columns</code></th><td><code>Array&lt;Column&gt;</code></td><td><code>[]</code></td><td>Column definitions ({ key, label, sortable, numeric, defaultSort }).</td></tr><tr><th scope="row"><code>rows</code></th><td><code>Array&lt;Row&gt;</code></td><td><code>[]</code></td><td>Row records supporting plain strings, links, custom data-sort values, or { wcag } objects.</td></tr><tr><th scope="row"><code>dense</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Compact cell padding for data dictionaries and CSV previews.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#interactive-preview">Interactive preview</a></li><li><a href="#verification-and-install">Verification, install, and upgrade</a></li><li><a href="#usage-and-source">Usage and source code</a></li><li><a href="#bootstrap-usage">Using with and without Bootstrap</a></li><li><a href="#token-inheritance">Classes and design token inheritance</a></li><li><a href="#properties">Properties and options</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-177/assets/catalog.js" defer></script>
+  <script type="module" src="/components/pr-177/assets/packages/sortable-table/client.js"></script>
+</body>
+</html>
