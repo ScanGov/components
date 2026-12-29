@@ -7,6 +7,7 @@ Set these before including:
   toolButtonLabel  submit button text
 Optional, for tools whose main field is not a site:
   toolFieldName    input name and id (default "site")
+  toolFieldHint    a hint under the field, tied to it with aria-describedby (WCAG 3.3.5)
   toolFormAction   form action, for tools that submit to another page
   toolFormExtra    extra fields, each in a col-* div, rendered between the input and the button
                    (capture with {% set toolFormExtra %}...{% endset %})
@@ -23,8 +24,10 @@ The submit button is always id="submitbutton", followed by a Reset button (id="r
       class="form-control form-control-lg"
       name="{{ toolFieldName or 'site' }}"
       id="{{ toolFieldName or 'site' }}"
-      placeholder="{{ toolPlaceholder }}"
+      placeholder="{{ toolPlaceholder }}"{% if toolFieldHint %}
+      aria-describedby="{{ toolFieldName or 'site' }}-help"{% endif %}
       required>
+    {% if toolFieldHint %}<div id="{{ toolFieldName or 'site' }}-help" class="form-text">{{ toolFieldHint }}</div>{% endif %}
   </div>
   {% if toolFormExtra %}{{ toolFormExtra | safe }}{% endif %}
   <div class="col-12 d-flex flex-wrap gap-2">

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Checks the built pages of a site for page structure (WCAG 1.3.1, 1.3.6,
+ * Checks the built pages of a site for page structure (WCAG 1.2.8, 1.3.1, 1.3.6,
  * 2.4.1, 2.4.8, 4.1.2):
  *  - one <main>, one top-level <header> (banner) and one <footer> (contentinfo)
  *  - every <nav> has a name (aria-label or aria-labelledby), and no two navs
@@ -8,6 +8,7 @@
  *  - a breadcrumb on every page but the home page (warn)
  *  - every Font Awesome icon is hidden from screen readers or has a name
  *  - no link opens a new tab (target="_blank")
+ *  - every video or audio embed has a transcript on the page (1.2.8)
  *
  * Usage: node scripts/check-structure.js <built-site-folder> [--skip=path,path]
  * Exit code 1 if any error is found.
@@ -105,6 +106,19 @@ function checkPage(file, html) {
     if (/\bfa-(spin|pulse)\b/.test(attrs) && /\brole=["']status["']/i.test(attrs)) continue;
     problems.push(['error', `icon <${m[1]}${attrs.slice(0, 80)}> has no aria-hidden="true" and no name`]);
   }
+
+  // Media alternative (WCAG 1.2.8): every video or audio embed has a
+  // transcript on the page (_includes/transcript.html, from
+  // _data/transcripts.json). YouTube embeds need the transcript for their own
+  // video ID.
+  const transcriptIds = new Set([...body.matchAll(/\bid=["']transcript-(.+?)-heading["']/gi)].map((t) => t[1]));
+  const youtubeRe = /<lite-youtube\b[^>]*\bvideoid=["']([^"']+)["']|<iframe\b[^>]*\bsrc=["'][^"']*youtube(?:-nocookie)?\.com\/embed\/([^"'?&/]+)/gi;
+  while ((m = youtubeRe.exec(body))) {
+    const id = m[1] || m[2];
+    if (!transcriptIds.has(id)) problems.push(['error', `video ${id} has no transcript; add it to _data/transcripts.json (WCAG 1.2.8)`]);
+  }
+  const otherMedia = count(body, /<(video|audio)\b/gi) + count(body, /<iframe\b[^>]*\bsrc=["'][^"']*vimeo\.com/gi);
+  if (otherMedia && !transcriptIds.size) problems.push(['error', `${otherMedia} audio or video embeds with no transcript on the page (WCAG 1.2.8)`]);
 
   const blanks = count(body, /\btarget=["']_blank["']/gi);
   if (blanks) problems.push(['error', `${blanks} links open a new tab (target="_blank"); open in the same tab (WCAG 3.2.5)`]);

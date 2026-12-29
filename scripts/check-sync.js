@@ -58,6 +58,7 @@ const trackedFiles = [
   'public/js/field-errors.js',
   '_data/abbreviations.json',
   '_data/glossary.json',
+  '_data/transcripts.json',
   '_config/plain-language.js',
   { source: 'content-lint/check-messages.js', sibling: 'scripts/check-messages.cjs' },
   { source: 'scripts/scan-state-alert.mjs', sibling: 'src/shared/scanstatealert.mjs' },
