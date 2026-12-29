@@ -1,17 +1,27 @@
 name: Release component
 
-# Triggered when an independent component tag is pushed, such as:
-#   git tag bar-chart-v0.1.0 && git push origin bar-chart-v0.1.0
+# Publishes a standalone `.tgz` tarball to GitHub Releases for every package in
+# `packages/*/package.json` whose `<slug>-v<version>` release does not exist yet.
 #
-# Validates the package version, runs tests and message checks, packs a
-# standalone .tgz tarball, and attaches it to a GitHub Release so consumer
-# repositories can install that exact component version directly from GitHub
-# without publishing to the npm registry.
+# Runs automatically when:
+#   - a `packages/**/package.json` version bump lands on `main` (no manual tag push needed!),
+#   - an individual `*-v*.*.*` tag is pushed, or
+#   - triggered manually via "Run workflow" (`workflow_dispatch`).
+#
+# Note: GitHub suppresses `on.push.tags` events when more than 3 tags are pushed
+# in a single `git push`; triggering on `main` avoids that limit and publishes
+# all pending component releases in one run.
 
 on:
   push:
+    branches:
+      - main
+    paths:
+      - "packages/**/package.json"
+      - ".github/workflows/release-component.yml"
     tags:
       - "*-v*.*.*"
+  workflow_dispatch:
 
 jobs:
   pack-and-release:
@@ -26,47 +36,42 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Parse tag and verify package version
-        id: pkg
-        run: |
-          TAG="${GITHUB_REF_NAME}"
-          SLUG="${TAG%-v*}"
-          TAG_VER="${TAG##*-v}"
-          if [ ! -f "packages/${SLUG}/package.json" ]; then
-            echo "No component package found at packages/${SLUG}/package.json for tag ${TAG}" >&2
-            exit 1
-          fi
-          PKG_VER=$(node -p "JSON.parse(require('fs').readFileSync('packages/${SLUG}/package.json', 'utf8')).version")
-          PKG_NAME=$(node -p "JSON.parse(require('fs').readFileSync('packages/${SLUG}/package.json', 'utf8')).name")
-          if [ "${PKG_VER}" != "${TAG_VER}" ]; then
-            echo "Tag version ${TAG_VER} does not match packages/${SLUG}/package.json version ${PKG_VER}" >&2
-            exit 1
-          fi
-          CLEAN_NAME=$(echo "${PKG_NAME}" | sed 's/^@//; s/\//-/g')
-          TARBALL="${CLEAN_NAME}-${PKG_VER}.tgz"
-          echo "slug=${SLUG}" >> "$GITHUB_OUTPUT"
-          echo "version=${PKG_VER}" >> "$GITHUB_OUTPUT"
-          echo "name=${PKG_NAME}" >> "$GITHUB_OUTPUT"
-          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
-          echo "tarball=${TARBALL}" >> "$GITHUB_OUTPUT"
-
       - name: Run unit tests and lint checks
         run: |
           node --test test/*.test.mjs
           node scripts/build-messages.js --check
           node content-lint/check-messages.js
 
-      - name: Pack component tarball
-        run: node scripts/pack-component.mjs "${{ steps.pkg.outputs.slug }}"
-
-      - name: Create GitHub Release with tarball
+      - name: Publish missing GitHub Releases for current package versions
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ steps.pkg.outputs.tag }}"
-          NAME="${{ steps.pkg.outputs.name }}"
-          VER="${{ steps.pkg.outputs.version }}"
-          TGZ="dist/releases/${TAG}/${{ steps.pkg.outputs.tarball }}"
-          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${{ steps.pkg.outputs.tarball }}"
-          NOTES=$(printf 'Install in `package.json`:\n\n```json\n"%s": "%s"\n```\n' "${NAME}" "${URL}")
-          gh release create "${TAG}" "${TGZ}" --title "${NAME} v${VER}" --notes "${NOTES}"
+          PUBLISHED=0
+          for PKG_JSON in packages/*/package.json; do
+            DIR=$(dirname "${PKG_JSON}")
+            SLUG=$(basename "${DIR}")
+            VER=$(node -p "JSON.parse(require('fs').readFileSync('${PKG_JSON}', 'utf8')).version")
+            NAME=$(node -p "JSON.parse(require('fs').readFileSync('${PKG_JSON}', 'utf8')).name")
+            TAG="${SLUG}-v${VER}"
+
+            if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+              echo "Release ${TAG} already exists — skipping."
+              continue
+            fi
+
+            echo "Packing and publishing ${TAG} (${NAME} v${VER})..."
+            node scripts/pack-component.mjs "${SLUG}"
+            CLEAN_NAME=$(echo "${NAME}" | sed 's/^@//; s/\//-/g')
+            TARBALL="${CLEAN_NAME}-${VER}.tgz"
+            TGZ="dist/releases/${TAG}/${TARBALL}"
+            URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${TARBALL}"
+            NOTES=$(printf 'Install in `package.json`:\n\n```json\n"%s": "%s"\n```\n' "${NAME}" "${URL}")
+
+            if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
+              gh release create "${TAG}" "${TGZ}" --repo "${GITHUB_REPOSITORY}" --title "${NAME} v${VER}" --notes "${NOTES}"
+            else
+              gh release create "${TAG}" "${TGZ}" --repo "${GITHUB_REPOSITORY}" --target "${GITHUB_SHA}" --title "${NAME} v${VER}" --notes "${NOTES}"
+            fi
+            PUBLISHED=$((PUBLISHED + 1))
+          done
+          echo "Done. Published ${PUBLISHED} new component release(s)."
