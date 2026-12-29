@@ -1,0 +1,189 @@
+/* @scangov/grade-card — Zero-JS pre-rendered grade and stat cards.
+   Requires no Bootstrap or icon font. */
+
+.sg-grade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.875rem;
+}
+
+.sg-grade-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--sg-radius, 0.375rem);
+  border: 1px solid var(--sg-border, rgba(255, 255, 255, 0.14));
+  background: var(--sg-surface-raised, #21233a);
+  color: var(--sg-text, #ffffff);
+  box-shadow: var(--sg-shadow, 0 0.25rem 0.5rem rgba(0, 0, 0, 0.25));
+  text-decoration: none;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+a.sg-grade-card:hover,
+.sg-grade-card--interactive:hover {
+  box-shadow: var(--sg-shadow-hover, 0 0.375rem 0.75rem rgba(0, 0, 0, 0.65));
+}
+
+a.sg-grade-card:focus-visible,
+.sg-grade-card a:focus-visible {
+  outline: 3px solid var(--sg-focus-ring, #4fb8f0);
+  outline-offset: 2px;
+}
+
+.sg-grade-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  border-bottom: 1px solid var(--sg-border, rgba(255, 255, 255, 0.14));
+}
+
+.sg-grade-card__header-link,
+.sg-grade-card__info {
+  position: relative;
+  z-index: 2;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.sg-grade-card__info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  text-decoration: none;
+  border-radius: var(--sg-radius-sm, 0.25rem);
+}
+
+.sg-grade-card__info svg {
+  width: 1.05em;
+  height: 1.05em;
+  fill: currentColor;
+}
+
+.sg-grade-card__body {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.25rem 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sg-grade-card__body--stretched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.sg-grade-card__value {
+  font-family: var(--sg-font-bold, inherit);
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-grade-card--sm .sg-grade-card__body {
+  padding: 1.25rem 1rem;
+}
+
+.sg-grade-card--sm .sg-grade-card__value {
+  font-size: 2.375rem;
+}
+
+.sg-grade-card__footer {
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-align: start;
+  border-top: 1px solid var(--sg-border, rgba(255, 255, 255, 0.14));
+}
+
+/* Status color variants — letter grade or numeric text always accompanies color */
+.sg-grade-card--success {
+  background-color: var(--sg-status-success-bg, #98ba2e);
+  color: var(--sg-status-success-fg, #13171f);
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+.sg-grade-card--warning {
+  background-color: var(--sg-status-warning-bg, #face00);
+  color: var(--sg-status-warning-fg, #000000);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.sg-grade-card--danger {
+  background-color: var(--sg-status-danger-bg, #ff8595);
+  color: var(--sg-status-danger-fg, #13171f);
+  border-color: rgba(0, 0, 0, 0.22);
+}
+
+.sg-grade-card--inaccessible {
+  background-color: var(--sg-status-inaccessible-bg, #a0a8b2);
+  color: var(--sg-status-inaccessible-fg, #13171f);
+  border-color: rgba(0, 0, 0, 0.22);
+}
+
+.sg-grade-card--success .sg-grade-card__header,
+.sg-grade-card--warning .sg-grade-card__header,
+.sg-grade-card--danger .sg-grade-card__header,
+.sg-grade-card--inaccessible .sg-grade-card__header {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-bottom-color: rgba(0, 0, 0, 0.14);
+}
+
+.sg-grade-card--success .sg-grade-card__footer,
+.sg-grade-card--warning .sg-grade-card__footer,
+.sg-grade-card--danger .sg-grade-card__footer,
+.sg-grade-card--inaccessible .sg-grade-card__footer {
+  border-top-color: rgba(0, 0, 0, 0.14);
+}
+
+/* Light theme: every status fill carries white text, which loses contrast
+   under a white overlay or a hover brightness filter; use a subtle dark cap
+   and shadow-only hover. In dark theme they carry dark text and take the
+   white cap above (7:1, WCAG AAA 1.4.6). */
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--success .sg-grade-card__header,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--warning .sg-grade-card__header,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--danger .sg-grade-card__header,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--inaccessible .sg-grade-card__header {
+  background-color: rgba(0, 0, 0, 0.14);
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--success .sg-grade-card__footer,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--warning .sg-grade-card__footer,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--danger .sg-grade-card__footer,
+:is([data-sg-theme="light"], [data-bs-theme="light"]) .sg-grade-card--inaccessible .sg-grade-card__footer {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+a.sg-grade-card--success:hover,
+a.sg-grade-card--warning:hover,
+.sg-grade-card--success.sg-grade-card--interactive:hover,
+.sg-grade-card--warning.sg-grade-card--interactive:hover {
+  /* Brighten, never darken, a fill with dark text (keeps 7:1). */
+  filter: brightness(1.08);
+}
+
+:is([data-sg-theme="light"], [data-bs-theme="light"]) :is(a.sg-grade-card--success, a.sg-grade-card--warning, .sg-grade-card--success.sg-grade-card--interactive, .sg-grade-card--warning.sg-grade-card--interactive):hover {
+  /* White text in light theme: shadow-only hover. */
+  filter: none;
+}
+
+@media (forced-colors: active) {
+  .sg-grade-card {
+    border: 2px solid CanvasText;
+  }
+}

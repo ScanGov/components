@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Using components outside 11ty - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-185/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-185/assets/catalog.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-185/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-185/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-185/">Components</a></li>
+          <li><a href="/components/pr-185/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-185/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-185/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-185/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-185/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <h1>Using components outside 11ty</h1>
+    <p class="sg-doc-lead">
+      Every package works in Node server applications, plain HTML sites, Vue 3, Svelte 5, and Preact without
+      framework wrapper packages. Display components use plain HTML and <code>.sg-*</code> CSS so they render
+      on the first paint; interactive widgets add standard Custom Elements.
+    </p>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-185/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/guides/frameworks/" aria-current="page"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-185/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-185/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/nav-menu/"><span>Site header and sidenav</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-185/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-185/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-185/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-185/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="node-ssr">Node and Architect server rendering</h2>
+      <p class="sg-doc-note">
+        Import the pure JavaScript renderers directly in server handlers (such as <code>my.scangov.com</code>)
+        to send pre-rendered HTML with zero client hydration cost.
+      </p>
+      <div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">Server-rendered HTML in Node / Architect</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="fw-node-code">Copy</button></div><pre class="sg-doc-code" tabindex="0"><code id="fw-node-code">// Node or Architect Lambda handler (for example in my.scangov.com)
+import { renderDocumentHead } from &#39;@scangov/document-head&#39;;
+import { renderGradeCardRow } from &#39;@scangov/grade-card&#39;;
+import { renderBarChart } from &#39;@scangov/bar-chart&#39;;
+
+export async function handler() {
+  const head = renderDocumentHead({
+    siteTitle: &#39;ScanGov&#39;,
+    siteUrl: &#39;https://my.scangov.com&#39;,
+    pageUrl: &#39;/public/jones/report&#39;,
+    title: &#39;Public report&#39;,
+    stylesheets: [&#39;/css/tokens.css&#39;, &#39;/css/grade-card.css&#39;, &#39;/css/bar-chart.css&#39;],
+  });
+  const cards = renderGradeCardRow([
+    { label: &#39;Overall&#39;, value: &#39;A&#39;, status: &#39;success&#39;, footer: &#39;Score 94%&#39; },
+    { label: &#39;Accessibility&#39;, value: &#39;B&#39;, status: &#39;warning&#39;, footer: &#39;Score 82%&#39; },
+  ]);
+  const chart = renderBarChart({
+    id: &#39;failing-checks&#39;,
+    title: &#39;Top failing checks&#39;,
+    rows: [{ key: &#39;contrast&#39;, label: &#39;Low text contrast&#39;, value: 4 }],
+  });
+  return {
+    statusCode: 200,
+    headers: { &#39;content-type&#39;: &#39;text/html; charset=utf-8&#39; },
+    body: `&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;${head}&lt;/head&gt;&lt;body&gt;&lt;main id=&quot;main-content&quot;&gt;${cards}${chart}&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;`,
+  };
+}</code></pre></div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="vue-3">Vue 3</h2>
+      <p class="sg-doc-note">
+        Register the <code>sg-</code> tag prefix as a native Custom Element in Vite, bind zero-JS components
+        directly with <code>.sg-*</code> classes, and pass arrays or chart specs to Custom Elements with
+        Vue's <code>.prop</code> modifier.
+      </p>
+      <div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 configuration and component usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="fw-vue-code">Copy</button></div><pre class="sg-doc-code" tabindex="0"><code id="fw-vue-code">// vite.config.js — tell Vue that &lt;sg-*&gt; tags are native Custom Elements
+import { defineConfig } from &#39;vite&#39;;
+import vue from &#39;@vitejs/plugin-vue&#39;;
+
+export default defineConfig({
+  plugins: [
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: (tag) =&gt; tag.startsWith(&#39;sg-&#39;),
+        },
+      },
+    }),
+  ],
+});
+
+&lt;!-- DashboardView.vue --&gt;
+&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/grade-card/grade-card.css&#39;;
+import &#39;@scangov/bar-chart/bar-chart.css&#39;;
+import &#39;@scangov/bar-chart/client&#39;;
+import &#39;@scangov/calendar/calendar.css&#39;;
+import &#39;@scangov/calendar/client&#39;;
+
+const chartSpec = {
+  id: &#39;vue-failures&#39;,
+  title: &#39;Failing checks by category&#39;,
+  valueFormat: &#39;count&#39;,
+  rows: [
+    { key: &#39;contrast&#39;, label: &#39;Low text contrast&#39;, value: 14 },
+    { key: &#39;labels&#39;, label: &#39;Missing form labels&#39;, value: 6 },
+  ],
+};
+
+const meetingData = {
+  categories: { review: &#39;Reviews&#39; },
+  events: [{ id: 1, title: &#39;Quarterly audit review&#39;, start: &#39;2026-12-18T10:00&#39;, category: &#39;review&#39; }],
+};
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- Zero-JS template component: bind directly to .sg-* classes --&gt;
+  &lt;div class=&quot;sg-grade-card sg-grade-card--success&quot;&gt;
+    &lt;div class=&quot;sg-grade-card__header&quot;&gt;&lt;span&gt;Overall&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;sg-grade-card__body&quot;&gt;&lt;div class=&quot;sg-grade-card__value&quot;&gt;A&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Interactive or data-bound Custom Elements: pass objects via .prop syntax --&gt;
+  &lt;sg-bar-chart .spec=&quot;chartSpec&quot; /&gt;
+  &lt;sg-calendar remember=&quot;off&quot; .eventsData=&quot;meetingData&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="svelte-5">Svelte 5</h2>
+      <p class="sg-doc-note">
+        Svelte 5 detects property setters on defined Custom Elements automatically, so <code>spec=&#123;chartSpec&#125;</code>
+        and <code>eventsData=&#123;meetingData&#125;</code> pass rich objects without string serialization.
+      </p>
+      <div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 component usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="fw-svelte-code">Copy</button></div><pre class="sg-doc-code" tabindex="0"><code id="fw-svelte-code">&lt;!-- Dashboard.svelte (Svelte 5) --&gt;
+&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import &#39;@scangov/grade-card/grade-card.css&#39;;
+  import &#39;@scangov/bar-chart/bar-chart.css&#39;;
+  import &#39;@scangov/bar-chart/client&#39;;
+  import &#39;@scangov/calendar/calendar.css&#39;;
+  import &#39;@scangov/calendar/client&#39;;
+
+  let { grade = &#39;A&#39;, chartSpec, meetingData } = $props();
+&lt;/script&gt;
+
+&lt;svelte:head&gt;
+  &lt;title&gt;Scorecard - ScanGov&lt;/title&gt;
+&lt;/svelte:head&gt;
+
+&lt;div class=&quot;sg-grade-card sg-grade-card--success&quot;&gt;
+  &lt;div class=&quot;sg-grade-card__header&quot;&gt;&lt;span&gt;Overall&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;sg-grade-card__body&quot;&gt;&lt;div class=&quot;sg-grade-card__value&quot;&gt;{grade}&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Svelte 5 automatically assigns matching setters on Custom Elements --&gt;
+&lt;sg-bar-chart spec={chartSpec}&gt;&lt;/sg-bar-chart&gt;
+&lt;sg-calendar remember=&quot;off&quot; eventsData={meetingData}&gt;&lt;/sg-calendar&gt;</code></pre></div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="preact">Preact</h2>
+      <p class="sg-doc-note">
+        Preact 10+ supports Custom Element object properties and custom events (such as <code>onsg-view-change</code>) out of the box.
+      </p>
+      <div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact component usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="fw-preact-code">Copy</button></div><pre class="sg-doc-code" tabindex="0"><code id="fw-preact-code">// ScorecardApp.jsx (Preact 10+)
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/grade-card/grade-card.css&#39;;
+import &#39;@scangov/bar-chart/bar-chart.css&#39;;
+import &#39;@scangov/bar-chart/client&#39;;
+import &#39;@scangov/calendar/calendar.css&#39;;
+import &#39;@scangov/calendar/client&#39;;
+
+export function ScorecardApp({ chartSpec, meetingData, onViewChange }) {
+  return (
+    &lt;section&gt;
+      &lt;div class=&quot;sg-grade-card sg-grade-card--success&quot;&gt;
+        &lt;div class=&quot;sg-grade-card__header&quot;&gt;&lt;span&gt;Overall&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;sg-grade-card__body&quot;&gt;&lt;div class=&quot;sg-grade-card__value&quot;&gt;A&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      {/* Preact sets properties and binds CustomEvent listeners natively */}
+      &lt;sg-bar-chart spec={chartSpec} /&gt;
+      &lt;sg-calendar remember=&quot;off&quot; eventsData={meetingData} onsg-view-change={onViewChange} /&gt;
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#node-ssr">Node and Architect server rendering</a></li><li><a href="#vue-3">Vue 3</a></li><li><a href="#svelte-5">Svelte 5</a></li><li><a href="#preact">Preact</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-185/assets/catalog.js" defer></script>
+
+</body>
+</html>
