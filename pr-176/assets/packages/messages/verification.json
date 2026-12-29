@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "sourceHash": "b47dd097b64f3ecf09a97afe3c6f284bcdcce99ebfdc1a5afd9ffaeb808f5691",
+  "status": "passed",
+  "target": "/harness/messages/",
+  "tool": "ramp-check",
+  "policy": "wcag22-aa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-28T16:35:15.576Z"
+}
