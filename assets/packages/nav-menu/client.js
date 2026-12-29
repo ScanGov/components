@@ -1,5 +1,4 @@
-// <sg-nav> — Progressive-enhancement behavior for server-rendered navigation
-// and [data-sg-toc] scroll-spy links.
+// <sg-nav> — Progressive-enhancement behavior for server-rendered navigation.
 
 export class SgNavElement extends HTMLElement {
   connectedCallback() {
@@ -59,35 +58,6 @@ export class SgNavElement extends HTMLElement {
   }
 }
 
-export function initTocScrollSpy(root = document) {
-  if (typeof IntersectionObserver === 'undefined') return;
-  for (const toc of root.querySelectorAll('[data-sg-toc]')) {
-    if (toc.dataset.sgTocReady === 'true') continue;
-    toc.dataset.sgTocReady = 'true';
-    const links = [...toc.querySelectorAll('a[href^="#"]')];
-    const targets = links
-      .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
-      .filter(Boolean);
-    if (!targets.length) continue;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        for (const link of links) {
-          link.classList.toggle('is-active', link.getAttribute('href') === `#${entry.target.id}`);
-        }
-      }
-    }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
-    for (const target of targets) observer.observe(target);
-  }
-}
-
 if (typeof customElements !== 'undefined' && !customElements.get('sg-nav')) {
   customElements.define('sg-nav', SgNavElement);
-}
-if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initTocScrollSpy());
-  } else {
-    initTocScrollSpy();
-  }
 }

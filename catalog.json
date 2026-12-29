@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:28:54.335Z",
+  "generatedAt": "2026-12-29T04:49:51.138Z",
   "pathPrefix": "/components/",
   "components": [
     {
@@ -320,7 +320,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "template-and-element",
-      "sourceHash": "7a7531f960207ee965bfecfbe6304cff3df25c5c92797cabc63690867b165350",
+      "sourceHash": "86449c9864f278ceb5f06536d0eb3561a1777089245fccff4b57e6a6cb048a48",
       "release": {
         "tag": "nav-menu-v0.1.0",
         "tarballName": "scangov-nav-menu-0.1.0.tgz",
