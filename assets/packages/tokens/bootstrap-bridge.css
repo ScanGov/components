@@ -1086,6 +1086,14 @@ td a:hover :is(.fa-circle-question, .fa-circle-info) {
   fill: var(--bs-body-color);
 }
 
+/* Status cards in light mode carry white text on dark status fills (or dark ink on info),
+   so nested links and icons must inherit the card foreground rather than body ink. */
+[data-bs-theme="light"] :is(.sg-grade-card--success, .sg-grade-card--warning, .sg-grade-card--danger, .sg-grade-card--inaccessible, .sg-grade-card--info, .card.text-bg-success, .card.text-bg-warning, .card.text-bg-danger, .card.text-bg-inaccessible, .card.text-bg-primary) a:not(.btn):not(.active) :is(.fa-solid, .fa-regular, .fa-brands):not([class*="text-"]),
+[data-bs-theme="light"] :is(.sg-grade-card--success, .sg-grade-card--warning, .sg-grade-card--danger, .sg-grade-card--inaccessible, .sg-grade-card--info, .card.text-bg-success, .card.text-bg-warning, .card.text-bg-danger, .card.text-bg-inaccessible, .card.text-bg-primary) :is(.fa-solid, .fa-regular, .fa-brands):not([class*="text-"]) {
+  color: inherit;
+  fill: currentColor;
+}
+
 [data-bs-theme="light"] .fa-solid.fa-heart {
   color: var(--sg-icon-red);
 }

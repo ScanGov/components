@@ -2,12 +2,12 @@
 
 .sg-breadcrumb-nav {
   font-family: var(--sg-font-mono);
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--sg-text-muted);
 }
 
 .sg-breadcrumb-nav--profile {
-  font-size: 1.05rem;
+  font-size: 1.2rem;
 }
 
 .sg-breadcrumb {
@@ -28,7 +28,7 @@
 
 .sg-breadcrumb__item + .sg-breadcrumb__item::before {
   content: "/";
-  color: var(--sg-text-muted);
+  color: var(--sg-text);
 }
 
 .sg-breadcrumb__link,
@@ -68,5 +68,10 @@
   width: 1em;
   height: 1em;
   flex: none;
-  color: var(--sg-primary);
+  color: var(--sg-icon-yellow, #face00);
+}
+
+[data-sg-theme="light"] .sg-breadcrumb__icon,
+[data-bs-theme="light"] .sg-breadcrumb__icon {
+  color: var(--sg-text);
 }

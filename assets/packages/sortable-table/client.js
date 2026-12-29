@@ -4,7 +4,7 @@
 // respects cell `data-sort` (such as signed numbers and zero-padded WCAG keys),
 // and announces sort changes politely.
 
-const SORT_SVG = `<svg class="sg-sort-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 6 3-3 3 3"/><path d="m5 10 3 3 3-3"/></svg>`;
+const SORT_SVG = `<svg class="sg-sort-icon" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true" focusable="false"><path class="sg-sort-icon__up" d="M182.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-9.2 9.2-11.9 22.9-6.9 34.9s16.6 19.8 29.6 19.8l256 0c12.9 0 24.6-7.8 29.6-19.8s2.2-25.7-6.9-34.9l-128-128z"/><path class="sg-sort-icon__down" d="M182.6 470.6c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128z"/></svg>`;
 
 function parseSignedNumber(raw) {
   const trimmed = String(raw ?? '').trim().replace(/[,%$\s]/g, '');

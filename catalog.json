@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:43:27.928Z",
+  "generatedAt": "2026-12-29T23:38:10.858Z",
   "pathPrefix": "/components/",
   "components": [
     {
@@ -57,26 +57,26 @@
     {
       "slug": "breadcrumbs",
       "name": "@scangov/breadcrumbs",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "ui",
       "delivery": "template",
-      "sourceHash": "d8243ad810c68617479c40050cd1e4e72b4b5b80e2ebcd9094ec0097ff59f6d4",
+      "sourceHash": "20929c53880fef88061933f3b3b4c0ec56a43d23259ed2de16ac74bad95af96a",
       "release": {
-        "tag": "breadcrumbs-v0.1.1",
-        "tarballName": "scangov-breadcrumbs-0.1.1.tgz",
-        "tarballUrl": "https://github.com/ScanGov/components/releases/download/breadcrumbs-v0.1.1/scangov-breadcrumbs-0.1.1.tgz",
-        "dependencyLine": "\"@scangov/breadcrumbs\": \"https://github.com/ScanGov/components/releases/download/breadcrumbs-v0.1.1/scangov-breadcrumbs-0.1.1.tgz\"",
-        "upgradeCommand": "npm install @scangov/breadcrumbs@https://github.com/ScanGov/components/releases/download/breadcrumbs-v0.1.1/scangov-breadcrumbs-0.1.1.tgz",
+        "tag": "breadcrumbs-v0.1.2",
+        "tarballName": "scangov-breadcrumbs-0.1.2.tgz",
+        "tarballUrl": "https://github.com/ScanGov/components/releases/download/breadcrumbs-v0.1.2/scangov-breadcrumbs-0.1.2.tgz",
+        "dependencyLine": "\"@scangov/breadcrumbs\": \"https://github.com/ScanGov/components/releases/download/breadcrumbs-v0.1.2/scangov-breadcrumbs-0.1.2.tgz\"",
+        "upgradeCommand": "npm install @scangov/breadcrumbs@https://github.com/ScanGov/components/releases/download/breadcrumbs-v0.1.2/scangov-breadcrumbs-0.1.2.tgz",
         "githubEditMetaUrl": "https://github.com/ScanGov/components/edit/main/packages/breadcrumbs/component.json",
         "githubBlobMetaUrl": "https://github.com/ScanGov/components/blob/main/packages/breadcrumbs/component.json"
       },
       "a11y": {
         "state": "passed",
-        "label": "Passes a11y + ramp-check (v0.1.1)"
+        "label": "Passes a11y + ramp-check (v0.1.2)"
       },
       "screenReader": {
         "state": "unreviewed",
-        "label": "Not screen reader reviewed (v0.1.1)",
+        "label": "Not screen reader reviewed (v0.1.2)",
         "validatedVersion": null
       }
     },
@@ -239,52 +239,52 @@
     {
       "slug": "embed",
       "name": "@scangov/embed",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "ui",
       "delivery": "template-and-element",
-      "sourceHash": "040e6d2021fc861f11957415b9060a35c904e77d9d8fc113ddce0ed71b940d26",
+      "sourceHash": "53588dd1162a8f8a4bffb0b1fb03dbe364cb379bfa1d5c11a508d44529d7e65f",
       "release": {
-        "tag": "embed-v0.1.1",
-        "tarballName": "scangov-embed-0.1.1.tgz",
-        "tarballUrl": "https://github.com/ScanGov/components/releases/download/embed-v0.1.1/scangov-embed-0.1.1.tgz",
-        "dependencyLine": "\"@scangov/embed\": \"https://github.com/ScanGov/components/releases/download/embed-v0.1.1/scangov-embed-0.1.1.tgz\"",
-        "upgradeCommand": "npm install @scangov/embed@https://github.com/ScanGov/components/releases/download/embed-v0.1.1/scangov-embed-0.1.1.tgz",
+        "tag": "embed-v0.1.2",
+        "tarballName": "scangov-embed-0.1.2.tgz",
+        "tarballUrl": "https://github.com/ScanGov/components/releases/download/embed-v0.1.2/scangov-embed-0.1.2.tgz",
+        "dependencyLine": "\"@scangov/embed\": \"https://github.com/ScanGov/components/releases/download/embed-v0.1.2/scangov-embed-0.1.2.tgz\"",
+        "upgradeCommand": "npm install @scangov/embed@https://github.com/ScanGov/components/releases/download/embed-v0.1.2/scangov-embed-0.1.2.tgz",
         "githubEditMetaUrl": "https://github.com/ScanGov/components/edit/main/packages/embed/component.json",
         "githubBlobMetaUrl": "https://github.com/ScanGov/components/blob/main/packages/embed/component.json"
       },
       "a11y": {
         "state": "passed",
-        "label": "Passes a11y + ramp-check (v0.1.1)"
+        "label": "Passes a11y + ramp-check (v0.1.2)"
       },
       "screenReader": {
         "state": "unreviewed",
-        "label": "Not screen reader reviewed (v0.1.1)",
+        "label": "Not screen reader reviewed (v0.1.2)",
         "validatedVersion": null
       }
     },
     {
       "slug": "grade-card",
       "name": "@scangov/grade-card",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "ui",
       "delivery": "template",
-      "sourceHash": "d64aef2b5929e9d840985a9c85c14e6f13a814c92e330010dea62acc8a66e432",
+      "sourceHash": "c4fd1eb65ce331079db1527bb4b9c1a8d0da4cf1b46cf33690ed5abcbaf95025",
       "release": {
-        "tag": "grade-card-v0.1.1",
-        "tarballName": "scangov-grade-card-0.1.1.tgz",
-        "tarballUrl": "https://github.com/ScanGov/components/releases/download/grade-card-v0.1.1/scangov-grade-card-0.1.1.tgz",
-        "dependencyLine": "\"@scangov/grade-card\": \"https://github.com/ScanGov/components/releases/download/grade-card-v0.1.1/scangov-grade-card-0.1.1.tgz\"",
-        "upgradeCommand": "npm install @scangov/grade-card@https://github.com/ScanGov/components/releases/download/grade-card-v0.1.1/scangov-grade-card-0.1.1.tgz",
+        "tag": "grade-card-v0.1.2",
+        "tarballName": "scangov-grade-card-0.1.2.tgz",
+        "tarballUrl": "https://github.com/ScanGov/components/releases/download/grade-card-v0.1.2/scangov-grade-card-0.1.2.tgz",
+        "dependencyLine": "\"@scangov/grade-card\": \"https://github.com/ScanGov/components/releases/download/grade-card-v0.1.2/scangov-grade-card-0.1.2.tgz\"",
+        "upgradeCommand": "npm install @scangov/grade-card@https://github.com/ScanGov/components/releases/download/grade-card-v0.1.2/scangov-grade-card-0.1.2.tgz",
         "githubEditMetaUrl": "https://github.com/ScanGov/components/edit/main/packages/grade-card/component.json",
         "githubBlobMetaUrl": "https://github.com/ScanGov/components/blob/main/packages/grade-card/component.json"
       },
       "a11y": {
         "state": "passed",
-        "label": "Passes a11y + ramp-check (v0.1.1)"
+        "label": "Passes a11y + ramp-check (v0.1.2)"
       },
       "screenReader": {
         "state": "unreviewed",
-        "label": "Not screen reader reviewed (v0.1.1)",
+        "label": "Not screen reader reviewed (v0.1.2)",
         "validatedVersion": null
       }
     },
@@ -395,26 +395,26 @@
     {
       "slug": "pagination",
       "name": "@scangov/pagination",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "ui",
       "delivery": "template",
-      "sourceHash": "5441c9c297b853f803519a4b4031f7be51896fbcf34c6c61f2e20372276d4f8a",
+      "sourceHash": "931ae6b4111c56e6a2ffabdec7d6ca5ccebe186257029fda5594742c1327f3c5",
       "release": {
-        "tag": "pagination-v0.1.1",
-        "tarballName": "scangov-pagination-0.1.1.tgz",
-        "tarballUrl": "https://github.com/ScanGov/components/releases/download/pagination-v0.1.1/scangov-pagination-0.1.1.tgz",
-        "dependencyLine": "\"@scangov/pagination\": \"https://github.com/ScanGov/components/releases/download/pagination-v0.1.1/scangov-pagination-0.1.1.tgz\"",
-        "upgradeCommand": "npm install @scangov/pagination@https://github.com/ScanGov/components/releases/download/pagination-v0.1.1/scangov-pagination-0.1.1.tgz",
+        "tag": "pagination-v0.1.2",
+        "tarballName": "scangov-pagination-0.1.2.tgz",
+        "tarballUrl": "https://github.com/ScanGov/components/releases/download/pagination-v0.1.2/scangov-pagination-0.1.2.tgz",
+        "dependencyLine": "\"@scangov/pagination\": \"https://github.com/ScanGov/components/releases/download/pagination-v0.1.2/scangov-pagination-0.1.2.tgz\"",
+        "upgradeCommand": "npm install @scangov/pagination@https://github.com/ScanGov/components/releases/download/pagination-v0.1.2/scangov-pagination-0.1.2.tgz",
         "githubEditMetaUrl": "https://github.com/ScanGov/components/edit/main/packages/pagination/component.json",
         "githubBlobMetaUrl": "https://github.com/ScanGov/components/blob/main/packages/pagination/component.json"
       },
       "a11y": {
         "state": "passed",
-        "label": "Passes a11y + ramp-check (v0.1.1)"
+        "label": "Passes a11y + ramp-check (v0.1.2)"
       },
       "screenReader": {
         "state": "unreviewed",
-        "label": "Not screen reader reviewed (v0.1.1)",
+        "label": "Not screen reader reviewed (v0.1.2)",
         "validatedVersion": null
       }
     },
@@ -447,26 +447,26 @@
     {
       "slug": "site-footer",
       "name": "@scangov/site-footer",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "templates",
       "delivery": "template-and-element",
-      "sourceHash": "f0384f63757f60f6b0e20bc1eff20ca5c31f05063fb86d95202bd5fbc7cd26ba",
+      "sourceHash": "765536ab42172a4992a1ad986d577f0aec76ba6b44d7668f145883d05366bdcd",
       "release": {
-        "tag": "site-footer-v0.1.1",
-        "tarballName": "scangov-site-footer-0.1.1.tgz",
-        "tarballUrl": "https://github.com/ScanGov/components/releases/download/site-footer-v0.1.1/scangov-site-footer-0.1.1.tgz",
-        "dependencyLine": "\"@scangov/site-footer\": \"https://github.com/ScanGov/components/releases/download/site-footer-v0.1.1/scangov-site-footer-0.1.1.tgz\"",
-        "upgradeCommand": "npm install @scangov/site-footer@https://github.com/ScanGov/components/releases/download/site-footer-v0.1.1/scangov-site-footer-0.1.1.tgz",
+        "tag": "site-footer-v0.1.2",
+        "tarballName": "scangov-site-footer-0.1.2.tgz",
+        "tarballUrl": "https://github.com/ScanGov/components/releases/download/site-footer-v0.1.2/scangov-site-footer-0.1.2.tgz",
+        "dependencyLine": "\"@scangov/site-footer\": \"https://github.com/ScanGov/components/releases/download/site-footer-v0.1.2/scangov-site-footer-0.1.2.tgz\"",
+        "upgradeCommand": "npm install @scangov/site-footer@https://github.com/ScanGov/components/releases/download/site-footer-v0.1.2/scangov-site-footer-0.1.2.tgz",
         "githubEditMetaUrl": "https://github.com/ScanGov/components/edit/main/packages/site-footer/component.json",
         "githubBlobMetaUrl": "https://github.com/ScanGov/components/blob/main/packages/site-footer/component.json"
       },
       "a11y": {
         "state": "passed",
-        "label": "Passes a11y + ramp-check (v0.1.1)"
+        "label": "Passes a11y + ramp-check (v0.1.2)"
       },
       "screenReader": {
         "state": "unreviewed",
-        "label": "Not screen reader reviewed (v0.1.1)",
+        "label": "Not screen reader reviewed (v0.1.2)",
         "validatedVersion": null
       }
     },
@@ -499,26 +499,26 @@
     {
       "slug": "sortable-table",
       "name": "@scangov/sortable-table",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "ui",
       "delivery": "template-and-element",
-      "sourceHash": "049479974783b1e360b7492632e18710a8d6641910bd1b2286d19a3616529f12",
+      "sourceHash": "c7da6e36f5609e3045fd26bf9ba8c2a9e02ebd83716dbcb0e40af5a5063f31e8",
       "release": {
-        "tag": "sortable-table-v0.1.1",
-        "tarballName": "scangov-sortable-table-0.1.1.tgz",
-        "tarballUrl": "https://github.com/ScanGov/components/releases/download/sortable-table-v0.1.1/scangov-sortable-table-0.1.1.tgz",
-        "dependencyLine": "\"@scangov/sortable-table\": \"https://github.com/ScanGov/components/releases/download/sortable-table-v0.1.1/scangov-sortable-table-0.1.1.tgz\"",
-        "upgradeCommand": "npm install @scangov/sortable-table@https://github.com/ScanGov/components/releases/download/sortable-table-v0.1.1/scangov-sortable-table-0.1.1.tgz",
+        "tag": "sortable-table-v0.1.2",
+        "tarballName": "scangov-sortable-table-0.1.2.tgz",
+        "tarballUrl": "https://github.com/ScanGov/components/releases/download/sortable-table-v0.1.2/scangov-sortable-table-0.1.2.tgz",
+        "dependencyLine": "\"@scangov/sortable-table\": \"https://github.com/ScanGov/components/releases/download/sortable-table-v0.1.2/scangov-sortable-table-0.1.2.tgz\"",
+        "upgradeCommand": "npm install @scangov/sortable-table@https://github.com/ScanGov/components/releases/download/sortable-table-v0.1.2/scangov-sortable-table-0.1.2.tgz",
         "githubEditMetaUrl": "https://github.com/ScanGov/components/edit/main/packages/sortable-table/component.json",
         "githubBlobMetaUrl": "https://github.com/ScanGov/components/blob/main/packages/sortable-table/component.json"
       },
       "a11y": {
         "state": "passed",
-        "label": "Passes a11y + ramp-check (v0.1.1)"
+        "label": "Passes a11y + ramp-check (v0.1.2)"
       },
       "screenReader": {
         "state": "unreviewed",
-        "label": "Not screen reader reviewed (v0.1.1)",
+        "label": "Not screen reader reviewed (v0.1.2)",
         "validatedVersion": null
       }
     },
@@ -551,26 +551,26 @@
     {
       "slug": "tokens",
       "name": "@scangov/tokens",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "foundations",
       "delivery": "stylesheet",
-      "sourceHash": "f359216979288ae636ad71c7be5b795b3b8dd41c08892acfe390e72540e76040",
+      "sourceHash": "a17fd762bf6350a81bd93fb892f3b49d620d43eae9b562e40cc5387062a9e8cc",
       "release": {
-        "tag": "tokens-v0.1.1",
-        "tarballName": "scangov-tokens-0.1.1.tgz",
-        "tarballUrl": "https://github.com/ScanGov/components/releases/download/tokens-v0.1.1/scangov-tokens-0.1.1.tgz",
-        "dependencyLine": "\"@scangov/tokens\": \"https://github.com/ScanGov/components/releases/download/tokens-v0.1.1/scangov-tokens-0.1.1.tgz\"",
-        "upgradeCommand": "npm install @scangov/tokens@https://github.com/ScanGov/components/releases/download/tokens-v0.1.1/scangov-tokens-0.1.1.tgz",
+        "tag": "tokens-v0.1.2",
+        "tarballName": "scangov-tokens-0.1.2.tgz",
+        "tarballUrl": "https://github.com/ScanGov/components/releases/download/tokens-v0.1.2/scangov-tokens-0.1.2.tgz",
+        "dependencyLine": "\"@scangov/tokens\": \"https://github.com/ScanGov/components/releases/download/tokens-v0.1.2/scangov-tokens-0.1.2.tgz\"",
+        "upgradeCommand": "npm install @scangov/tokens@https://github.com/ScanGov/components/releases/download/tokens-v0.1.2/scangov-tokens-0.1.2.tgz",
         "githubEditMetaUrl": "https://github.com/ScanGov/components/edit/main/packages/tokens/component.json",
         "githubBlobMetaUrl": "https://github.com/ScanGov/components/blob/main/packages/tokens/component.json"
       },
       "a11y": {
         "state": "passed",
-        "label": "Passes a11y + ramp-check (v0.1.1)"
+        "label": "Passes a11y + ramp-check (v0.1.2)"
       },
       "screenReader": {
         "state": "unreviewed",
-        "label": "Not screen reader reviewed (v0.1.1)",
+        "label": "Not screen reader reviewed (v0.1.2)",
         "validatedVersion": null
       }
     },
