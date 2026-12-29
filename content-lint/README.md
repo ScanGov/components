@@ -10,6 +10,12 @@ node check-content.js content/index.html content/about.md
 
 Exits `1` if any `error`-severity violation is found; `warn`-severity findings print but don't fail the run.
 
+Left out of the checks:
+
+- Comments (`{# #}`, `{% comment %}`, `<!-- -->`) and scripts, which never show on the page.
+- Other people's words: text in `<cite>` or `<q>`, and the text of a link to another site's PDF, Word, Excel or PowerPoint file (the file's own title).
+- A whole file with `contentLint: false` in its front matter. Use it only for a word-for-word copy of someone else's document, such as the county files on reports.scangov.com.
+
 ## Message lint
 
 `check-messages.js` is the deploy-blocking message check from the `messages` skill (ScanGov/skills, ui-components plugin). It checks the repo's own `messages.json` and scans every `.js`, `.mjs`, `.html` and `.njk` file for message problems: browser popups, spinners other than the compact disc (CD) icon, hand-built message markup, `role="alert"` on callouts, unknown message keys, messages in the URL, and raw error text.
