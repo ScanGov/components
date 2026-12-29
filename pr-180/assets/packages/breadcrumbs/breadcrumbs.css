@@ -1,0 +1,52 @@
+/* @scangov/breadcrumbs — Monospace hierarchy and profile breadcrumb trails */
+
+.sg-breadcrumb-nav {
+  font-family: var(--sg-font-mono);
+  font-size: 0.875rem;
+  color: var(--sg-text-muted);
+}
+
+.sg-breadcrumb-nav--profile {
+  font-size: 1.05rem;
+}
+
+.sg-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sg-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sg-breadcrumb__item + .sg-breadcrumb__item::before {
+  content: "/";
+  color: var(--sg-text-muted);
+}
+
+.sg-breadcrumb__link {
+  color: var(--sg-link);
+  text-decoration: none;
+}
+
+.sg-breadcrumb__link:hover {
+  text-decoration: underline;
+}
+
+.sg-breadcrumb__current {
+  color: var(--sg-text);
+}
+
+.sg-breadcrumb__icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  color: var(--sg-primary);
+}
