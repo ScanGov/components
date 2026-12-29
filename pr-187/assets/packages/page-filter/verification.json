@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "sourceHash": "70dc8043483f22e92f3d7546e768fa87cf600ca5711a040c0a3aec2c4947a2ec",
+  "status": "passed",
+  "target": "/harness/page-filter/",
+  "tool": "ramp-check",
+  "policy": "wcag-aaa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-29T22:18:36.992Z"
+}

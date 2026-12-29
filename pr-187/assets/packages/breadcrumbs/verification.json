@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "sourceHash": "51274d50045f427dec9a2673b1daaff5c64df5ff3105dc05fc0ca8253bb26ecd",
+  "status": "passed",
+  "target": "/harness/breadcrumbs/",
+  "tool": "ramp-check",
+  "policy": "wcag-aaa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-29T22:18:36.992Z"
+}
