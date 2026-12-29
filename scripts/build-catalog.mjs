@@ -934,7 +934,8 @@ body {
   font-family: var(--sg-font-sans);
   font-size: 1rem;
   line-height: 1.6;
-  --sg-doc-panel-bg: color-mix(in srgb, var(--sg-text) 4%, var(--sg-bg));
+  /* 2%, not more: the dark link color keeps 7:1 on it (WCAG 1.4.6). */
+  --sg-doc-panel-bg: color-mix(in srgb, var(--sg-text) 2%, var(--sg-bg));
 }
 
 a {
@@ -1557,6 +1558,12 @@ code {
   font-size: 0.925rem;
   line-height: 1.55;
   color: var(--sg-text-muted);
+}
+
+/* A link that wraps mid-sentence overlaps the next one's box, so keyboard
+   checks read it as covered (WCAG 2.4.12). Keep each link in one piece. */
+.sg-doc-panel__detail a {
+  display: inline-block;
 }
 
 .sg-doc-install-card {

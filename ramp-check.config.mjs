@@ -30,7 +30,8 @@ export default {
     reducedMotion: ['reduce'],
     viewport: ['mobile', 'desktop'],
   },
-  policy: 'wcag22-aa',
+  // Every WCAG 2.2 level blocks, AAA included (docs/plans/wcag-aaa.md).
+  policy: 'wcag-aaa',
   consistency: { nav: 'nav.sg-doc-topnav' },
   out: 'dist/ramp-check-report',
 };

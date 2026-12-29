@@ -87,6 +87,8 @@
 }
 
 .sg-message__link {
+  /* One piece, so a wrapped link never overlaps the text around it (WCAG 2.4.12). */
+  display: inline-block;
   color: var(--sg-link);
   font-weight: 700;
 }

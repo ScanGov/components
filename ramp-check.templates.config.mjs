@@ -25,9 +25,8 @@ export default {
     viewport: ["mobile", "desktop"],
   },
 
-  // WCAG 2.2 A and AA block; AAA findings warn. Switch to "wcag-aaa" once the
-  // AAA findings are fixed (docs/plans/wcag-aaa.md).
-  policy: "wcag22-aa",
+  // Every WCAG 2.2 level blocks, AAA included (docs/plans/wcag-aaa.md).
+  policy: "wcag-aaa",
 
   allowlist: "./a11y-allowlist.json",
   // Analytics would count every test visit as a real page view, so block it.

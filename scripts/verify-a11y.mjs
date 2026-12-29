@@ -9,8 +9,12 @@ import { createServer } from 'node:http';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { buildCatalog } from './build-catalog.mjs';
 import { loadPackages, REPO_ROOT } from './lib/packages.mjs';
+
+const { default: rampConfig } = await import(pathToFileURL(path.join(REPO_ROOT, 'ramp-check.config.mjs')).href);
+const POLICY = rampConfig.policy;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -133,7 +137,7 @@ for (const pkg of packages) {
     status: passed ? 'passed' : 'failed',
     target: harnessPath,
     tool: 'ramp-check',
-    policy: 'wcag22-aa',
+    policy: POLICY,
     matrix: {
       colorScheme: ['light', 'dark'],
       viewport: ['mobile', 'desktop'],
@@ -158,4 +162,4 @@ if (exitCode !== 0) {
   console.error('ramp-check reported accessibility findings.');
   process.exit(exitCode);
 }
-console.log(`Verified all ${packages.length} packages with ramp-check (wcag22-aa) and updated verification.json + dist/.`);
+console.log(`Verified all ${packages.length} packages with ramp-check (${POLICY}) and updated verification.json + dist/.`);
