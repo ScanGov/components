@@ -1,6 +1,6 @@
 {
   "name": "@scangov/grade-card",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-JS pre-rendered scorecard and headline stat card with WCAG 2.2 AA status colors.",
   "type": "module",
   "sideEffects": [

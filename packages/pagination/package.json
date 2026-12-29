@@ -1,6 +1,6 @@
 {
   "name": "@scangov/pagination",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-JS windowed pagination (links or client buttons) and topic filter pills/tabs.",
   "type": "module",
   "main": "./index.js",

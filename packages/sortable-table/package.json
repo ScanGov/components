@@ -1,6 +1,6 @@
 {
   "name": "@scangov/sortable-table",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-JS data table and WCAG criterion cell renderers with <sg-sortable-table> keyboard and screen-reader column sorting.",
   "type": "module",
   "main": "./index.js",

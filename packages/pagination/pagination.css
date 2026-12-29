@@ -134,6 +134,24 @@ button.sg-page-link {
 }
 
 .sg-filter-pill__count {
-  font-family: var(--sg-font-mono);
-  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--sg-radius-sm, 0.25rem);
+  border: 1px solid var(--sg-border);
+  background: var(--sg-bg-subtle);
+  color: var(--sg-text);
+  font-family: var(--sg-font-sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-filter-pill:hover .sg-filter-pill__count,
+.sg-filter-pill.is-active .sg-filter-pill__count {
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  border-color: transparent;
 }
