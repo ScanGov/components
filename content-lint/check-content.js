@@ -576,8 +576,16 @@ function lintFile(filePath) {
   // Template comments and scripts aren't page text. Blank them out but keep
   // their line breaks so line numbers still match the file.
   const keepLines = (m) => m.replace(/[^\n]/g, ' ');
-  const content = fs.readFileSync(filePath, 'utf8')
+  const raw = fs.readFileSync(filePath, 'utf8');
+  // A word-for-word copy of someone else's document (a county file turned
+  // into an accessible page) keeps their wording, so the style rules don't
+  // apply. Set `contentLint: false` in front matter only for those.
+  const front = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (front && /^contentLint:\s*false\s*$/m.test(front[1])) return [];
+  const content = raw
     .replace(/\{#[\s\S]*?#\}/g, keepLines)
+    .replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}/g, keepLines)
+    .replace(/<!--[\s\S]*?-->/g, keepLines)
     .replace(/<script\b[\s\S]*?<\/script>/gi, keepLines);
   // Files that build robots.txt, sitemap.xml or other non-page output, and
   // redirect stubs, have no reader-facing prose.
@@ -597,8 +605,19 @@ function lintFile(filePath) {
 
   const proseLines = []; // { lineNo, plain, raw }
   // Template tags can span lines ({% set %} blocks of data); their insides
-  // aren't page text either.
-  const lines = content.replace(/\{%[\s\S]*?%\}/g, keepLines).split('\n');
+  // aren't page text either. The text of a link to another site's document
+  // (PDF, Word, Excel, PowerPoint) is that document's own title, quoted, so
+  // its abbreviations and wording aren't ours to change. Neither is text in
+  // <cite> (another's title) or <q> (another's words).
+  const docHref = String.raw`https?:\/\/[^"'\s)]*\.(?:pdf|docx?|xlsx?|pptx?|rtf|odt|ods)(?:[?#][^"'\s)]*)?`;
+  const lines = content
+    .replace(/\{%[\s\S]*?%\}/g, keepLines)
+    .replace(/(<(cite|q)\b[^>]*>)([\s\S]*?)(<\/\2>)/gi, (m, open, tag, text, close) => open + keepLines(text) + close)
+    .replace(new RegExp(`(<a\\b[^>]*\\bhref=["']${docHref}["'][^>]*>)([\\s\\S]*?)(</a>)`, 'gi'),
+      (m, open, text, close) => open + keepLines(text) + close)
+    .replace(new RegExp(`\\[([^\\]\\n]*)\\](\\(${docHref}\\))`, 'gi'),
+      (m, text, href) => `[${keepLines(text)}]${href}`)
+    .split('\n');
   const frontmatterOpen = lines[0] && lines[0].trim() === '---';
   let frontmatterClosed = false;
   lines.forEach((rawLine, i) => {
