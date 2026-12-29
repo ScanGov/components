@@ -1,6 +1,6 @@
 {
-  "version": "0.1.1",
-  "sourceHash": "f359216979288ae636ad71c7be5b795b3b8dd41c08892acfe390e72540e76040",
+  "version": "0.1.2",
+  "sourceHash": "a17fd762bf6350a81bd93fb892f3b49d620d43eae9b562e40cc5387062a9e8cc",
   "status": "passed",
   "target": "/harness/tokens/",
   "tool": "ramp-check",
@@ -20,5 +20,5 @@
   },
   "cellsChecked": 4,
   "findingsCount": 0,
-  "checkedAt": "2026-12-29T22:18:36.992Z"
+  "checkedAt": "2026-12-29T23:14:23.684Z"
 }

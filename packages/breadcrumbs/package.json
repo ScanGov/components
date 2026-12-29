@@ -1,6 +1,6 @@
 {
   "name": "@scangov/breadcrumbs",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-JS breadcrumb and scanned-domain profile breadcrumb renderers and copyable templates.",
   "type": "module",
   "main": "./index.js",

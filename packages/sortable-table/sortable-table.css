@@ -64,13 +64,19 @@ sg-sortable-table,
   font-variant-numeric: tabular-nums;
 }
 
+thead th:has(> .sg-sort-btn) {
+  padding-top: 0;
+  padding-bottom: 0;
+  vertical-align: middle;
+}
+
 .sg-sort-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   width: 100%;
   min-height: 2.75rem;
-  padding: 0;
+  padding: 0.375rem 0;
   border: 0;
   background: transparent;
   color: inherit;
@@ -90,15 +96,15 @@ sg-sortable-table,
 }
 
 .sg-sort-icon {
-  width: 0.95rem;
-  height: 0.95rem;
+  width: 0.65em;
+  height: 1em;
   flex: none;
-  color: var(--sg-text-muted);
+  color: currentColor;
 }
 
-th[aria-sort="ascending"] .sg-sort-icon,
-th[aria-sort="descending"] .sg-sort-icon {
-  color: var(--sg-primary);
+th[aria-sort="ascending"] .sg-sort-icon__down,
+th[aria-sort="descending"] .sg-sort-icon__up {
+  display: none;
 }
 
 .sg-wcag-cell {

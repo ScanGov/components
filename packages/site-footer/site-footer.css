@@ -3,7 +3,6 @@
 .sg-site-footer {
   margin-top: 3rem;
   border-top: 1px solid var(--sg-border);
-  padding-top: 2.5rem;
   color: var(--sg-text-muted);
   font-size: 0.875rem;
 }
@@ -14,7 +13,7 @@
   gap: 1.5rem 2rem;
   max-width: 1320px;
   margin-inline: auto;
-  padding: 0 1rem 2rem;
+  padding: 2.5rem 1rem 2rem;
 }
 
 .sg-site-footer__heading {
@@ -47,9 +46,13 @@
 }
 
 .sg-site-footer__credit {
-  border-top: 1px solid var(--sg-border);
   padding: 1.5rem 1rem;
+  color: var(--sg-text);
   text-align: center;
+}
+
+.sg-site-footer__grid + .sg-site-footer__credit {
+  border-top: 1px solid var(--sg-border);
 }
 
 .sg-site-footer__credit p {

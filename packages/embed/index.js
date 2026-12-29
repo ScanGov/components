@@ -13,7 +13,8 @@ function esc(value) {
 }
 
 const VOLUME_SVG = `<svg class="sg-media-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
-const TRANSCRIPT_SVG = `<svg class="sg-media-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+const TRANSCRIPT_SVG = `<svg class="sg-media-icon sg-transcript__icon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-288-128 0c-17.7 0-32-14.3-32-32L224 0 64 0zM256 0l0 128 128 0L256 0zM112 256l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>`;
+const CHEVRON_SVG = `<svg class="sg-media-icon sg-transcript__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg>`;
 
 export const ALLOWED_EMBED_RE = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/|player\.vimeo\.com\/video\/|www\.google\.com\/maps\/)/;
 
@@ -50,7 +51,7 @@ export function renderTranscript({
   const idAttr = id ? ` id="${esc(id)}"` : '';
   const cls = `sg-transcript${className ? ` ${esc(className)}` : ''}`;
   return `<details class="${cls}"${idAttr}>`
-    + `<summary class="sg-transcript__summary">${TRANSCRIPT_SVG}<span>${esc(label)}</span></summary>`
+    + `<summary class="sg-transcript__summary">${TRANSCRIPT_SVG}<span>${esc(label)}</span>${CHEVRON_SVG}</summary>`
     + `<div class="sg-transcript__body">${clean.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`
     + `</details>`;
 }
@@ -72,7 +73,7 @@ export function renderAudioOverview({
   const paragraphs = Array.isArray(transcript) ? transcript.filter(Boolean) : [];
   const transcriptHtml = paragraphs.length
     ? `<details class="sg-transcript">`
-      + `<summary class="sg-transcript__summary">${TRANSCRIPT_SVG}<span>${esc(transcriptLabel)}</span></summary>`
+      + `<summary class="sg-transcript__summary">${TRANSCRIPT_SVG}<span>${esc(transcriptLabel)}</span>${CHEVRON_SVG}</summary>`
       + `<div class="sg-transcript__body">${paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`
       + `</details>`
     : '';
