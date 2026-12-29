@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T07:18:52.609Z",
+  "generatedAt": "2026-12-29T22:28:51.469Z",
   "pathPrefix": "/components/",
   "components": [
     {
@@ -8,7 +8,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "template-and-element",
-      "sourceHash": "4f94ed171c40c51b3ff521655f93ec24c84ea5f11045c5b1734832b4e2f0be6b",
+      "sourceHash": "b4a00806805b3523b2f1ef41acf273b491f34356318be2d91201b672abbab2f3",
       "release": {
         "tag": "action-buttons-v0.1.0",
         "tarballName": "scangov-action-buttons-0.1.0.tgz",
@@ -60,7 +60,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "template",
-      "sourceHash": "bb8451abbdd655390ce53d87e60136847b07a9ef98dd0906ed3b9be5ef877893",
+      "sourceHash": "51274d50045f427dec9a2673b1daaff5c64df5ff3105dc05fc0ca8253bb26ecd",
       "release": {
         "tag": "breadcrumbs-v0.1.0",
         "tarballName": "scangov-breadcrumbs-0.1.0.tgz",
@@ -242,7 +242,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "template-and-element",
-      "sourceHash": "9a67e4a0d5fb37eacf6820f0f6617af240acaefe4547bf062f5e376c07cd01a9",
+      "sourceHash": "8076e879613eac418e338c7b37eb835dd5b744972e1ffa40ab515d40ce39cd47",
       "release": {
         "tag": "embed-v0.1.0",
         "tarballName": "scangov-embed-0.1.0.tgz",
@@ -268,7 +268,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "template",
-      "sourceHash": "0facf72e15bf62a996902c08fde0b8dc7b0317fc1b5b1a31b82669f05fe5f907",
+      "sourceHash": "c2f7a908fe61792c86735ad8e62a8b17dc84350a846221e82bafa5c98b64a767",
       "release": {
         "tag": "grade-card-v0.1.0",
         "tarballName": "scangov-grade-card-0.1.0.tgz",
@@ -294,7 +294,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "template-and-element",
-      "sourceHash": "68f6997936f51c31c3db1cdb553f1cc25323f9dd5c02e3ad8f36bcc6678be203",
+      "sourceHash": "b1a6d5cd9405caafea950a5a2ef494894691b3dbe97e12d8c28337e8c0d95cea",
       "release": {
         "tag": "messages-v0.1.0",
         "tarballName": "scangov-messages-0.1.0.tgz",
@@ -398,7 +398,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "template",
-      "sourceHash": "caff4fc3e45c8de9f2d5d0f407b54aac7f074b44e01c4d8b2170bd24a5026f1f",
+      "sourceHash": "5d01cc762a9fb79d2539c76948ba11388cbd933aeba15e275e449fc6be961fa7",
       "release": {
         "tag": "pagination-v0.1.0",
         "tarballName": "scangov-pagination-0.1.0.tgz",
@@ -450,7 +450,7 @@
       "version": "0.1.0",
       "category": "templates",
       "delivery": "template-and-element",
-      "sourceHash": "0a7a4d98873131f0834ae72b085973aba6be1cbd4f256a19545b8c32554fe308",
+      "sourceHash": "a221ea5f673c0dcac3d1fe9f3214dc8024372d9f8007af0cc7c34a99273ef95f",
       "release": {
         "tag": "site-footer-v0.1.0",
         "tarballName": "scangov-site-footer-0.1.0.tgz",
@@ -502,7 +502,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "template-and-element",
-      "sourceHash": "7e94a004e1f6a2a23b612daf94c44550d18aa0a7956c5c5094611014e87946e3",
+      "sourceHash": "9cb29903edc017dc6e385219a8ee96e79902606671781171d9f54660d9fc6ac6",
       "release": {
         "tag": "sortable-table-v0.1.0",
         "tarballName": "scangov-sortable-table-0.1.0.tgz",
@@ -554,7 +554,7 @@
       "version": "0.1.0",
       "category": "foundations",
       "delivery": "stylesheet",
-      "sourceHash": "a90ac2c1e22956d7809591c83386d089e772290ddbd4f7866a197ecc3a1df913",
+      "sourceHash": "5b78154ff387d99dce30a0ec7d50d6d6a0fc03566413efd19c132aa58c1bcc88",
       "release": {
         "tag": "tokens-v0.1.0",
         "tarballName": "scangov-tokens-0.1.0.tgz",

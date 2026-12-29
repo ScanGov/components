@@ -1,5 +1,6 @@
-// <sg-action-buttons> — Zero-dependency client behavior for Copy link, Copy
-// (Text / Markdown), Download (HTML / JSON / Markdown / Text / Word .docx), and Print.
+// <sg-action-buttons> & window.sgActions — Zero-dependency client behavior for
+// Copy link, Copy text, Email, Print, Copy (Text / Markdown), and Download
+// (HTML / JSON / Markdown / Text / Word .docx).
 // Words match _data/messages.json verbatim.
 
 const WORDS = {
@@ -22,7 +23,7 @@ function resolveMessage(key, vars = {}) {
   const text = entry[2].replace(/\{(\w+)\}/g, (m, name) => (
     vars && vars[name] !== undefined && vars[name] !== null ? String(vars[name]) : m
   ));
-  return { key, type: entry[0], severity: entry[1], text };
+  return { key, type: entry[0], severity: entry[1], title: '', text };
 }
 
 function cleanText(node) {
@@ -57,6 +58,16 @@ function extractBlocks(root) {
           ordered: name === 'OL',
           items: [...child.children].map((li) => ({ text: cleanText(li), markdown: inlineMarkdown(li).trim() })),
         });
+      } else if (name === 'DL') {
+        const items = [];
+        for (const dt of child.querySelectorAll('dt')) {
+          const dd = dt.nextElementSibling;
+          items.push({
+            text: `${cleanText(dt)}: ${cleanText(dd)}`,
+            markdown: `**${cleanText(dt)}:** ${dd ? inlineMarkdown(dd).trim() : ''}`,
+          });
+        }
+        list.push({ type: 'list', ordered: false, items });
       } else if (name === 'HR') list.push({ type: 'rule' });
       else if (name !== 'SCRIPT' && name !== 'STYLE') walk(child);
     }
@@ -203,10 +214,168 @@ const FORMATS = {
 
 const timers = new WeakMap();
 
+export function announceAction(text, localStatus = null) {
+  let status = localStatus || document.getElementById('action-status') || document.querySelector('[data-action-status]');
+  if (!status) {
+    status = document.createElement('span');
+    status.id = 'action-status';
+    status.className = 'sg-visually-hidden';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    document.body.appendChild(status);
+  }
+  status.textContent = '';
+  window.setTimeout(() => { status.textContent = text; }, 40);
+}
+
+export function setButtonState(control, state = 'default') {
+  if (!control) return;
+  const icons = [...control.querySelectorAll('svg, i')];
+  const showIdx = { default: 0, done: 1, busy: 2 }[state] || 0;
+  if (icons.length >= 2) {
+    icons.forEach((icon, idx) => {
+      const hidden = idx !== showIdx;
+      icon.hidden = hidden;
+      icon.classList.toggle('d-none', hidden);
+    });
+  }
+  if ('disabled' in control) {
+    control.disabled = state === 'busy';
+  }
+}
+
+export function showActionToast(severity = 'success', text = '', title = '') {
+  if (typeof window !== 'undefined' && window.sgMessages?.toast) {
+    return window.sgMessages.toast({ severity, text, title });
+  }
+  const cleanSeverity = ['danger', 'warning', 'info', 'success'].includes(severity) ? severity : 'success';
+  const problem = cleanSeverity === 'danger' || cleanSeverity === 'warning';
+  let holder = document.getElementById('sg-toast-region');
+  if (!holder) {
+    holder = document.createElement('div');
+    holder.id = 'sg-toast-region';
+    holder.className = 'sg-toast-region';
+    document.body.appendChild(holder);
+  }
+  for (const old of holder.querySelectorAll('.sg-toast')) {
+    if (old.dataset.text === text) old.remove();
+  }
+  const item = document.createElement('div');
+  item.className = `sg-toast sg-toast--${cleanSeverity}`;
+  item.dataset.text = text;
+  item.setAttribute('role', problem ? 'alert' : 'status');
+  const body = document.createElement('div');
+  body.className = 'sg-toast__body';
+  if (title) {
+    const h = document.createElement('strong');
+    h.className = 'sg-toast__title';
+    h.textContent = title;
+    body.appendChild(h);
+  }
+  const line = document.createElement('div');
+  line.textContent = text;
+  body.appendChild(line);
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'sg-toast__close';
+  close.setAttribute('aria-label', 'Close notification');
+  close.textContent = '×';
+  close.addEventListener('click', () => item.remove());
+  item.append(body, close);
+  holder.appendChild(item);
+  return item;
+}
+
+export function succeedAction(control, text, localStatus = null) {
+  announceAction(text, localStatus);
+  if (!control) return;
+  setButtonState(control, 'done');
+  window.clearTimeout(timers.get(control));
+  timers.set(control, window.setTimeout(() => setButtonState(control, 'default'), 2000));
+}
+
+export function sayAction(key, vars = {}, control = null, localStatus = null) {
+  const msg = resolveMessage(key, vars || {});
+  if (msg.type === 'instant') {
+    succeedAction(control, msg.text, localStatus);
+  } else if (msg.type === 'toast') {
+    showActionToast(msg.severity, msg.text, msg.title);
+  } else {
+    announceAction(msg.text, localStatus);
+  }
+}
+
+function ownerControl(btn) {
+  const details = btn.closest('details');
+  if (details) return details.querySelector('summary') || btn;
+  const dropdown = btn.closest('.dropdown');
+  if (dropdown) return dropdown.querySelector('[data-bs-toggle="dropdown"]') || btn;
+  return btn;
+}
+
+async function handleActionClick(btn, localStatus = null) {
+  const owner = ownerControl(btn);
+  const bar = btn.closest('[data-actions]');
+  const targetSel = bar?.dataset?.content;
+  const targetNode = targetSel ? document.querySelector(targetSel) : null;
+  const filename = bar?.dataset?.filename || 'document';
+  const menu = btn.closest('details');
+
+  if (btn.dataset.action === 'copy-link') {
+    try {
+      const rawVal = btn.dataset.copyValue;
+      const url = rawVal ? (rawVal.startsWith('/') ? `${location.origin}${rawVal}` : rawVal) : location.href;
+      await navigator.clipboard.writeText(url);
+      sayAction('copy.link.done', {}, owner, localStatus);
+    } catch {
+      sayAction('copy.link.failed', {}, owner, localStatus);
+    }
+  } else if (btn.dataset.action === 'copy-text') {
+    const src = document.querySelector(btn.dataset.copyTarget || '');
+    try {
+      if (!src) throw new Error('missing copy target');
+      await navigator.clipboard.writeText(src.textContent);
+      sayAction('copy.text.done', {}, btn, localStatus);
+    } catch {
+      sayAction('copy.text.failed', {}, btn, localStatus);
+    }
+  } else if (btn.dataset.action === 'email') {
+    location.href = `mailto:?subject=${encodeURIComponent(document.title)}&body=${encodeURIComponent(location.href)}`;
+  } else if (btn.dataset.action === 'print') {
+    window.print();
+  } else if (btn.dataset.copy) {
+    const fmt = FORMATS[btn.dataset.copy];
+    if (menu) menu.open = false;
+    try {
+      if (!fmt || !targetNode) throw new Error('missing source');
+      await navigator.clipboard.writeText((fmt.build || fmt)(targetNode));
+      sayAction('copy.format.done', { format: fmt.label }, owner, localStatus);
+    } catch {
+      sayAction('copy.format.failed', { format: (fmt?.label || 'text').toLowerCase() }, owner, localStatus);
+    }
+  } else if (btn.dataset.download) {
+    const fmt = FORMATS[btn.dataset.download];
+    if (menu) menu.open = false;
+    try {
+      if (!fmt || !targetNode) throw new Error('missing source');
+      const built = (fmt.build || fmt)(targetNode);
+      const blob = built instanceof Blob ? built : new Blob([built], { type: `${fmt.mime || fmt.type};charset=utf-8` });
+      const ext = fmt.ext || fmt.extension || 'txt';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${filename}-${new Date().toISOString().slice(0, 10)}.${ext}`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      sayAction('download.file.done', { file: a.download }, owner, localStatus);
+    } catch {
+      sayAction('download.file.failed', {}, owner, localStatus);
+    }
+  }
+}
+
 export class SgActionButtonsElement extends HTMLElement {
   connectedCallback() {
     this.status = this.querySelector('[data-action-status]');
-    this.addEventListener('click', this);
     this.addEventListener('keydown', this);
     document.addEventListener('click', this);
   }
@@ -215,53 +384,11 @@ export class SgActionButtonsElement extends HTMLElement {
     document.removeEventListener('click', this);
   }
 
-  announce(text) {
-    if (!this.status) return;
-    this.status.textContent = '';
-    window.setTimeout(() => { this.status.textContent = text; }, 40);
-  }
-
-  flashDone(control, text) {
-    this.announce(text);
-    if (!control) return;
-    const svgs = control.querySelectorAll('svg');
-    if (svgs.length >= 2) {
-      svgs[0].hidden = true;
-      svgs[1].hidden = false;
-      window.clearTimeout(timers.get(control));
-      timers.set(control, window.setTimeout(() => {
-        svgs[0].hidden = false;
-        svgs[1].hidden = true;
-      }, 2000));
-    }
-  }
-
-  notify(key, vars, control) {
-    const msg = resolveMessage(key, vars);
-    if (msg.type === 'instant') {
-      this.flashDone(control, msg.text);
-    } else if (typeof window !== 'undefined' && window.sgMessages?.toast) {
-      window.sgMessages.toast({ severity: msg.severity, text: msg.text });
-    } else {
-      this.announce(msg.text);
-    }
-  }
-
-  targetNode() {
-    const bar = this.querySelector('[data-actions]');
-    const sel = bar?.dataset?.content;
-    return sel ? document.querySelector(sel) : null;
-  }
-
-  filename() {
-    return this.querySelector('[data-actions]')?.dataset?.filename || 'document';
-  }
-
   closeMenus() {
     this.querySelectorAll('details[open]').forEach((d) => { d.open = false; });
   }
 
-  async handleEvent(event) {
+  handleEvent(event) {
     if (event.type === 'keydown' && event.key === 'Escape') {
       const open = event.target.closest('details[open]');
       if (open && this.contains(open)) {
@@ -270,60 +397,36 @@ export class SgActionButtonsElement extends HTMLElement {
       }
       return;
     }
-
-    if (event.type === 'click') {
-      if (!this.contains(event.target)) {
-        this.closeMenus();
-        return;
-      }
-      const btn = event.target.closest('[data-action], [data-copy], [data-download]');
-      if (!btn) return;
-
-      const menu = btn.closest('details');
-      const owner = menu ? menu.querySelector('summary') : btn;
-
-      if (btn.dataset.action === 'copy-link') {
-        try {
-          await navigator.clipboard.writeText(location.href);
-          this.notify('copy.link.done', {}, owner);
-        } catch {
-          this.notify('copy.link.failed', {}, owner);
-        }
-      } else if (btn.dataset.action === 'print') {
-        window.print();
-      } else if (btn.dataset.copy) {
-        const fmt = FORMATS[btn.dataset.copy];
-        const node = this.targetNode();
-        if (menu) menu.open = false;
-        try {
-          if (!fmt || !node) throw new Error('missing source');
-          await navigator.clipboard.writeText(fmt.build(node));
-          this.notify('copy.format.done', { format: fmt.label }, owner);
-        } catch {
-          this.notify('copy.format.failed', { format: (fmt?.label || 'text').toLowerCase() }, owner);
-        }
-      } else if (btn.dataset.download) {
-        const fmt = FORMATS[btn.dataset.download];
-        const node = this.targetNode();
-        if (menu) menu.open = false;
-        try {
-          if (!fmt || !node) throw new Error('missing source');
-          const built = fmt.build(node);
-          const blob = built instanceof Blob ? built : new Blob([built], { type: `${fmt.mime};charset=utf-8` });
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = `${this.filename()}-${new Date().toISOString().slice(0, 10)}.${fmt.ext}`;
-          a.click();
-          URL.revokeObjectURL(a.href);
-          this.notify('download.file.done', { file: a.download }, owner);
-        } catch {
-          this.notify('download.file.failed', {}, owner);
-        }
-      }
+    if (event.type === 'click' && !this.contains(event.target)) {
+      this.closeMenus();
     }
   }
 }
 
 if (typeof customElements !== 'undefined' && !customElements.get('sg-action-buttons')) {
   customElements.define('sg-action-buttons', SgActionButtonsElement);
+}
+
+if (typeof document !== 'undefined' && !document.__sgActionsDelegated) {
+  document.__sgActionsDelegated = true;
+  document.addEventListener('click', (event) => {
+    const btn = event.target.closest?.('[data-action], [data-copy], [data-download]');
+    if (!btn) return;
+    const host = btn.closest('sg-action-buttons');
+    handleActionClick(btn, host?.status || null);
+  });
+
+  if (typeof window !== 'undefined') {
+    window.sgActions ??= {
+      register(name, definition) {
+        FORMATS[name] = definition;
+      },
+      say: (key, vars, button) => sayAction(key, vars, button),
+      succeed: (button, text) => succeedAction(button, text),
+      fail: (text) => showActionToast('danger', text),
+      toast: showActionToast,
+      setState: setButtonState,
+      announce: (text) => announceAction(text),
+    };
+  }
 }

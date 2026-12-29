@@ -255,6 +255,7 @@ export function renderPagination({
   ariaLabel = &#39;Page navigation&#39;,
   showSummary = true,
   windowRadius = 2,
+  className = &#39;&#39;,
 } = {}) {
   if (totalPages &lt;= 1) return &#39;&#39;;
   const current = Math.min(Math.max(Number(currentPage) || 1, 1), totalPages);
@@ -263,14 +264,15 @@ export function renderPagination({
     return p === 1 ? basePath.replace(/page\/?$/, &#39;&#39;) || &#39;/&#39; : `${basePath.replace(/\/?$/, &#39;/&#39;)}${p}/`;
   };
 
-  const makeControl = (page, text, { disabled = false, active = false, label = &#39;&#39; } = {}) =&gt; {
+  const makeControl = (page, text, { disabled = false, active = false, label = &#39;&#39;, actionClass = &#39;&#39; } = {}) =&gt; {
     const aria = [
       label ? `aria-label=&quot;${esc(label)}&quot;` : &#39;&#39;,
       active ? &#39;aria-current=&quot;page&quot;&#39; : &#39;&#39;,
     ].filter(Boolean).join(&#39; &#39;);
 
     if (mode === &#39;button&#39;) {
-      return `&lt;button type=&quot;button&quot; class=&quot;sg-page-link${active ? &#39; is-active&#39; : &#39;&#39;}&quot; data-page=&quot;${page}&quot;${disabled ? &#39; disabled&#39; : &#39;&#39;}${aria ? ` ${aria}` : &#39;&#39;}&gt;${esc(text)}&lt;/button&gt;`;
+      const classes = [&#39;sg-page-link&#39;, actionClass, active ? &#39;is-active&#39; : &#39;&#39;].filter(Boolean).join(&#39; &#39;);
+      return `&lt;button type=&quot;button&quot; class=&quot;${esc(classes)}&quot; data-page=&quot;${page}&quot;${disabled ? &#39; disabled&#39; : &#39;&#39;}${aria ? ` ${aria}` : &#39;&#39;}&gt;${esc(text)}&lt;/button&gt;`;
     }
     if (disabled) {
       return `&lt;span class=&quot;sg-page-link is-disabled&quot; aria-disabled=&quot;true&quot;&gt;${esc(text)}&lt;/span&gt;`;
@@ -280,40 +282,59 @@ export function renderPagination({
 
   const steps = paginationWindow(current, totalPages, windowRadius);
   const items = [
-    `&lt;li class=&quot;sg-page-item&quot;&gt;${makeControl(current - 1, &#39;Previous&#39;, { disabled: current &lt;= 1, label: &#39;Previous page&#39; })}&lt;/li&gt;`,
+    `&lt;li class=&quot;sg-page-item&quot;&gt;${makeControl(current - 1, &#39;Previous&#39;, { disabled: current &lt;= 1, label: &#39;Previous page&#39;, actionClass: &#39;js-pagination-prev&#39; })}&lt;/li&gt;`,
     ...steps.map((step) =&gt; (
       step === null
         ? `&lt;li class=&quot;sg-page-item&quot;&gt;&lt;span class=&quot;sg-page-ellipsis&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/span&gt;&lt;/li&gt;`
-        : `&lt;li class=&quot;sg-page-item&quot;&gt;${makeControl(step, String(step), { active: step === current })}&lt;/li&gt;`
+        : `&lt;li class=&quot;sg-page-item&quot;&gt;${makeControl(step, String(step), { active: step === current, actionClass: &#39;js-pagination-page&#39; })}&lt;/li&gt;`
     )),
-    `&lt;li class=&quot;sg-page-item&quot;&gt;${makeControl(current + 1, &#39;Next&#39;, { disabled: current &gt;= totalPages, label: &#39;Next page&#39; })}&lt;/li&gt;`,
+    `&lt;li class=&quot;sg-page-item&quot;&gt;${makeControl(current + 1, &#39;Next&#39;, { disabled: current &gt;= totalPages, label: &#39;Next page&#39;, actionClass: &#39;js-pagination-next&#39; })}&lt;/li&gt;`,
   ].join(&#39;&#39;);
 
-  return `&lt;div class=&quot;sg-pagination-wrap&quot;&gt;`
+  return `&lt;div class=&quot;sg-pagination-wrap${className ? ` ${esc(className)}` : &#39;&#39;}&quot;&gt;`
     + `&lt;nav aria-label=&quot;${esc(ariaLabel)}&quot;&gt;&lt;ul class=&quot;sg-pagination&quot;&gt;${items}&lt;/ul&gt;&lt;/nav&gt;`
     + (showSummary ? `&lt;p class=&quot;sg-pagination-summary&quot;&gt;Page ${current} of ${totalPages}&lt;/p&gt;` : &#39;&#39;)
     + `&lt;/div&gt;`;
 }
 
 /**
+ * Convenience helper for client-paginated tables given (currentPage, totalRows, pageSize).
+ */
+export function renderClientPagination(currentPage, totalRows, pageSize = 50, options = {}) {
+  if (!totalRows || totalRows &lt;= pageSize) return &#39;&#39;;
+  const totalPages = Math.ceil(totalRows / pageSize);
+  return renderPagination({
+    currentPage,
+    totalPages,
+    mode: &#39;button&#39;,
+    className: options.className ?? &#39;mt-3&#39;,
+    showSummary: options.showSummary ?? true,
+    ...options,
+  });
+}
+
+/**
  * Render ScanGov topic filter pills or folder-style filter tabs (replaces filter-pill.html).
  */
-export function renderFilterPills(items = [], { variant = &#39;pills&#39;, ariaLabel = &#39;Topic filter&#39; } = {}) {
+export function renderFilterPills(items = [], { variant = &#39;pills&#39;, ariaLabel = &#39;Topic filter&#39;, id = &#39;&#39;, className = &#39;&#39; } = {}) {
   if (!items.length) return &#39;&#39;;
   const isTabs = variant === &#39;tabs&#39;;
   const listHtml = items.map((item) =&gt; {
     const active = Boolean(item.active);
+    const iconHtml = item.iconHtml ? `${item.iconHtml} ` : &#39;&#39;;
     const countHtml = item.count !== undefined &amp;&amp; item.count !== null
       ? ` &lt;span class=&quot;sg-filter-pill__count&quot;&gt;${esc(item.count)}&lt;/span&gt;`
       : &#39;&#39;;
     return `&lt;li&gt;`
       + `&lt;a class=&quot;sg-filter-pill${isTabs ? &#39; sg-filter-pill--tab&#39; : &#39;&#39;}${active ? &#39; is-active&#39; : &#39;&#39;}&quot; href=&quot;${esc(item.href || &#39;#&#39;)}&quot;${active ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;`
-      + `&lt;span&gt;${esc(item.label)}&lt;/span&gt;${countHtml}`
+      + `${iconHtml}&lt;span&gt;${esc(item.label)}&lt;/span&gt;${countHtml}`
       + `&lt;/a&gt;&lt;/li&gt;`;
   }).join(&#39;&#39;);
 
-  return `&lt;nav aria-label=&quot;${esc(ariaLabel)}&quot;&gt;`
-    + `&lt;ul class=&quot;sg-filter-pills${isTabs ? &#39; sg-filter-pills--tabs&#39; : &#39;&#39;}&quot;&gt;${listHtml}&lt;/ul&gt;`
+  const ulId = id ? ` id=&quot;${esc(id)}&quot;` : &#39;&#39;;
+  const navClass = className ? ` class=&quot;${esc(className)}&quot;` : &#39;&#39;;
+  return `&lt;nav aria-label=&quot;${esc(ariaLabel)}&quot;${navClass}&gt;`
+    + `&lt;ul${ulId} class=&quot;sg-filter-pills${isTabs ? &#39; sg-filter-pills--tabs&#39; : &#39;&#39;}&quot;&gt;${listHtml}&lt;/ul&gt;`
     + `&lt;/nav&gt;`;
 }
 </code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/pagination/pagination.css (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-pagination-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-pagination-1">/* @scangov/pagination — Windowed pagination controls and topic filter pills/tabs */
@@ -342,9 +363,9 @@ export function renderFilterPills(items = [], { variant = &#39;pills&#39;, ariaL
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.35rem;
-  min-height: 2.25rem;
-  padding: 0.35rem 0.7rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
   border-radius: var(--sg-radius);
   border: 1px solid var(--sg-border-strong);
   background: var(--sg-bg);
@@ -413,8 +434,8 @@ button.sg-page-link {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 2.2rem;
-  padding: 0.35rem 0.85rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.85rem;
   border-radius: var(--sg-radius);
   border: 1px solid var(--sg-border-strong);
   background: var(--sg-bg);

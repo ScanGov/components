@@ -112,7 +112,7 @@
         </div>
         <div class="sg-doc-canvas-outer">
           <div class="sg-doc-canvas-inner">
-            <div class="sg-doc-fixture" data-fixture-panel="status-alerts"><div class="sg-message sg-message--success"><span class="sg-message__badge" aria-hidden="true"><svg class="sg-msg-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.3 2.3 4.7-5.1"/></svg></span><div class="sg-message__body">We can scan <code>traviscountytx.gov</code>. Every request we made got the page, and robots.txt lets ScanGovBot in.</div></div><div class="sg-message sg-message--warning"><span class="sg-message__badge" aria-hidden="true"><svg class="sg-msg-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="sg-message__body"><code>co.travis.tx.us</code> sends people to another address. We grade the address people land on, so scan that one instead.</div></div><div class="sg-message sg-message--info"><span class="sg-message__badge" aria-hidden="true"><svg class="sg-msg-svg sg-msg-svg--spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M7.5 10.5a5 5 0 0 1 4-3"/></svg></span><div class="sg-message__body">Scanning your site...</div></div><div class="sg-message sg-message--danger"><span class="sg-message__badge" aria-hidden="true"><svg class="sg-msg-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span><div class="sg-message__body">We couldn&#39;t scan <code>example.gov</code>. <a class="sg-message__link" href="/profile/example-gov/status">Learn how to fix this</a>.</div></div></div><div class="sg-doc-fixture" data-fixture-panel="scan-state-and-dialog" hidden><div class="sg-message sg-message--danger" data-kind="partial"><span class="sg-message__badge" aria-hidden="true"><svg class="sg-msg-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="sg-message__body"><h3 class="sg-message__heading">Partial scan completed</h3><div class="sg-message__content">The homepage responded, while subpages blocked automated requests after five pages.</div></div></div><div style="margin-top:1rem;"><button type="button" class="sg-dialog-btn" data-confirm-open="demo-remove-dialog">Open remove-site confirmation dialog</button><dialog class="sg-dialog" id="demo-remove-dialog" data-confirm aria-labelledby="demo-remove-dialog-title" aria-describedby="demo-remove-dialog-desc"><div class="sg-dialog__surface"><h3 class="sg-dialog__title" id="demo-remove-dialog-title">Remove <code>traviscountytx.gov</code>?</h3><p class="sg-dialog__desc" id="demo-remove-dialog-desc">It will no longer show on your dashboard or in filters.</p><div class="sg-dialog__actions"><button type="button" class="sg-dialog-btn sg-dialog-btn--danger" data-confirm-accept>Remove site</button><button type="button" class="sg-dialog-btn" data-confirm-close>Cancel</button></div></div></dialog></div></div>
+            <div class="sg-doc-fixture" data-fixture-panel="status-alerts"><div class="sg-message sg-message--success" data-message="goodBot.scan.done"><span class="sg-message__badge" aria-hidden="true"><svg class="sg-msg-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.3 2.3 4.7-5.1"/></svg></span><div class="sg-message__body">We can scan <code>traviscountytx.gov</code>. Every request we made got the page, and robots.txt lets ScanGovBot in.</div></div><div class="sg-message sg-message--warning" data-message="scan.redirect.notice"><span class="sg-message__badge" aria-hidden="true"><svg class="sg-msg-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="sg-message__body"><code>co.travis.tx.us</code> sends people to another address. We grade the address people land on, so scan that one instead.</div></div><div class="sg-message sg-message--info" data-message="scan.site.busy"><span class="sg-message__badge" aria-hidden="true"><svg class="sg-msg-svg sg-msg-svg--spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M7.5 10.5a5 5 0 0 1 4-3"/></svg></span><div class="sg-message__body">Scanning your site...</div></div><div class="sg-message sg-message--danger" data-message="scan.site.failed"><span class="sg-message__badge" aria-hidden="true"><svg class="sg-msg-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span><div class="sg-message__body">We couldn&#39;t scan <code>example.gov</code>. <a class="sg-message__link" href="/profile/example-gov/status">Learn how to fix this</a>.</div></div></div><div class="sg-doc-fixture" data-fixture-panel="scan-state-and-dialog" hidden><div class="sg-message sg-message--danger" data-kind="partial"><span class="sg-message__badge" aria-hidden="true"><svg class="sg-msg-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="sg-message__body"><h3 class="sg-message__heading">Partial scan completed</h3><div class="sg-message__content">The homepage responded, while subpages blocked automated requests after five pages.</div></div></div><div style="margin-top:1rem;"><button type="button" class="sg-dialog-btn" data-confirm-open="demo-remove-dialog">Open remove-site confirmation dialog</button><dialog class="sg-dialog" id="demo-remove-dialog" data-confirm aria-labelledby="demo-remove-dialog-title" aria-describedby="demo-remove-dialog-desc"><div class="sg-dialog__surface"><h3 class="sg-dialog__title" id="demo-remove-dialog-title">Remove <code>traviscountytx.gov</code>?</h3><p class="sg-dialog__desc" id="demo-remove-dialog-desc">It will no longer show on your dashboard or in filters.</p><div class="sg-dialog__actions"><button type="button" class="sg-dialog-btn sg-dialog-btn--danger" data-confirm-accept>Remove site</button><button type="button" class="sg-dialog-btn" data-confirm-close>Cancel</button></div></div></dialog></div></div>
           </div>
         </div>
       </div>
@@ -248,6 +248,27 @@ const SEVERITY_ICON = {
   secondary: &#39;circle-question&#39;,
 };
 
+export function hasMessage(key, catalog = MESSAGES_CATALOG) {
+  return Boolean(catalog?.entries &amp;&amp; Object.hasOwn(catalog.entries, key));
+}
+
+export function cleanMessageVars(vars, catalog = MESSAGES_CATALOG) {
+  const clean = {};
+  if (!vars || typeof vars !== &#39;object&#39;) return clean;
+  const allowed = catalog?.placeholders;
+  if (Array.isArray(allowed)) {
+    for (const name of allowed) {
+      const value = vars[name];
+      if (typeof value === &#39;string&#39; || typeof value === &#39;number&#39;) clean[name] = value;
+    }
+    return clean;
+  }
+  for (const [name, value] of Object.entries(vars)) {
+    if (typeof value === &#39;string&#39; || typeof value === &#39;number&#39;) clean[name] = value;
+  }
+  return clean;
+}
+
 function fillText(words, vars = {}) {
   return String(words ?? &#39;&#39;).replace(/\{(\w+)\}/g, (match, name) =&gt; (
     vars &amp;&amp; vars[name] !== undefined &amp;&amp; vars[name] !== null ? String(vars[name]) : match
@@ -318,8 +339,11 @@ export function messageIconSvg(iconName = &#39;circle-info&#39;) {
  * Domains and emails automatically wrap in &lt;code&gt; and never execute raw HTML.
  */
 export function renderMessage(key, vars = {}, options = {}) {
-  const msg = getMessage(key, vars, options.catalog || MESSAGES_CATALOG);
+  const catalog = options.catalog || MESSAGES_CATALOG;
+  const safeVars = cleanMessageVars(vars, catalog);
+  const msg = getMessage(key, safeVars, catalog);
   const role = options.staticPreview ? &#39;&#39; : roleForMessage(msg, options);
+  const shouldFocus = (msg.type === &#39;summary&#39; || (msg.type === &#39;page&#39; &amp;&amp; msg.severity === &#39;danger&#39;)) &amp;&amp; !options.staticPreview;
   const iconKey = msg.type === &#39;progress&#39;
     ? &#39;compact-disc&#39;
     : (SEVERITY_ICON[msg.severity] || &#39;circle-info&#39;);
@@ -328,18 +352,23 @@ export function renderMessage(key, vars = {}, options = {}) {
     options.id ? `id=&quot;${esc(options.id)}&quot;` : &#39;&#39;,
     role ? `role=&quot;${role}&quot;` : &#39;&#39;,
     msg.type === &#39;progress&#39; &amp;&amp; !options.staticPreview ? &#39;aria-busy=&quot;true&quot;&#39; : &#39;&#39;,
-    (msg.type === &#39;summary&#39; || (msg.type === &#39;page&#39; &amp;&amp; msg.severity === &#39;danger&#39;)) &amp;&amp; !options.staticPreview
-      ? &#39;tabindex=&quot;-1&quot;&#39;
-      : &#39;&#39;,
+    shouldFocus ? &#39;tabindex=&quot;-1&quot; data-message-focus&#39; : &#39;&#39;,
+    `data-message=&quot;${esc(msg.key)}&quot;`,
   ].filter(Boolean).join(&#39; &#39;);
 
-  const actionHtml = msg.action?.href
-    ? ` &lt;a class=&quot;sg-message__link&quot; href=&quot;${esc(msg.action.href)}&quot;&gt;${esc(msg.action.label)}&lt;/a&gt;.`
+  const link = options.action
+    ? {
+        ...options.action,
+        ...(options.action.href ? { href: fillText(options.action.href, safeVars) } : {}),
+      }
+    : msg.action;
+  const actionHtml = link?.href
+    ? ` &lt;a class=&quot;sg-message__link&quot; href=&quot;${esc(link.href)}&quot;&gt;${esc(link.label)}&lt;/a&gt;.`
     : &#39;&#39;;
 
   return `&lt;div ${attrs}&gt;`
     + `&lt;span class=&quot;sg-message__badge&quot; aria-hidden=&quot;true&quot;&gt;${messageIconSvg(iconKey)}&lt;/span&gt;`
-    + `&lt;div class=&quot;sg-message__body&quot;&gt;${formatMessageHtml(msg.raw.text, vars)}${actionHtml}&lt;/div&gt;`
+    + `&lt;div class=&quot;sg-message__body&quot;&gt;${formatMessageHtml(msg.raw.text, safeVars)}${actionHtml}&lt;/div&gt;`
     + `&lt;/div&gt;`;
 }
 
@@ -350,7 +379,10 @@ export function renderScanState({
   kind = &#39;unknown&#39;,
   tone = &#39;&#39;,
   heading = &#39;&#39;,
+  headingHtml = &#39;&#39;,
+  headingClass = &#39;&#39;,
   headingLevel = 2,
+  body = &#39;&#39;,
   bodyHtml = &#39;&#39;,
   bodyText = &#39;&#39;,
   id = &#39;&#39;,
@@ -367,12 +399,18 @@ export function renderScanState({
     kind ? `data-kind=&quot;${esc(kind)}&quot;` : &#39;&#39;,
   ].filter(Boolean).join(&#39; &#39;);
 
-  const innerBody = bodyHtml || esc(bodyText);
+  const resolvedHeading = headingHtml || (heading ? esc(heading) : &#39;&#39;);
+  const rawBody = bodyHtml || body || (bodyText ? esc(bodyText) : &#39;&#39;);
+  const styledBody = String(rawBody)
+    .replace(/&lt;a (?![^&gt;]*\bclass=)/g, &#39;&lt;a class=&quot;sg-message__link&quot; &#39;)
+    .replace(/&lt;a ([^&gt;]*?)class=&quot;(?![^&quot;]*\b(?:sg-message__link|btn)\b)/g, &#39;&lt;a $1class=&quot;sg-message__link &#39;);
+  const hClass = `sg-message__heading${headingClass ? ` ${esc(headingClass)}` : &#39;&#39;}`;
+
   return `&lt;div ${attrs}&gt;`
     + `&lt;span class=&quot;sg-message__badge&quot; aria-hidden=&quot;true&quot;&gt;${messageIconSvg(def.icon)}&lt;/span&gt;`
     + `&lt;div class=&quot;sg-message__body&quot;&gt;`
-    + (heading ? `&lt;h${h} class=&quot;sg-message__heading&quot;&gt;${esc(heading)}&lt;/h${h}&gt;` : &#39;&#39;)
-    + (innerBody ? `&lt;div class=&quot;sg-message__content&quot;&gt;${innerBody}&lt;/div&gt;` : &#39;&#39;)
+    + (resolvedHeading ? `&lt;h${h} class=&quot;${hClass}&quot;&gt;${resolvedHeading}&lt;/h${h}&gt;` : &#39;&#39;)
+    + (styledBody ? `&lt;div class=&quot;sg-message__content&quot;&gt;${styledBody}&lt;/div&gt;` : &#39;&#39;)
     + `&lt;/div&gt;`
     + `&lt;/div&gt;`;
 }
@@ -384,22 +422,31 @@ export function renderConfirmDialog({
   id = &#39;sg-confirm-dialog&#39;,
   key = &#39;site.remove.confirm&#39;,
   vars = {},
+  form = &#39;&#39;,
   formAction = &#39;&#39;,
   headingLevel = 2,
   catalog = MESSAGES_CATALOG,
 } = {}) {
-  const msg = getMessage(key, vars, catalog);
+  const entry = catalog.entries?.[key];
+  if (!entry || entry.type !== &#39;confirm&#39;) return &#39;&#39;;
+  const safeVars = cleanMessageVars(vars, catalog);
+  const msg = getMessage(key, safeVars, catalog);
   const h = Math.min(Math.max(Number(headingLevel) || 2, 2), 6);
   const actionClass = msg.severity === &#39;danger&#39; ? &#39;sg-dialog-btn sg-dialog-btn--danger&#39; : &#39;sg-dialog-btn sg-dialog-btn--primary&#39;;
   const confirmLabel = msg.action?.label || &#39;Continue&#39;;
-  const actionControl = formAction
-    ? `&lt;form method=&quot;post&quot; action=&quot;${esc(formAction)}&quot; class=&quot;sg-dialog__form&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;${actionClass}&quot;&gt;${esc(confirmLabel)}&lt;/button&gt;&lt;/form&gt;`
-    : `&lt;button type=&quot;button&quot; class=&quot;${actionClass}&quot; data-confirm-accept&gt;${esc(confirmLabel)}&lt;/button&gt;`;
+  let actionControl;
+  if (form) {
+    actionControl = `&lt;button type=&quot;submit&quot; form=&quot;${esc(form)}&quot; class=&quot;${actionClass}&quot;&gt;${esc(confirmLabel)}&lt;/button&gt;`;
+  } else if (formAction) {
+    actionControl = `&lt;form method=&quot;post&quot; action=&quot;${esc(formAction)}&quot; class=&quot;sg-dialog__form&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;${actionClass}&quot;&gt;${esc(confirmLabel)}&lt;/button&gt;&lt;/form&gt;`;
+  } else {
+    actionControl = `&lt;button type=&quot;button&quot; class=&quot;${actionClass}&quot; data-confirm-accept&gt;${esc(confirmLabel)}&lt;/button&gt;`;
+  }
 
   return `&lt;dialog class=&quot;sg-dialog&quot; id=&quot;${esc(id)}&quot; data-confirm aria-labelledby=&quot;${esc(id)}-title&quot; aria-describedby=&quot;${esc(id)}-desc&quot;&gt;`
     + `&lt;div class=&quot;sg-dialog__surface&quot;&gt;`
-    + `&lt;h${h} class=&quot;sg-dialog__title&quot; id=&quot;${esc(id)}-title&quot;&gt;${formatMessageHtml(msg.raw.title, vars)}&lt;/h${h}&gt;`
-    + `&lt;p class=&quot;sg-dialog__desc&quot; id=&quot;${esc(id)}-desc&quot;&gt;${formatMessageHtml(msg.raw.text, vars)}&lt;/p&gt;`
+    + `&lt;h${h} class=&quot;sg-dialog__title&quot; id=&quot;${esc(id)}-title&quot;&gt;${formatMessageHtml(msg.raw.title, safeVars)}&lt;/h${h}&gt;`
+    + `&lt;p class=&quot;sg-dialog__desc&quot; id=&quot;${esc(id)}-desc&quot;&gt;${formatMessageHtml(msg.raw.text, safeVars)}&lt;/p&gt;`
     + `&lt;div class=&quot;sg-dialog__actions&quot;&gt;`
     + actionControl
     + `&lt;button type=&quot;button&quot; class=&quot;sg-dialog-btn&quot; data-confirm-close&gt;Cancel&lt;/button&gt;`
@@ -408,12 +455,15 @@ export function renderConfirmDialog({
     + `&lt;/dialog&gt;`;
 }
 </code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/messages/client.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-messages-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-messages-1">// Browser runtime for @scangov/messages:
+// - renderMessageElement(key, vars, opts)
+// - renderScanStateElement(opts)
 // - confirmDialog({ key, vars }): native &lt;dialog&gt; promise with Cancel focused first
-// - showToast({ severity, text, title }): accessible toast (danger/warning stay open until dismissed)
+// - showToast({ severity, text, title }): accessible toast (stays open until dismissed)
 // - showFieldErrors(form, errors) &amp; clearFieldErrors(form): accessible form validation + summary
 // - [data-confirm-open=&quot;dialog-id&quot;] / [data-confirm-close] declarative &lt;dialog&gt; wiring
 
 import {
+  cleanMessageVars,
   formatMessageHtml,
   formatMessageText,
   getMessage,
@@ -424,14 +474,16 @@ import {
 const ERROR_MARK = &#39;data-sg-field-error&#39;;
 
 export function renderMessageElement(key, vars = {}, opts = {}) {
-  const msg = getMessage(key, vars);
+  const safeVars = cleanMessageVars(vars);
+  const msg = getMessage(key, safeVars);
   const wrap = document.createElement(&#39;div&#39;);
   const severity = msg.severity || &#39;info&#39;;
-  wrap.className = `sg-message sg-message--${severity}${opts.className ? ` ${opts.className}` : &#39;&#39;}`;
-  if (opts.id) wrap.id = opts.id;
+  wrap.className = `sg-message sg-message--${severity}${opts?.className ? ` ${opts.className}` : &#39;&#39;}`;
+  if (opts?.id) wrap.id = opts.id;
+  wrap.dataset.message = msg.key;
 
   let role = &#39;&#39;;
-  if (msg.type === &#39;empty&#39;) role = opts.live ? &#39;status&#39; : &#39;&#39;;
+  if (msg.type === &#39;empty&#39;) role = opts?.live ? &#39;status&#39; : &#39;&#39;;
   else if (msg.type === &#39;summary&#39;) role = &#39;alert&#39;;
   else if (msg.type === &#39;page&#39;) role = severity === &#39;danger&#39; ? &#39;alert&#39; : &#39;status&#39;;
   else if (msg.type !== &#39;state&#39;) role = &#39;status&#39;;
@@ -439,12 +491,13 @@ export function renderMessageElement(key, vars = {}, opts = {}) {
 
   if (msg.type === &#39;summary&#39; || (msg.type === &#39;page&#39; &amp;&amp; severity === &#39;danger&#39;)) {
     wrap.tabIndex = -1;
+    wrap.setAttribute(&#39;data-message-focus&#39;, &#39;&#39;);
   }
   if (msg.type === &#39;progress&#39;) wrap.setAttribute(&#39;aria-busy&#39;, &#39;true&#39;);
 
   const iconKey = msg.type === &#39;progress&#39;
     ? &#39;compact-disc&#39;
-    : ({ success: &#39;circle-check&#39;, info: &#39;circle-info&#39;, warning: &#39;triangle-exclamation&#39;, danger: &#39;circle-xmark&#39; }[severity] || &#39;circle-info&#39;);
+    : ({ success: &#39;circle-check&#39;, info: &#39;circle-info&#39;, warning: &#39;triangle-exclamation&#39;, danger: &#39;circle-xmark&#39;, secondary: &#39;circle-question&#39; }[severity] || &#39;circle-info&#39;);
 
   const badge = document.createElement(&#39;span&#39;);
   badge.className = &#39;sg-message__badge&#39;;
@@ -453,7 +506,7 @@ export function renderMessageElement(key, vars = {}, opts = {}) {
 
   const body = document.createElement(&#39;div&#39;);
   body.className = &#39;sg-message__body&#39;;
-  body.innerHTML = formatMessageHtml(msg.raw.text, vars);
+  body.innerHTML = formatMessageHtml(msg.raw.text, safeVars);
 
   if (msg.action?.href) {
     body.append(document.createTextNode(&#39; &#39;));
@@ -465,6 +518,49 @@ export function renderMessageElement(key, vars = {}, opts = {}) {
   }
 
   wrap.append(badge, body);
+  return wrap;
+}
+
+export function renderScanStateElement(opts = {}) {
+  const kinds = MESSAGES_CATALOG.scanStates?.kinds || {};
+  const def = kinds[opts.kind] || kinds.unknown || { tone: &#39;secondary&#39;, icon: &#39;circle-question&#39; };
+  const tone = opts.tone || def.tone || &#39;secondary&#39;;
+  const wrap = document.createElement(&#39;div&#39;);
+  wrap.className = `sg-message sg-message--${tone}${opts.className ? ` ${opts.className}` : &#39;&#39;}`;
+  if (opts.id) wrap.id = opts.id;
+  if (opts.kind) wrap.dataset.kind = opts.kind;
+
+  const badge = document.createElement(&#39;span&#39;);
+  badge.className = &#39;sg-message__badge&#39;;
+  badge.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  badge.innerHTML = messageIconSvg(def.icon);
+
+  const bodyWrap = document.createElement(&#39;div&#39;);
+  bodyWrap.className = &#39;sg-message__body&#39;;
+
+  const appendPart = (into, part) =&gt; {
+    if (part === undefined || part === null || part === &#39;&#39;) return;
+    into.appendChild(typeof part === &#39;string&#39; ? document.createTextNode(part) : part);
+  };
+
+  if (opts.heading) {
+    const h2 = document.createElement(&#39;h2&#39;);
+    h2.className = `sg-message__heading${opts.headingClass ? ` ${opts.headingClass}` : &#39;&#39;}`;
+    appendPart(h2, opts.heading);
+    bodyWrap.appendChild(h2);
+  }
+  if (opts.body) {
+    const content = document.createElement(&#39;div&#39;);
+    content.className = &#39;sg-message__content&#39;;
+    appendPart(content, opts.body);
+    bodyWrap.appendChild(content);
+  }
+
+  bodyWrap.querySelectorAll(&#39;a:not(.sg-message__link):not(.btn)&#39;).forEach((a) =&gt; {
+    a.classList.add(&#39;sg-message__link&#39;);
+  });
+
+  wrap.append(badge, bodyWrap);
   return wrap;
 }
 
@@ -514,7 +610,8 @@ export function showToast({ severity = &#39;success&#39;, text = &#39;&#39;, tit
 }
 
 export function confirmDialog({ key = &#39;site.remove.confirm&#39;, vars = {} } = {}) {
-  const msg = getMessage(key, vars);
+  const safeVars = cleanMessageVars(vars);
+  const msg = getMessage(key, safeVars);
   const opener = document.activeElement;
   const id = `sg-confirm-${Date.now()}`;
   const dialog = document.createElement(&#39;dialog&#39;);
@@ -528,12 +625,12 @@ export function confirmDialog({ key = &#39;site.remove.confirm&#39;, vars = {} }
   const h2 = document.createElement(&#39;h2&#39;);
   h2.className = &#39;sg-dialog__title&#39;;
   h2.id = `${id}-title`;
-  h2.innerHTML = formatMessageHtml(msg.raw.title, vars);
+  h2.innerHTML = formatMessageHtml(msg.raw.title, safeVars);
 
   const desc = document.createElement(&#39;p&#39;);
   desc.className = &#39;sg-dialog__desc&#39;;
   desc.id = `${id}-desc`;
-  desc.innerHTML = formatMessageHtml(msg.raw.text, vars);
+  desc.innerHTML = formatMessageHtml(msg.raw.text, safeVars);
 
   const actions = document.createElement(&#39;div&#39;);
   actions.className = &#39;sg-dialog__actions&#39;;
@@ -576,7 +673,7 @@ export function confirmDialog({ key = &#39;site.remove.confirm&#39;, vars = {} }
 
 function clearSingleField(input) {
   input.removeAttribute(&#39;aria-invalid&#39;);
-  input.classList.remove(&#39;sg-is-invalid&#39;);
+  input.classList.remove(&#39;sg-is-invalid&#39;, &#39;is-invalid&#39;);
   const id = input.dataset.sgErrorId;
   if (!id) return;
   document.getElementById(id)?.remove();
@@ -599,13 +696,13 @@ export function showFieldErrors(form, errors = {}) {
   clearFieldErrors(form);
   const shown = [];
 
-  for (const [name, spec] of Object.entries(errors)) {
+  for (const [name, spec] of Object.entries(errors || {})) {
     const escName = typeof CSS !== &#39;undefined&#39; &amp;&amp; CSS.escape ? CSS.escape(name) : name;
     const input = form.querySelector(`[name=&quot;${escName}&quot;]`) || form.querySelector(`#${escName}`);
     if (!input) continue;
 
     const rawKey = typeof spec === &#39;string&#39; ? spec : spec.key;
-    const vars = typeof spec === &#39;string&#39; ? {} : (spec.vars || {});
+    const vars = cleanMessageVars(typeof spec === &#39;string&#39; ? {} : (spec.vars || {}));
     const knownKey = MESSAGES_CATALOG.entries[rawKey] ? rawKey : &#39;form.field.invalid&#39;;
     const msg = getMessage(knownKey, vars);
 
@@ -623,7 +720,7 @@ export function showFieldErrors(form, errors = {}) {
 
     if (!isWarning) {
       input.setAttribute(&#39;aria-invalid&#39;, &#39;true&#39;);
-      input.classList.add(&#39;sg-is-invalid&#39;);
+      input.classList.add(&#39;sg-is-invalid&#39;, &#39;is-invalid&#39;);
     }
     input.dataset.sgErrorId = errId;
     input.setAttribute(&#39;aria-describedby&#39;, `${input.getAttribute(&#39;aria-describedby&#39;) || &#39;&#39;} ${errId}`.trim());
@@ -713,6 +810,7 @@ if (typeof document !== &#39;undefined&#39;) {
       get: getMessage,
       text: formatMessageText,
       render: renderMessageElement,
+      scanState: renderScanStateElement,
       confirm: confirmDialog,
       toast: showToast,
     };
@@ -801,6 +899,10 @@ if (typeof document !== &#39;undefined&#39;) {
 .sg-message__body {
   min-width: 0;
   flex: 1 1 auto;
+}
+
+.sg-message code {
+  color: inherit;
 }
 
 .sg-message__heading {

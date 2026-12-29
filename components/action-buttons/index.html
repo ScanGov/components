@@ -293,8 +293,9 @@ export function renderActionButtons({
     + `&lt;span class=&quot;sg-visually-hidden&quot; data-action-status role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/span&gt;`
     + `&lt;/sg-action-buttons&gt;`;
 }
-</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/action-buttons/client.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-action-buttons-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-action-buttons-1">// &lt;sg-action-buttons&gt; — Zero-dependency client behavior for Copy link, Copy
-// (Text / Markdown), Download (HTML / JSON / Markdown / Text / Word .docx), and Print.
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/action-buttons/client.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-action-buttons-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-action-buttons-1">// &lt;sg-action-buttons&gt; &amp; window.sgActions — Zero-dependency client behavior for
+// Copy link, Copy text, Email, Print, Copy (Text / Markdown), and Download
+// (HTML / JSON / Markdown / Text / Word .docx).
 // Words match _data/messages.json verbatim.
 
 const WORDS = {
@@ -317,7 +318,7 @@ function resolveMessage(key, vars = {}) {
   const text = entry[2].replace(/\{(\w+)\}/g, (m, name) =&gt; (
     vars &amp;&amp; vars[name] !== undefined &amp;&amp; vars[name] !== null ? String(vars[name]) : m
   ));
-  return { key, type: entry[0], severity: entry[1], text };
+  return { key, type: entry[0], severity: entry[1], title: &#39;&#39;, text };
 }
 
 function cleanText(node) {
@@ -352,6 +353,16 @@ function extractBlocks(root) {
           ordered: name === &#39;OL&#39;,
           items: [...child.children].map((li) =&gt; ({ text: cleanText(li), markdown: inlineMarkdown(li).trim() })),
         });
+      } else if (name === &#39;DL&#39;) {
+        const items = [];
+        for (const dt of child.querySelectorAll(&#39;dt&#39;)) {
+          const dd = dt.nextElementSibling;
+          items.push({
+            text: `${cleanText(dt)}: ${cleanText(dd)}`,
+            markdown: `**${cleanText(dt)}:** ${dd ? inlineMarkdown(dd).trim() : &#39;&#39;}`,
+          });
+        }
+        list.push({ type: &#39;list&#39;, ordered: false, items });
       } else if (name === &#39;HR&#39;) list.push({ type: &#39;rule&#39; });
       else if (name !== &#39;SCRIPT&#39; &amp;&amp; name !== &#39;STYLE&#39;) walk(child);
     }
@@ -498,10 +509,168 @@ const FORMATS = {
 
 const timers = new WeakMap();
 
+export function announceAction(text, localStatus = null) {
+  let status = localStatus || document.getElementById(&#39;action-status&#39;) || document.querySelector(&#39;[data-action-status]&#39;);
+  if (!status) {
+    status = document.createElement(&#39;span&#39;);
+    status.id = &#39;action-status&#39;;
+    status.className = &#39;sg-visually-hidden&#39;;
+    status.setAttribute(&#39;role&#39;, &#39;status&#39;);
+    status.setAttribute(&#39;aria-live&#39;, &#39;polite&#39;);
+    document.body.appendChild(status);
+  }
+  status.textContent = &#39;&#39;;
+  window.setTimeout(() =&gt; { status.textContent = text; }, 40);
+}
+
+export function setButtonState(control, state = &#39;default&#39;) {
+  if (!control) return;
+  const icons = [...control.querySelectorAll(&#39;svg, i&#39;)];
+  const showIdx = { default: 0, done: 1, busy: 2 }[state] || 0;
+  if (icons.length &gt;= 2) {
+    icons.forEach((icon, idx) =&gt; {
+      const hidden = idx !== showIdx;
+      icon.hidden = hidden;
+      icon.classList.toggle(&#39;d-none&#39;, hidden);
+    });
+  }
+  if (&#39;disabled&#39; in control) {
+    control.disabled = state === &#39;busy&#39;;
+  }
+}
+
+export function showActionToast(severity = &#39;success&#39;, text = &#39;&#39;, title = &#39;&#39;) {
+  if (typeof window !== &#39;undefined&#39; &amp;&amp; window.sgMessages?.toast) {
+    return window.sgMessages.toast({ severity, text, title });
+  }
+  const cleanSeverity = [&#39;danger&#39;, &#39;warning&#39;, &#39;info&#39;, &#39;success&#39;].includes(severity) ? severity : &#39;success&#39;;
+  const problem = cleanSeverity === &#39;danger&#39; || cleanSeverity === &#39;warning&#39;;
+  let holder = document.getElementById(&#39;sg-toast-region&#39;);
+  if (!holder) {
+    holder = document.createElement(&#39;div&#39;);
+    holder.id = &#39;sg-toast-region&#39;;
+    holder.className = &#39;sg-toast-region&#39;;
+    document.body.appendChild(holder);
+  }
+  for (const old of holder.querySelectorAll(&#39;.sg-toast&#39;)) {
+    if (old.dataset.text === text) old.remove();
+  }
+  const item = document.createElement(&#39;div&#39;);
+  item.className = `sg-toast sg-toast--${cleanSeverity}`;
+  item.dataset.text = text;
+  item.setAttribute(&#39;role&#39;, problem ? &#39;alert&#39; : &#39;status&#39;);
+  const body = document.createElement(&#39;div&#39;);
+  body.className = &#39;sg-toast__body&#39;;
+  if (title) {
+    const h = document.createElement(&#39;strong&#39;);
+    h.className = &#39;sg-toast__title&#39;;
+    h.textContent = title;
+    body.appendChild(h);
+  }
+  const line = document.createElement(&#39;div&#39;);
+  line.textContent = text;
+  body.appendChild(line);
+  const close = document.createElement(&#39;button&#39;);
+  close.type = &#39;button&#39;;
+  close.className = &#39;sg-toast__close&#39;;
+  close.setAttribute(&#39;aria-label&#39;, &#39;Close notification&#39;);
+  close.textContent = &#39;×&#39;;
+  close.addEventListener(&#39;click&#39;, () =&gt; item.remove());
+  item.append(body, close);
+  holder.appendChild(item);
+  return item;
+}
+
+export function succeedAction(control, text, localStatus = null) {
+  announceAction(text, localStatus);
+  if (!control) return;
+  setButtonState(control, &#39;done&#39;);
+  window.clearTimeout(timers.get(control));
+  timers.set(control, window.setTimeout(() =&gt; setButtonState(control, &#39;default&#39;), 2000));
+}
+
+export function sayAction(key, vars = {}, control = null, localStatus = null) {
+  const msg = resolveMessage(key, vars || {});
+  if (msg.type === &#39;instant&#39;) {
+    succeedAction(control, msg.text, localStatus);
+  } else if (msg.type === &#39;toast&#39;) {
+    showActionToast(msg.severity, msg.text, msg.title);
+  } else {
+    announceAction(msg.text, localStatus);
+  }
+}
+
+function ownerControl(btn) {
+  const details = btn.closest(&#39;details&#39;);
+  if (details) return details.querySelector(&#39;summary&#39;) || btn;
+  const dropdown = btn.closest(&#39;.dropdown&#39;);
+  if (dropdown) return dropdown.querySelector(&#39;[data-bs-toggle=&quot;dropdown&quot;]&#39;) || btn;
+  return btn;
+}
+
+async function handleActionClick(btn, localStatus = null) {
+  const owner = ownerControl(btn);
+  const bar = btn.closest(&#39;[data-actions]&#39;);
+  const targetSel = bar?.dataset?.content;
+  const targetNode = targetSel ? document.querySelector(targetSel) : null;
+  const filename = bar?.dataset?.filename || &#39;document&#39;;
+  const menu = btn.closest(&#39;details&#39;);
+
+  if (btn.dataset.action === &#39;copy-link&#39;) {
+    try {
+      const rawVal = btn.dataset.copyValue;
+      const url = rawVal ? (rawVal.startsWith(&#39;/&#39;) ? `${location.origin}${rawVal}` : rawVal) : location.href;
+      await navigator.clipboard.writeText(url);
+      sayAction(&#39;copy.link.done&#39;, {}, owner, localStatus);
+    } catch {
+      sayAction(&#39;copy.link.failed&#39;, {}, owner, localStatus);
+    }
+  } else if (btn.dataset.action === &#39;copy-text&#39;) {
+    const src = document.querySelector(btn.dataset.copyTarget || &#39;&#39;);
+    try {
+      if (!src) throw new Error(&#39;missing copy target&#39;);
+      await navigator.clipboard.writeText(src.textContent);
+      sayAction(&#39;copy.text.done&#39;, {}, btn, localStatus);
+    } catch {
+      sayAction(&#39;copy.text.failed&#39;, {}, btn, localStatus);
+    }
+  } else if (btn.dataset.action === &#39;email&#39;) {
+    location.href = `mailto:?subject=${encodeURIComponent(document.title)}&amp;body=${encodeURIComponent(location.href)}`;
+  } else if (btn.dataset.action === &#39;print&#39;) {
+    window.print();
+  } else if (btn.dataset.copy) {
+    const fmt = FORMATS[btn.dataset.copy];
+    if (menu) menu.open = false;
+    try {
+      if (!fmt || !targetNode) throw new Error(&#39;missing source&#39;);
+      await navigator.clipboard.writeText((fmt.build || fmt)(targetNode));
+      sayAction(&#39;copy.format.done&#39;, { format: fmt.label }, owner, localStatus);
+    } catch {
+      sayAction(&#39;copy.format.failed&#39;, { format: (fmt?.label || &#39;text&#39;).toLowerCase() }, owner, localStatus);
+    }
+  } else if (btn.dataset.download) {
+    const fmt = FORMATS[btn.dataset.download];
+    if (menu) menu.open = false;
+    try {
+      if (!fmt || !targetNode) throw new Error(&#39;missing source&#39;);
+      const built = (fmt.build || fmt)(targetNode);
+      const blob = built instanceof Blob ? built : new Blob([built], { type: `${fmt.mime || fmt.type};charset=utf-8` });
+      const ext = fmt.ext || fmt.extension || &#39;txt&#39;;
+      const a = document.createElement(&#39;a&#39;);
+      a.href = URL.createObjectURL(blob);
+      a.download = `${filename}-${new Date().toISOString().slice(0, 10)}.${ext}`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      sayAction(&#39;download.file.done&#39;, { file: a.download }, owner, localStatus);
+    } catch {
+      sayAction(&#39;download.file.failed&#39;, {}, owner, localStatus);
+    }
+  }
+}
+
 export class SgActionButtonsElement extends HTMLElement {
   connectedCallback() {
     this.status = this.querySelector(&#39;[data-action-status]&#39;);
-    this.addEventListener(&#39;click&#39;, this);
     this.addEventListener(&#39;keydown&#39;, this);
     document.addEventListener(&#39;click&#39;, this);
   }
@@ -510,53 +679,11 @@ export class SgActionButtonsElement extends HTMLElement {
     document.removeEventListener(&#39;click&#39;, this);
   }
 
-  announce(text) {
-    if (!this.status) return;
-    this.status.textContent = &#39;&#39;;
-    window.setTimeout(() =&gt; { this.status.textContent = text; }, 40);
-  }
-
-  flashDone(control, text) {
-    this.announce(text);
-    if (!control) return;
-    const svgs = control.querySelectorAll(&#39;svg&#39;);
-    if (svgs.length &gt;= 2) {
-      svgs[0].hidden = true;
-      svgs[1].hidden = false;
-      window.clearTimeout(timers.get(control));
-      timers.set(control, window.setTimeout(() =&gt; {
-        svgs[0].hidden = false;
-        svgs[1].hidden = true;
-      }, 2000));
-    }
-  }
-
-  notify(key, vars, control) {
-    const msg = resolveMessage(key, vars);
-    if (msg.type === &#39;instant&#39;) {
-      this.flashDone(control, msg.text);
-    } else if (typeof window !== &#39;undefined&#39; &amp;&amp; window.sgMessages?.toast) {
-      window.sgMessages.toast({ severity: msg.severity, text: msg.text });
-    } else {
-      this.announce(msg.text);
-    }
-  }
-
-  targetNode() {
-    const bar = this.querySelector(&#39;[data-actions]&#39;);
-    const sel = bar?.dataset?.content;
-    return sel ? document.querySelector(sel) : null;
-  }
-
-  filename() {
-    return this.querySelector(&#39;[data-actions]&#39;)?.dataset?.filename || &#39;document&#39;;
-  }
-
   closeMenus() {
     this.querySelectorAll(&#39;details[open]&#39;).forEach((d) =&gt; { d.open = false; });
   }
 
-  async handleEvent(event) {
+  handleEvent(event) {
     if (event.type === &#39;keydown&#39; &amp;&amp; event.key === &#39;Escape&#39;) {
       const open = event.target.closest(&#39;details[open]&#39;);
       if (open &amp;&amp; this.contains(open)) {
@@ -565,62 +692,38 @@ export class SgActionButtonsElement extends HTMLElement {
       }
       return;
     }
-
-    if (event.type === &#39;click&#39;) {
-      if (!this.contains(event.target)) {
-        this.closeMenus();
-        return;
-      }
-      const btn = event.target.closest(&#39;[data-action], [data-copy], [data-download]&#39;);
-      if (!btn) return;
-
-      const menu = btn.closest(&#39;details&#39;);
-      const owner = menu ? menu.querySelector(&#39;summary&#39;) : btn;
-
-      if (btn.dataset.action === &#39;copy-link&#39;) {
-        try {
-          await navigator.clipboard.writeText(location.href);
-          this.notify(&#39;copy.link.done&#39;, {}, owner);
-        } catch {
-          this.notify(&#39;copy.link.failed&#39;, {}, owner);
-        }
-      } else if (btn.dataset.action === &#39;print&#39;) {
-        window.print();
-      } else if (btn.dataset.copy) {
-        const fmt = FORMATS[btn.dataset.copy];
-        const node = this.targetNode();
-        if (menu) menu.open = false;
-        try {
-          if (!fmt || !node) throw new Error(&#39;missing source&#39;);
-          await navigator.clipboard.writeText(fmt.build(node));
-          this.notify(&#39;copy.format.done&#39;, { format: fmt.label }, owner);
-        } catch {
-          this.notify(&#39;copy.format.failed&#39;, { format: (fmt?.label || &#39;text&#39;).toLowerCase() }, owner);
-        }
-      } else if (btn.dataset.download) {
-        const fmt = FORMATS[btn.dataset.download];
-        const node = this.targetNode();
-        if (menu) menu.open = false;
-        try {
-          if (!fmt || !node) throw new Error(&#39;missing source&#39;);
-          const built = fmt.build(node);
-          const blob = built instanceof Blob ? built : new Blob([built], { type: `${fmt.mime};charset=utf-8` });
-          const a = document.createElement(&#39;a&#39;);
-          a.href = URL.createObjectURL(blob);
-          a.download = `${this.filename()}-${new Date().toISOString().slice(0, 10)}.${fmt.ext}`;
-          a.click();
-          URL.revokeObjectURL(a.href);
-          this.notify(&#39;download.file.done&#39;, { file: a.download }, owner);
-        } catch {
-          this.notify(&#39;download.file.failed&#39;, {}, owner);
-        }
-      }
+    if (event.type === &#39;click&#39; &amp;&amp; !this.contains(event.target)) {
+      this.closeMenus();
     }
   }
 }
 
 if (typeof customElements !== &#39;undefined&#39; &amp;&amp; !customElements.get(&#39;sg-action-buttons&#39;)) {
   customElements.define(&#39;sg-action-buttons&#39;, SgActionButtonsElement);
+}
+
+if (typeof document !== &#39;undefined&#39; &amp;&amp; !document.__sgActionsDelegated) {
+  document.__sgActionsDelegated = true;
+  document.addEventListener(&#39;click&#39;, (event) =&gt; {
+    const btn = event.target.closest?.(&#39;[data-action], [data-copy], [data-download]&#39;);
+    if (!btn) return;
+    const host = btn.closest(&#39;sg-action-buttons&#39;);
+    handleActionClick(btn, host?.status || null);
+  });
+
+  if (typeof window !== &#39;undefined&#39;) {
+    window.sgActions ??= {
+      register(name, definition) {
+        FORMATS[name] = definition;
+      },
+      say: (key, vars, button) =&gt; sayAction(key, vars, button),
+      succeed: (button, text) =&gt; succeedAction(button, text),
+      fail: (text) =&gt; showActionToast(&#39;danger&#39;, text),
+      toast: showActionToast,
+      setState: setButtonState,
+      announce: (text) =&gt; announceAction(text),
+    };
+  }
 }
 </code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/action-buttons/action-buttons.css (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-action-buttons-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-action-buttons-2">/* @scangov/action-buttons — Quiet secondary action toolbar with zero-JS &lt;details&gt; menus */
 

@@ -31,13 +31,33 @@
   color: var(--sg-text-muted);
 }
 
-.sg-breadcrumb__link {
+.sg-breadcrumb__link,
+.sg-breadcrumb__item a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
   color: var(--sg-link);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
-.sg-breadcrumb__link:hover {
+.sg-breadcrumb__link:hover,
+.sg-breadcrumb__item a:hover {
   text-decoration: underline;
+}
+
+.sg-breadcrumb__item a.bc-domain,
+.sg-breadcrumb__item a.bc-domain:visited {
+  color: var(--sg-text);
+}
+
+.sg-breadcrumb__item a.bc-domain:hover {
+  color: var(--sg-link);
+}
+
+.sg-breadcrumb__item .bc-domain-name {
+  font-weight: 700;
 }
 
 .sg-breadcrumb__current {

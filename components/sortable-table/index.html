@@ -319,84 +319,161 @@ export function renderSortableTable({
     + `&lt;/sg-sortable-table&gt;`;
 }
 </code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/sortable-table/client.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-sortable-table-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-sortable-table-1">// &lt;sg-sortable-table&gt; — Zero-dependency accessible column sorting.
-// Upgrades `th[data-sort-col]` headers into keyboard `&lt;button&gt;` controls,
-// updates `aria-sort=&quot;ascending&quot; | &quot;descending&quot; | &quot;none&quot;`, respects `data-sort`
-// (such as zero-padded WCAG criterion keys), and announces sort changes politely.
+// Upgrades `th[data-sort-col]` headers OR `&lt;table data-sortable&gt;` headers into
+// keyboard `&lt;button&gt;` controls, updates `aria-sort=&quot;ascending&quot; | &quot;descending&quot; | &quot;none&quot;`,
+// respects cell `data-sort` (such as signed numbers and zero-padded WCAG keys),
+// and announces sort changes politely.
 
 const SORT_SVG = `&lt;svg class=&quot;sg-sort-icon&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.75&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;m5 6 3-3 3 3&quot;/&gt;&lt;path d=&quot;m5 10 3 3 3-3&quot;/&gt;&lt;/svg&gt;`;
 
-function cellValue(cell, isNumber) {
-  if (!cell) return isNumber ? -Infinity : &#39;&#39;;
+function parseSignedNumber(raw) {
+  const trimmed = String(raw ?? &#39;&#39;).trim().replace(/[,%$\s]/g, &#39;&#39;);
+  if (!trimmed || !/^-?\d+(\.\d+)?$/.test(trimmed)) return null;
+  const num = Number(trimmed);
+  return Number.isFinite(num) ? num : null;
+}
+
+function cellRawValue(cell) {
+  if (!cell) return &#39;&#39;;
   const raw = cell.hasAttribute(&#39;data-sort&#39;)
     ? cell.getAttribute(&#39;data-sort&#39;)
     : cell.textContent;
-  const clean = String(raw ?? &#39;&#39;).trim();
-  if (isNumber) {
-    const num = Number(clean.replace(/[,%$\s]/g, &#39;&#39;));
-    return Number.isFinite(num) ? num : -Infinity;
-  }
-  return clean;
+  return String(raw ?? &#39;&#39;).trim();
 }
 
-export class SgSortableTableElement extends HTMLElement {
-  connectedCallback() {
-    this.table = this.querySelector(&#39;table&#39;);
-    this.status = this.querySelector(&#39;[data-sort-status]&#39;);
-    if (!this.table) return;
+export function enhanceSortableTable(table, statusEl = null, hostEl = null) {
+  if (!table || table.__sgSortableEnhanced) return;
+  table.__sgSortableEnhanced = true;
 
-    const headers = [...this.table.querySelectorAll(&#39;thead th[data-sort-col]&#39;)];
-    headers.forEach((th, index) =&gt; {
-      if (th.querySelector(&#39;.sg-sort-btn&#39;)) return;
-      if (!th.hasAttribute(&#39;aria-sort&#39;)) th.setAttribute(&#39;aria-sort&#39;, &#39;none&#39;);
-      const label = th.textContent.trim();
-      const btn = document.createElement(&#39;button&#39;);
-      btn.type = &#39;button&#39;;
-      btn.className = &#39;sg-sort-btn&#39;;
-      btn.innerHTML = `&lt;span&gt;${label.replace(/&amp;/g, &#39;&amp;amp;&#39;).replace(/&lt;/g, &#39;&amp;lt;&#39;)}&lt;/span&gt;${SORT_SVG}`;
-      btn.addEventListener(&#39;click&#39;, () =&gt; this.sortByColumn(th, index, label));
-      th.textContent = &#39;&#39;;
-      th.appendChild(btn);
-    });
-  }
+  const explicitHeaders = [...table.querySelectorAll(&#39;thead th[data-sort-col]&#39;)];
+  const allHeaders = [...table.querySelectorAll(&#39;thead th&#39;)];
+  const sortableHeaders = explicitHeaders.length
+    ? explicitHeaders
+    : (table.hasAttribute(&#39;data-sortable&#39;)
+        ? allHeaders.filter((th) =&gt; th.getAttribute(&#39;data-sort-method&#39;) !== &#39;none&#39; &amp;&amp; !th.hasAttribute(&#39;data-no-sort&#39;))
+        : []);
 
-  sortByColumn(activeTh, colIndex, label) {
-    const tbody = this.table?.tBodies?.[0];
+  if (!sortableHeaders.length) return;
+
+  const sortByColumn = (activeTh, colIndex, label, forcedDir = &#39;&#39;) =&gt; {
+    const tbody = table.tBodies?.[0];
     if (!tbody) return;
 
     const current = activeTh.getAttribute(&#39;aria-sort&#39;);
-    const isNumber = activeTh.getAttribute(&#39;data-sort-type&#39;) === &#39;number&#39;;
-    const nextDir = current === &#39;ascending&#39;
-      ? &#39;descending&#39;
-      : current === &#39;descending&#39;
-        ? &#39;ascending&#39;
-        : (isNumber ? &#39;descending&#39; : &#39;ascending&#39;);
+    const isNumber = activeTh.getAttribute(&#39;data-sort-type&#39;) === &#39;number&#39;
+      || activeTh.getAttribute(&#39;data-sort-method&#39;) === &#39;number&#39;;
+    const defaultReverse = activeTh.hasAttribute(&#39;data-sort-reverse&#39;);
 
-    for (const th of this.table.querySelectorAll(&#39;thead th[data-sort-col]&#39;)) {
+    const nextDir = forcedDir || (
+      current === &#39;ascending&#39;
+        ? &#39;descending&#39;
+        : current === &#39;descending&#39;
+          ? &#39;ascending&#39;
+          : ((isNumber || defaultReverse) ? &#39;descending&#39; : &#39;ascending&#39;)
+    );
+
+    for (const th of sortableHeaders) {
       th.setAttribute(&#39;aria-sort&#39;, th === activeTh ? nextDir : &#39;none&#39;);
     }
 
     const rows = [...tbody.rows];
     const dirFactor = nextDir === &#39;ascending&#39; ? 1 : -1;
     rows.sort((a, b) =&gt; {
-      const av = cellValue(a.cells[colIndex], isNumber);
-      const bv = cellValue(b.cells[colIndex], isNumber);
-      if (isNumber) return (av - bv) * dirFactor;
-      return String(av).localeCompare(String(bv), undefined, { numeric: true, sensitivity: &#39;base&#39; }) * dirFactor;
+      const aRaw = cellRawValue(a.cells[colIndex]);
+      const bRaw = cellRawValue(b.cells[colIndex]);
+      const aNum = parseSignedNumber(aRaw);
+      const bNum = parseSignedNumber(bRaw);
+      if (isNumber || (aNum !== null &amp;&amp; bNum !== null)) {
+        const av = aNum ?? -Infinity;
+        const bv = bNum ?? -Infinity;
+        return (av - bv) * dirFactor;
+      }
+      return aRaw.localeCompare(bRaw, undefined, { numeric: true, sensitivity: &#39;base&#39; }) * dirFactor;
     });
 
     tbody.append(...rows);
-    if (this.status) {
-      this.status.textContent = `Sorted by ${label}, ${nextDir}.`;
+    if (statusEl) {
+      statusEl.textContent = `Sorted by ${label}, ${nextDir}.`;
     }
-    this.dispatchEvent(new CustomEvent(&#39;sg-sort&#39;, {
+    (hostEl || table).dispatchEvent(new CustomEvent(&#39;sg-sort&#39;, {
       bubbles: true,
-      detail: { column: activeTh.getAttribute(&#39;data-sort-col&#39;), direction: nextDir, label },
+      detail: { column: activeTh.getAttribute(&#39;data-sort-col&#39;) || label, direction: nextDir, label },
     }));
+  };
+
+  let defaultSortTarget = null;
+  allHeaders.forEach((th, colIndex) =&gt; {
+    if (!sortableHeaders.includes(th)) return;
+    if (th.querySelector(&#39;.sg-sort-btn&#39;)) return;
+
+    // Remove legacy font-icon placeholders (&lt;i class=&quot;fa-solid fa-sort&quot;&gt;) before wrapping
+    th.querySelectorAll(&#39;i.fa-sort, svg.fa-sort&#39;).forEach((icon) =&gt; icon.remove());
+
+    if (!th.hasAttribute(&#39;aria-sort&#39;)) th.setAttribute(&#39;aria-sort&#39;, &#39;none&#39;);
+    const label = th.textContent.replace(/\s+/g, &#39; &#39;).trim();
+    const btn = document.createElement(&#39;button&#39;);
+    btn.type = &#39;button&#39;;
+    btn.className = &#39;sg-sort-btn&#39;;
+    btn.innerHTML = `&lt;span&gt;${label.replace(/&amp;/g, &#39;&amp;amp;&#39;).replace(/&lt;/g, &#39;&amp;lt;&#39;)}&lt;/span&gt;${SORT_SVG}`;
+    btn.addEventListener(&#39;click&#39;, () =&gt; sortByColumn(th, colIndex, label));
+    th.textContent = &#39;&#39;;
+    th.appendChild(btn);
+
+    if (th.hasAttribute(&#39;data-sort-default&#39;) &amp;&amp; !defaultSortTarget) {
+      defaultSortTarget = {
+        th,
+        colIndex,
+        label,
+        dir: th.hasAttribute(&#39;data-sort-reverse&#39;) ? &#39;descending&#39; : &#39;ascending&#39;,
+      };
+    }
+  });
+
+  if (defaultSortTarget) {
+    sortByColumn(defaultSortTarget.th, defaultSortTarget.colIndex, defaultSortTarget.label, defaultSortTarget.dir);
   }
+}
+
+export class SgSortableTableElement extends HTMLElement {
+  connectedCallback() {
+    this.table = this.querySelector(&#39;table&#39;);
+    this.status = this.querySelector(&#39;[data-sort-status]&#39;);
+    if (!this.status) {
+      this.status = document.createElement(&#39;p&#39;);
+      this.status.className = &#39;sg-visually-hidden&#39;;
+      this.status.setAttribute(&#39;data-sort-status&#39;, &#39;&#39;);
+      this.status.setAttribute(&#39;role&#39;, &#39;status&#39;);
+      this.status.setAttribute(&#39;aria-live&#39;, &#39;polite&#39;);
+      this.appendChild(this.status);
+    }
+    if (this.table) {
+      enhanceSortableTable(this.table, this.status, this);
+    }
+  }
+}
+
+function initStandaloneSortableTables(root = document) {
+  if (!root?.querySelectorAll) return;
+  root.querySelectorAll(&#39;table[data-sortable]&#39;).forEach((table) =&gt; {
+    if (!table.closest(&#39;sg-sortable-table&#39;)) {
+      enhanceSortableTable(table);
+    }
+  });
 }
 
 if (typeof customElements !== &#39;undefined&#39; &amp;&amp; !customElements.get(&#39;sg-sortable-table&#39;)) {
   customElements.define(&#39;sg-sortable-table&#39;, SgSortableTableElement);
+}
+
+if (typeof document !== &#39;undefined&#39;) {
+  if (document.readyState === &#39;loading&#39;) {
+    document.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; initStandaloneSortableTables(document));
+  } else {
+    initStandaloneSortableTables(document);
+  }
+  if (typeof window !== &#39;undefined&#39;) {
+    window.sgEnhanceSortableTable = enhanceSortableTable;
+  }
 }
 </code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/sortable-table/sortable-table.css (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-sortable-table-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-sortable-table-2">/* @scangov/sortable-table — Airy horizontal-rule ScanGov data tables and accessible sort headers */
 
@@ -468,15 +545,19 @@ sg-sortable-table,
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  width: 100%;
+  min-height: 2.75rem;
   padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
+  text-align: inherit;
   cursor: pointer;
 }
 
-.sg-table .sg-table-num .sg-sort-btn {
+.sg-table .sg-table-num .sg-sort-btn,
+.text-end .sg-sort-btn {
   justify-content: flex-end;
   width: 100%;
 }

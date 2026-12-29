@@ -24,9 +24,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.35rem;
-  min-height: 2.25rem;
-  padding: 0.35rem 0.7rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
   border-radius: var(--sg-radius);
   border: 1px solid var(--sg-border-strong);
   background: var(--sg-bg);
@@ -95,8 +95,8 @@ button.sg-page-link {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 2.2rem;
-  padding: 0.35rem 0.85rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.85rem;
   border-radius: var(--sg-radius);
   border: 1px solid var(--sg-border-strong);
   background: var(--sg-bg);

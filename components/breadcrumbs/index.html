@@ -197,7 +197,7 @@ import { renderBreadcrumb } from &#39;@scangov/breadcrumbs&#39;;
 export function Breadcrumbs({ items }) {
   return &lt;div dangerouslySetInnerHTML={{ __html: renderBreadcrumb(items) }} /&gt;;
 }</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/breadcrumbs/index.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-breadcrumbs-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-breadcrumbs-0">// Zero-JS breadcrumb renderers for @scangov/breadcrumbs:
-// - renderBreadcrumb(items): standard hierarchical breadcrumb trail
+// - renderBreadcrumb(items, options): standard or profile hierarchical breadcrumb trail
 // - renderProfileBreadcrumb(opts): ScanGov organization / scanned domain breadcrumb
 
 function esc(value) {
@@ -220,24 +220,37 @@ function slugify(value) {
 const POINTER_SVG = `&lt;svg class=&quot;sg-breadcrumb__icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;m13 6 6 6-6 6&quot;/&gt;&lt;/svg&gt;`;
 
 /**
- * Render a standard hierarchical breadcrumb trail (replaces breadcrumb-default.html).
+ * Render a hierarchical breadcrumb trail (replaces breadcrumb-default.html &amp; app breadcrumb bars).
  *
- * @param {Array&lt;{label: string, href?: string, current?: boolean}&gt;} items
+ * @param {Array&lt;{label?: string, href?: string, html?: string, current?: boolean}&gt;} items
  * @param {object} [options]
  * @param {string} [options.ariaLabel=&quot;Breadcrumb&quot;]
+ * @param {&#39;default&#39;|&#39;profile&#39;} [options.variant=&quot;default&quot;]
+ * @param {boolean} [options.showPointer=false]
  */
-export function renderBreadcrumb(items = [], { ariaLabel = &#39;Breadcrumb&#39; } = {}) {
+export function renderBreadcrumb(items = [], {
+  ariaLabel = &#39;Breadcrumb&#39;,
+  variant = &#39;default&#39;,
+  showPointer = false,
+} = {}) {
   if (!items.length) return &#39;&#39;;
+  const isProfile = variant === &#39;profile&#39;;
   const listHtml = items.map((item, idx) =&gt; {
-    const isCurrent = item.current ?? idx === items.length - 1;
-    const content = item.href &amp;&amp; !isCurrent
-      ? `&lt;a class=&quot;sg-breadcrumb__link&quot; href=&quot;${esc(item.href)}&quot;&gt;${esc(item.label)}&lt;/a&gt;`
-      : `&lt;span class=&quot;sg-breadcrumb__current&quot;&gt;${esc(item.label)}&lt;/span&gt;`;
-    return `&lt;li class=&quot;sg-breadcrumb__item&quot;${isCurrent ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${content}&lt;/li&gt;`;
+    const isCurrent = item.current ?? (!item.html &amp;&amp; !item.href &amp;&amp; idx === items.length - 1);
+    const lead = showPointer &amp;&amp; idx === 0 ? POINTER_SVG : &#39;&#39;;
+    let content;
+    if (item.html) {
+      content = item.html;
+    } else if (item.href &amp;&amp; !isCurrent) {
+      content = `&lt;a class=&quot;sg-breadcrumb__link&quot; href=&quot;${esc(item.href)}&quot;&gt;${esc(item.label)}&lt;/a&gt;`;
+    } else {
+      content = `&lt;span class=&quot;sg-breadcrumb__current&quot;&gt;${esc(item.label)}&lt;/span&gt;`;
+    }
+    return `&lt;li class=&quot;sg-breadcrumb__item&quot;${isCurrent ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${lead}${content}&lt;/li&gt;`;
   }).join(&#39;&#39;);
 
-  return `&lt;nav class=&quot;sg-breadcrumb-nav&quot; aria-label=&quot;${esc(ariaLabel)}&quot;&gt;`
-    + `&lt;ol class=&quot;sg-breadcrumb&quot;&gt;${listHtml}&lt;/ol&gt;`
+  return `&lt;nav class=&quot;sg-breadcrumb-nav${isProfile ? &#39; sg-breadcrumb-nav--profile&#39; : &#39;&#39;}&quot; aria-label=&quot;${esc(ariaLabel)}&quot;&gt;`
+    + `&lt;ol class=&quot;sg-breadcrumb${isProfile ? &#39; sg-breadcrumb--profile&#39; : &#39;&#39;}&quot;&gt;${listHtml}&lt;/ol&gt;`
     + `&lt;/nav&gt;`;
 }
 
@@ -303,13 +316,33 @@ export function renderProfileBreadcrumb({
   color: var(--sg-text-muted);
 }
 
-.sg-breadcrumb__link {
+.sg-breadcrumb__link,
+.sg-breadcrumb__item a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
   color: var(--sg-link);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
-.sg-breadcrumb__link:hover {
+.sg-breadcrumb__link:hover,
+.sg-breadcrumb__item a:hover {
   text-decoration: underline;
+}
+
+.sg-breadcrumb__item a.bc-domain,
+.sg-breadcrumb__item a.bc-domain:visited {
+  color: var(--sg-text);
+}
+
+.sg-breadcrumb__item a.bc-domain:hover {
+  color: var(--sg-link);
+}
+
+.sg-breadcrumb__item .bc-domain-name {
+  font-weight: 700;
 }
 
 .sg-breadcrumb__current {

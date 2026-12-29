@@ -244,7 +244,16 @@ export function GradeCard({ label, value, status = &#39;&#39;, footer = &#39;&#3
 
 const INFO_SVG = &#39;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm0 3.75a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Zm1.25 9.25h-2.5v-1.5h.5v-3h-.5V8.5h2v4.5h.5v1.5Z&quot;/&gt;&lt;/svg&gt;&#39;;
 
-const VALID_STATUS = new Set([&#39;success&#39;, &#39;warning&#39;, &#39;danger&#39;, &#39;inaccessible&#39;]);
+const STATUS_MAP = {
+  success: &#39;success&#39;,
+  warning: &#39;warning&#39;,
+  danger: &#39;danger&#39;,
+  inaccessible: &#39;inaccessible&#39;,
+  secondary: &#39;inaccessible&#39;,
+  info: &#39;info&#39;,
+  &#39;danger-subtle&#39;: &#39;danger-subtle&#39;,
+  &#39;warning-subtle&#39;: &#39;warning-subtle&#39;,
+};
 
 function esc(value) {
   return String(value ?? &#39;&#39;)
@@ -259,52 +268,115 @@ function esc(value) {
  * Render a pre-rendered ScanGov grade or stat card.
  *
  * @param {object} props
- * @param {string} props.label - Header text, such as &quot;Overall&quot; or &quot;Scanned&quot;
- * @param {string|number} props.value - Letter grade (&quot;A&quot;) or stat (&quot;4,105&quot;)
- * @param {&#39;success&#39;|&#39;warning&#39;|&#39;danger&#39;|&#39;inaccessible&#39;|&#39;&#39;} [props.status] - Status palette
+ * @param {string} [props.label] - Header text, such as &quot;Overall&quot; or &quot;Scanned&quot;
+ * @param {string|number} [props.value] - Letter grade (&quot;A&quot;) or stat (&quot;4,105&quot;)
+ * @param {string} [props.valueHtml] - Trusted pre-escaped HTML for the card value
+ * @param {string} [props.valueId] - Optional id on the .sg-grade-card__value element
+ * @param {string} [props.valueClass] - Additional class on .sg-grade-card__value
+ * @param {&#39;success&#39;|&#39;warning&#39;|&#39;danger&#39;|&#39;inaccessible&#39;|&#39;secondary&#39;|&#39;info&#39;|&#39;danger-subtle&#39;|&#39;warning-subtle&#39;|&#39;&#39;} [props.status]
  * @param {&#39;default&#39;|&#39;sm&#39;} [props.size=&#39;default&#39;] - Card size
  * @param {string} [props.footer] - Short 2 to 4 word explanation, no period
+ * @param {string} [props.footerHtml] - Trusted pre-escaped HTML for the card footer
+ * @param {boolean} [props.footerAriaHidden] - Hide decorative spacer footer from AT
  * @param {string} [props.href] - Destination link for the card
  * @param {string} [props.infoHref] - Optional standards info link in the header
  * @param {string} [props.infoLabel] - Accessible name for the info link
+ * @param {string} [props.infoHtml] - Optional custom info control HTML (e.g. tooltip link)
+ * @param {string} [props.id] - Optional id on the outer .sg-grade-card
+ * @param {string} [props.className] - Extra classes on the outer .sg-grade-card
+ * @param {string|number} [props.score] - Optional numeric score attribute
+ * @param {string} [props.bodyAriaLabel] - Optional explicit aria-label on body link
  */
 export function renderGradeCard(props = {}) {
   const {
     label = &#39;&#39;,
     value = &#39;&#39;,
+    valueHtml = &#39;&#39;,
+    valueId = &#39;&#39;,
+    valueClass = &#39;&#39;,
     status = &#39;&#39;,
     size = &#39;default&#39;,
     footer = &#39;&#39;,
+    footerHtml = &#39;&#39;,
+    footerAriaHidden = false,
     href = &#39;&#39;,
     infoHref = &#39;&#39;,
     infoLabel = label ? `More about ${label}` : &#39;More information&#39;,
+    infoHtml = &#39;&#39;,
+    id = &#39;&#39;,
+    className = &#39;&#39;,
+    score,
+    bodyAriaLabel = &#39;&#39;,
   } = props;
 
   const classes = [&#39;sg-grade-card&#39;];
   if (size === &#39;sm&#39;) classes.push(&#39;sg-grade-card--sm&#39;);
-  if (VALID_STATUS.has(status)) classes.push(`sg-grade-card--${status}`);
+  const mappedStatus = STATUS_MAP[status];
+  if (mappedStatus) classes.push(`sg-grade-card--${mappedStatus}`);
   if (href) classes.push(&#39;sg-grade-card--interactive&#39;);
+  if (className) classes.push(className);
 
-  const footerHtml = footer ? `&lt;div class=&quot;sg-grade-card__footer&quot;&gt;${esc(footer)}&lt;/div&gt;` : &#39;&#39;;
+  const outerAttrs = [
+    `class=&quot;${esc(classes.join(&#39; &#39;))}&quot;`,
+    id ? `id=&quot;${esc(id)}&quot;` : &#39;&#39;,
+    score !== undefined &amp;&amp; score !== null ? `score=&quot;${esc(score)}&quot;` : &#39;&#39;,
+  ].filter(Boolean).join(&#39; &#39;);
 
-  // Simple whole-card link when there is no secondary info link inside the header.
-  if (href &amp;&amp; !infoHref) {
-    return `&lt;a href=&quot;${esc(href)}&quot; class=&quot;${classes.join(&#39; &#39;)}&quot;&gt;`
+  const valClasses = [&#39;sg-grade-card__value&#39;, valueClass].filter(Boolean).join(&#39; &#39;);
+  const valIdAttr = valueId ? ` id=&quot;${esc(valueId)}&quot;` : &#39;&#39;;
+  const innerValue = valueHtml || esc(value);
+  const valueNode = `&lt;div class=&quot;${esc(valClasses)}&quot;${valIdAttr}&gt;${innerValue}&lt;/div&gt;`;
+
+  const resolvedFooterInner = footerHtml || (footer ? esc(footer) : &#39;&#39;);
+  const footerNode = resolvedFooterInner
+    ? `&lt;div class=&quot;sg-grade-card__footer&quot;${footerAriaHidden ? &#39; aria-hidden=&quot;true&quot;&#39; : &#39;&#39;}&gt;${resolvedFooterInner}&lt;/div&gt;`
+    : &#39;&#39;;
+
+  const resolvedInfoHtml = infoHtml || (infoHref
+    ? `&lt;a href=&quot;${esc(infoHref)}&quot; class=&quot;sg-grade-card__info&quot; aria-label=&quot;${esc(infoLabel)}&quot;&gt;${INFO_SVG}&lt;/a&gt;`
+    : &#39;&#39;);
+
+  const footerHasLink = /&lt;a\b/i.test(resolvedFooterInner);
+
+  // Simple whole-card link when default-sized, no secondary header info link, and no footer link.
+  if (href &amp;&amp; size !== &#39;sm&#39; &amp;&amp; !resolvedInfoHtml &amp;&amp; !footerHasLink &amp;&amp; label) {
+    return `&lt;a href=&quot;${esc(href)}&quot; ${outerAttrs}&gt;`
       + `&lt;div class=&quot;sg-grade-card__header&quot;&gt;&lt;span&gt;${esc(label)}&lt;/span&gt;&lt;/div&gt;`
-      + `&lt;div class=&quot;sg-grade-card__body&quot;&gt;&lt;div class=&quot;sg-grade-card__value&quot;&gt;${esc(value)}&lt;/div&gt;&lt;/div&gt;`
-      + footerHtml
+      + `&lt;div class=&quot;sg-grade-card__body&quot;&gt;${valueNode}&lt;/div&gt;`
+      + footerNode
       + `&lt;/a&gt;`;
   }
 
-  const infoHtml = infoHref
-    ? `&lt;a href=&quot;${esc(infoHref)}&quot; class=&quot;sg-grade-card__info&quot; aria-label=&quot;${esc(infoLabel)}&quot;&gt;${INFO_SVG}&lt;/a&gt;`
-    : &#39;&#39;;
-  const headerHtml = `&lt;div class=&quot;sg-grade-card__header&quot;&gt;&lt;span&gt;${esc(label)}&lt;/span&gt;${infoHtml}&lt;/div&gt;`;
-  const bodyHtml = href
-    ? `&lt;a href=&quot;${esc(href)}&quot; class=&quot;sg-grade-card__body sg-grade-card__body--stretched&quot;&gt;&lt;div class=&quot;sg-grade-card__value&quot;&gt;${esc(value)}&lt;/div&gt;&lt;span class=&quot;sg-visually-hidden&quot;&gt; ${esc(label)}&lt;/span&gt;&lt;/a&gt;`
-    : `&lt;div class=&quot;sg-grade-card__body&quot;&gt;&lt;div class=&quot;sg-grade-card__value&quot;&gt;${esc(value)}&lt;/div&gt;&lt;/div&gt;`;
+  // Whole-card link for compact headerless stat tiles (e.g. Broken Links summary cards)
+  if (href &amp;&amp; !label &amp;&amp; !resolvedInfoHtml &amp;&amp; !footerHasLink) {
+    return `&lt;a href=&quot;${esc(href)}&quot; ${outerAttrs}&gt;`
+      + `&lt;div class=&quot;sg-grade-card__body&quot;&gt;${valueNode}&lt;/div&gt;`
+      + footerNode
+      + `&lt;/a&gt;`;
+  }
 
-  return `&lt;div class=&quot;${classes.join(&#39; &#39;)}&quot;&gt;${headerHtml}${bodyHtml}${footerHtml}&lt;/div&gt;`;
+  const headerLabelNode = (size === &#39;sm&#39; &amp;&amp; href &amp;&amp; label)
+    ? `&lt;a href=&quot;${esc(href)}&quot; class=&quot;sg-grade-card__header-link&quot;&gt;${esc(label)}&lt;/a&gt;`
+    : (label ? `&lt;span&gt;${esc(label)}&lt;/span&gt;` : &#39;&#39;);
+  const headerNode = (headerLabelNode || resolvedInfoHtml)
+    ? `&lt;div class=&quot;sg-grade-card__header&quot;&gt;${headerLabelNode}${resolvedInfoHtml}&lt;/div&gt;`
+    : &#39;&#39;;
+
+  const bodyLinkAttrs = [
+    `href=&quot;${esc(href)}&quot;`,
+    `class=&quot;sg-grade-card__body${!footerHasLink ? &#39; sg-grade-card__body--stretched&#39; : &#39;&#39;}&quot;`,
+    bodyAriaLabel ? `aria-label=&quot;${esc(bodyAriaLabel)}&quot;` : &#39;&#39;,
+  ].filter(Boolean).join(&#39; &#39;);
+
+  const hiddenLabel = (!bodyAriaLabel &amp;&amp; label &amp;&amp; size !== &#39;sm&#39;)
+    ? `&lt;span class=&quot;sg-visually-hidden&quot;&gt; ${esc(label)}&lt;/span&gt;`
+    : &#39;&#39;;
+
+  const bodyNode = href
+    ? `&lt;a ${bodyLinkAttrs}&gt;${valueNode}${hiddenLabel}&lt;/a&gt;`
+    : `&lt;div class=&quot;sg-grade-card__body&quot;&gt;${valueNode}&lt;/div&gt;`;
+
+  return `&lt;div ${outerAttrs}&gt;${headerNode}${bodyNode}${footerNode}&lt;/div&gt;`;
 }
 
 export function renderGradeCardRow(cards = []) {
@@ -323,19 +395,20 @@ export function renderGradeCardRow(cards = []) {
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
   border-radius: var(--sg-radius, 0.375rem);
   border: 1px solid var(--sg-border, rgba(255, 255, 255, 0.14));
-  background: var(--sg-surface-raised, #21233a);
+  background: var(--sg-surface-raised, #202238);
   color: var(--sg-text, #ffffff);
   box-shadow: var(--sg-shadow, 0 0.25rem 0.5rem rgba(0, 0, 0, 0.25));
   text-decoration: none;
   overflow: hidden;
-  transition: box-shadow 0.15s ease, filter 0.15s ease;
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 a.sg-grade-card:hover,
 .sg-grade-card--interactive:hover {
-  box-shadow: var(--sg-shadow-hover, 0 0.375rem 0.75rem rgba(0, 0, 0, 0.65));
+  box-shadow: var(--sg-shadow-hover, 0 0.25rem 0.5rem rgba(0, 0, 0, 1));
 }
 
 a.sg-grade-card:focus-visible,
@@ -360,6 +433,11 @@ a.sg-grade-card:focus-visible,
   position: relative;
   z-index: 2;
   color: inherit;
+  text-decoration: none;
+}
+
+.sg-grade-card__header-link:hover {
+  color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -370,13 +448,14 @@ a.sg-grade-card:focus-visible,
   justify-content: center;
   min-width: 1.5rem;
   min-height: 1.5rem;
-  text-decoration: none;
   border-radius: var(--sg-radius-sm, 0.25rem);
 }
 
-.sg-grade-card__info svg {
+.sg-grade-card__info svg,
+.sg-grade-card__info i {
   width: 1.05em;
   height: 1.05em;
+  color: inherit;
   fill: currentColor;
 }
 
@@ -387,6 +466,11 @@ a.sg-grade-card:focus-visible,
   justify-content: center;
   text-align: center;
   padding: 2.25rem 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sg-grade-card__body:hover {
   color: inherit;
   text-decoration: none;
 }
@@ -414,12 +498,28 @@ a.sg-grade-card:focus-visible,
   font-size: 2.375rem;
 }
 
+.sg-grade-card__value--md {
+  font-size: 2rem;
+}
+
+.sg-grade-card__value--compact {
+  font-size: 1.75rem;
+}
+
 .sg-grade-card__footer {
   padding: 0.625rem 1rem;
+  font-family: var(--sg-font-mono, monospace);
   font-size: 0.875rem;
-  line-height: 1.3;
+  line-height: 1.35;
   text-align: start;
   border-top: 1px solid var(--sg-border, rgba(255, 255, 255, 0.14));
+}
+
+.sg-grade-card__footer a {
+  position: relative;
+  z-index: 2;
+  color: inherit;
+  text-decoration: underline;
 }
 
 /* Status color variants — letter grade or numeric text always accompanies color */
@@ -447,11 +547,57 @@ a.sg-grade-card:focus-visible,
   border-color: rgba(0, 0, 0, 0.22);
 }
 
+.sg-grade-card--info {
+  background-color: var(--sg-status-info-bg, #2672de);
+  color: var(--sg-status-info-fg, #ffffff);
+  border-color: var(--sg-status-info-border, #0dcaf0);
+}
+
+.sg-grade-card--danger-subtle {
+  background-color: var(--sg-bg-subtle, #13141f);
+  color: var(--sg-text, #ffffff);
+  border-color: var(--sg-status-danger-bg, #ff8595);
+}
+
+.sg-grade-card--warning-subtle {
+  background-color: var(--sg-bg-subtle, #13141f);
+  color: var(--sg-text, #ffffff);
+  border-color: var(--sg-status-warning-bg, #face00);
+}
+
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--danger-subtle {
+  background-color: #f8d7da;
+  color: #58151c;
+  border-color: #f1aeb5;
+}
+
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--warning-subtle {
+  background-color: #fff3cd;
+  color: #664d03;
+  border-color: #ffe69c;
+}
+
+/* Status cards ensure nested links and icons inherit the card foreground ink */
+:is(.sg-grade-card--success, .sg-grade-card--warning, .sg-grade-card--danger, .sg-grade-card--inaccessible, .sg-grade-card--info) :is(a, a:visited, a:hover, i, svg) {
+  color: inherit;
+  fill: currentColor;
+}
+
 .sg-grade-card--success .sg-grade-card__header,
 .sg-grade-card--warning .sg-grade-card__header,
 .sg-grade-card--danger .sg-grade-card__header,
 .sg-grade-card--inaccessible .sg-grade-card__header {
   background-color: rgba(255, 255, 255, 0.16);
+  border-bottom-color: rgba(0, 0, 0, 0.14);
+}
+
+.sg-grade-card--info .sg-grade-card__header {
+  background-color: rgba(0, 0, 0, 0.14);
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--info .sg-grade-card__header {
+  background-color: rgba(255, 255, 255, 0.18);
   border-bottom-color: rgba(0, 0, 0, 0.14);
 }
 
@@ -462,10 +608,16 @@ a.sg-grade-card:focus-visible,
   border-top-color: rgba(0, 0, 0, 0.14);
 }
 
-/* Light theme: every status fill carries white text, which loses contrast
-   under a white overlay or a hover brightness filter; use a subtle dark cap
-   and shadow-only hover. In dark theme they carry dark text and take the
-   white cap above (7:1, WCAG AAA 1.4.6). */
+.sg-grade-card--info .sg-grade-card__footer {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+:is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--info .sg-grade-card__footer {
+  border-top-color: rgba(0, 0, 0, 0.14);
+}
+
+/* Light theme: every status fill except info carries white text, so use a subtle
+   dark cap and shadow-only hover. */
 :is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--success .sg-grade-card__header,
 :is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--warning .sg-grade-card__header,
 :is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) .sg-grade-card--danger .sg-grade-card__header,
@@ -485,12 +637,10 @@ a.sg-grade-card--success:hover,
 a.sg-grade-card--warning:hover,
 .sg-grade-card--success.sg-grade-card--interactive:hover,
 .sg-grade-card--warning.sg-grade-card--interactive:hover {
-  /* Brighten, never darken, a fill with dark text (keeps 7:1). */
   filter: brightness(1.08);
 }
 
 :is([data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]) :is(a.sg-grade-card--success, a.sg-grade-card--warning, .sg-grade-card--success.sg-grade-card--interactive, .sg-grade-card--warning.sg-grade-card--interactive):hover {
-  /* White text in light theme: shadow-only hover. */
   filter: none;
 }
 

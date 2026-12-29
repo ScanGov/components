@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "sourceHash": "7e94a004e1f6a2a23b612daf94c44550d18aa0a7956c5c5094611014e87946e3",
+  "sourceHash": "9cb29903edc017dc6e385219a8ee96e79902606671781171d9f54660d9fc6ac6",
   "status": "passed",
   "target": "/harness/sortable-table/",
   "tool": "ramp-check",
@@ -20,5 +20,5 @@
   },
   "cellsChecked": 4,
   "findingsCount": 0,
-  "checkedAt": "2026-12-29T00:56:35.474Z"
+  "checkedAt": "2026-12-29T22:18:36.992Z"
 }
