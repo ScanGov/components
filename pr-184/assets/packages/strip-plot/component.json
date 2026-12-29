@@ -1,0 +1,40 @@
+{
+  "slug": "strip-plot",
+  "title": "Score strip plot and pass-count meter",
+  "category": "data-viz",
+  "delivery": "template-and-element",
+  "deliveryLabel": "Zero-JS HTML renderer + optional <sg-strip-plot>",
+  "summary": "0-to-100 score track plotting individual linked sites with deterministic jitter and average markers, plus compact pass-count meters (11 / 12) for topic tables.",
+  "requiresClientJs": false,
+  "stylesheets": ["strip-plot.css"],
+  "sourceFiles": ["index.js", "client.js", "strip-plot.css"],
+  "classTokens": [
+    { "selector": ".sg-strip-track, .sg-strip-dot", "tokens": "--sg-bg-subtle, --sg-bg, --sg-border-strong, --sg-status-*-bg", "notes": "0-to-100 track with deterministic vertical jitter and keyboard tooltip anchors." },
+    { "selector": ".sg-strip-marker", "tokens": "--sg-chart-series-1, --sg-chart-muted, --sg-text", "notes": "State and national average reference lines." },
+    { "selector": ".sg-checks, .sg-meter, .sg-meter-fill", "tokens": "--sg-chart-track, --sg-border, --sg-status-*-bg", "notes": "Inline pass-count bar replacing repeated check icons in topic tables." }
+  ],
+  "bootstrapUsage": {
+    "withoutBootstrap": "Load tokens.css + strip-plot.css. Renders complete HTML marks and <details> data table with zero JS.",
+    "withBootstrap": "Matches scangov.css .sg-checks and .sg-meter classes directly."
+  },
+  "props": [
+    { "name": "id / title", "type": "string", "default": "required", "description": "Figure ID and population title." },
+    { "name": "points", "type": "Array<{label, value, grade?, href?, status?}>", "default": "[]", "description": "Individual site scores plotted along the 0 to 100 track." },
+    { "name": "markers", "type": "Array<{label, value}>", "default": "[]", "description": "Reference lines such as state or U.S. average." },
+    { "name": "passed / total", "type": "number", "default": "0 / 1", "description": "Inputs to renderPassMeter({ passed, total })." }
+  ],
+  "examples": {
+    "html": "<link rel=\"stylesheet\" href=\"/css/tokens.css\">\n<link rel=\"stylesheet\" href=\"/css/strip-plot.css\">\n\n<span class=\"sg-checks\">\n  <span class=\"sg-meter\" aria-hidden=\"true\"><span class=\"sg-meter-fill sg-fill-success\" style=\"--r:0.9167\"></span></span>\n  <span class=\"sg-checks-text\">11 / 12</span>\n</span>",
+    "eleventy": "// eleventy.config.js\nimport { renderStripPlot, renderPassMeter } from '@scangov/strip-plot';\n\neleventyConfig.addShortcode('sgStripPlot', renderStripPlot);\neleventyConfig.addShortcode('sgPassMeter', renderPassMeter);",
+    "vue": "<script setup>\nimport '@scangov/tokens/tokens.css';\nimport '@scangov/strip-plot/strip-plot.css';\nimport '@scangov/strip-plot/client';\n\ndefineProps({ spec: { type: Object, required: true } });\n</script>\n\n<template>\n  <sg-strip-plot .spec=\"spec\" />\n</template>",
+    "svelte": "<script>\n  import '@scangov/tokens/tokens.css';\n  import '@scangov/strip-plot/strip-plot.css';\n  import '@scangov/strip-plot/client';\n\n  let { spec } = $props();\n</script>\n\n<sg-strip-plot {spec}></sg-strip-plot>",
+    "preact": "import '@scangov/tokens/tokens.css';\nimport '@scangov/strip-plot/strip-plot.css';\nimport '@scangov/strip-plot/client';\n\nexport function GroupStripPlot({ spec }) {\n  return <sg-strip-plot spec={spec} />;\n}"
+  },
+  "screenReader": {
+    "validatedVersion": null,
+    "reviewedAt": null,
+    "reviewer": "",
+    "assistiveTech": "",
+    "notes": ""
+  }
+}

@@ -1,0 +1,1031 @@
+/* ScanGov component catalog — aligned with Luke's scangov.com and reports.scangov.com design system */
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("./fonts/public-sans/ttf/PublicSans-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("./fonts/public-sans/ttf/PublicSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("./fonts/public-sans/ttf/PublicSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("./fonts/public-sans/ttf/PublicSans-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Public Sans Regular";
+  src: url("./fonts/public-sans/ttf/PublicSans-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Public Sans Bold";
+  src: url("./fonts/public-sans/ttf/PublicSans-Bold.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: local("JetBrains Mono"), url("./fonts/jetbrains-mono/JetBrainsMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/jetbrains-mono/JetBrainsMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/jetbrains-mono/JetBrainsMono-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Regular";
+  src: local("JetBrains Mono"), url("./fonts/jetbrains-mono/JetBrainsMono-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  font-family: var(--sg-font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  /* 2%, not more: the dark link color keeps 7:1 on it (WCAG 1.4.6). */
+  --sg-doc-panel-bg: color-mix(in srgb, var(--sg-text) 2%, var(--sg-bg));
+}
+
+a {
+  color: var(--sg-link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sg-focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+code,
+pre {
+  font-family: var(--sg-font-mono);
+}
+
+code {
+  font-size: 0.875em;
+}
+
+:not(pre) > code {
+  background: var(--sg-doc-panel-bg);
+  border: 1px solid var(--sg-border);
+  border-radius: 0.25rem;
+  padding: 0.12em 0.38em;
+  color: inherit;
+}
+
+.sg-doc-container {
+  width: 100%;
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 48rem) {
+  .sg-doc-container {
+    padding: 0 1.25rem;
+  }
+}
+
+/* Cross-property top strip (matches nav.html on scangov.com and reports.scangov.com) */
+.sg-doc-sitesbar {
+  border-bottom: 1px solid var(--sg-border);
+  padding-top: 0.35rem;
+}
+
+.sg-doc-sitesbar__inner {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sg-doc-sitetabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+.sg-doc-sitetabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--sg-border);
+  border-bottom: 0;
+  border-radius: var(--sg-radius) var(--sg-radius) 0 0;
+  color: var(--sg-text);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sg-doc-sitetabs a:hover {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+}
+
+.sg-doc-sitetabs a.is-current {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+}
+
+[data-sg-theme="light"] .sg-doc-sitetabs a.is-current {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+@media (max-width: 52rem) {
+  .sg-doc-sitesbar {
+    display: none;
+  }
+}
+
+/* Main navbar */
+.sg-doc-topnav {
+  border-bottom: 1px solid var(--sg-border);
+  background: var(--sg-bg);
+}
+
+.sg-doc-topnav__inner {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 0.95rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+@media (max-width: 48rem) {
+  .sg-doc-topnav__inner {
+    padding: 0.85rem 1.25rem;
+  }
+}
+
+.sg-doc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--sg-text);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.sg-doc-logo {
+  width: 1.85rem;
+  height: 1.85rem;
+  flex: none;
+}
+
+.sg-doc-navlinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9375rem;
+}
+
+.sg-doc-navlinks a {
+  color: var(--sg-text);
+  text-decoration: none;
+  padding: 0.3rem 0.15rem;
+}
+
+.sg-doc-navlinks a:hover {
+  color: var(--sg-link);
+}
+
+/* Full-width hero / jumbotron band above the columns (matches report.html and jumbotron-default.html) */
+.sg-doc-hero {
+  padding: 3rem 0 2.25rem;
+  margin-bottom: 2.75rem;
+  border-bottom: 1px solid var(--sg-border);
+}
+
+@media (max-width: 48rem) {
+  .sg-doc-hero {
+    padding: 2rem 0 1.75rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.sg-doc-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  font-family: var(--sg-font-mono);
+  font-size: 0.85rem;
+  color: var(--sg-text-muted);
+}
+
+.sg-doc-breadcrumb a {
+  text-decoration: none;
+}
+
+.sg-doc-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.sg-doc-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 0.45rem;
+  color: var(--sg-text-muted);
+}
+
+.sg-doc-hero h1 {
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.65rem);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 0 0 0.85rem;
+}
+
+.sg-doc-lead {
+  margin: 0;
+  color: var(--sg-text);
+  font-weight: 300;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  max-width: 50rem;
+}
+
+.sg-doc-meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  font-family: var(--sg-font-mono);
+  font-size: 0.85rem;
+  color: var(--sg-text-muted);
+}
+
+/* Body columns: open borderless left sidenav + spacious main column + sticky right TOC */
+.sg-doc-body {
+  flex: 1 0 auto;
+}
+
+.sg-doc-grid-layout {
+  display: grid;
+  grid-template-columns: 14.5rem minmax(0, 1fr) 12.5rem;
+  gap: 3rem;
+  align-items: start;
+}
+
+.sg-doc-grid-layout--wide {
+  grid-template-columns: 14.5rem minmax(0, 1fr);
+}
+
+@media (max-width: 76rem) {
+  .sg-doc-grid-layout {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .sg-doc-toc-col {
+    display: none;
+  }
+}
+
+@media (max-width: 56rem) {
+  .sg-doc-grid-layout,
+  .sg-doc-grid-layout--wide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .sg-doc-sidebar {
+    order: 2;
+    padding-top: 2rem;
+    border-top: 1px solid var(--sg-border);
+  }
+}
+
+/* Open borderless sidenav (matches components/_includes/sidenav.html) */
+.sg-doc-sidebar {
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 1rem;
+  padding: 0.2rem 0.45rem 1rem 0.2rem;
+}
+
+@media (max-width: 56rem) {
+  .sg-doc-sidebar {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+    padding: 0;
+  }
+}
+
+.sg-doc-side-group + .sg-doc-side-group {
+  margin-top: 1.65rem;
+}
+
+.sg-doc-side-heading {
+  margin: 0 0 0.45rem;
+  padding: 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--sg-text-muted);
+}
+
+.sg-doc-side-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sg-doc-side-list li {
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-doc-side-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  margin: 0.125rem 0;
+  border-radius: var(--sg-radius-sm);
+  color: var(--sg-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sg-doc-side-link:hover {
+  color: var(--sg-link);
+}
+
+.sg-doc-side-link[aria-current="page"] {
+  background: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+}
+
+[data-sg-theme="light"] .sg-doc-side-link[aria-current="page"] {
+  background: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-doc-side-ver {
+  font-family: var(--sg-font-mono);
+  font-size: 0.75rem;
+}
+
+/* Right "On this page" rail (matches components/_includes/toc.html) */
+.sg-doc-toc {
+  position: sticky;
+  top: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.sg-doc-toc__heading {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--sg-border);
+  font-weight: 700;
+  color: var(--sg-text);
+}
+
+.sg-doc-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sg-doc-toc li + li {
+  margin-top: 0.45rem;
+}
+
+.sg-doc-toc a {
+  display: block;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+  color: var(--sg-text-muted);
+  text-decoration: none;
+}
+
+.sg-doc-toc a:hover,
+.sg-doc-toc a.is-active {
+  color: var(--sg-text);
+  background: var(--sg-doc-panel-bg);
+}
+
+/* Main column and .page-section spacing rhythm (3rem breathing room + hairline divider) */
+.sg-doc-main {
+  min-width: 0;
+}
+
+.sg-doc-section {
+  padding-bottom: 2.75rem;
+  margin-bottom: 2.75rem;
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-doc-section:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.sg-doc-main h2 {
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.9rem;
+}
+
+.sg-doc-note {
+  margin: 0 0 1.25rem;
+  font-size: 0.975rem;
+  color: var(--sg-text-muted);
+  max-width: 46rem;
+}
+
+.sg-doc-prose-list {
+  margin: 0 0 1.5rem;
+  padding-left: 1.35rem;
+  max-width: 46rem;
+}
+
+.sg-doc-prose-list li + li {
+  margin-top: 0.55rem;
+}
+
+/* ScanGov secondary button (.btn-outline-primary style: quiet 1px border, page fill, subtle shadow) */
+.sg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sg-btn--sm {
+  min-height: 1.95rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8125rem;
+}
+
+.sg-btn:hover {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-btn[aria-pressed="true"] {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+}
+
+[data-sg-theme="light"] .sg-btn[aria-pressed="true"] {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+/* Badges */
+.sg-doc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--sg-radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.3;
+  border: 1px solid var(--sg-border);
+  background: var(--sg-doc-panel-bg);
+  color: var(--sg-text);
+}
+
+.sg-badge--mono {
+  font-family: var(--sg-font-mono);
+}
+
+.sg-badge--success {
+  background: var(--sg-status-success-bg);
+  color: var(--sg-status-success-fg);
+  border-color: rgba(0, 0, 0, 0.18);
+  font-weight: 700;
+}
+
+.sg-badge--warning {
+  background: var(--sg-status-warning-bg);
+  color: var(--sg-status-warning-fg);
+  border-color: rgba(0, 0, 0, 0.22);
+  font-weight: 700;
+}
+
+.sg-badge--danger {
+  background: var(--sg-status-danger-bg);
+  color: var(--sg-status-danger-fg);
+  border-color: rgba(0, 0, 0, 0.22);
+  font-weight: 700;
+}
+
+/* Spacious cards (matches .card.p-4 on scangov.com and reports.scangov.com) */
+.sg-doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: 1.35rem;
+}
+
+@media (max-width: 30rem) {
+  .sg-doc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sg-doc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding: 1.5rem;
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+  background: var(--sg-bg);
+  box-shadow: var(--sg-shadow);
+  transition: box-shadow 0.22s ease, filter 0.22s ease, border-color 0.22s ease;
+}
+
+.sg-doc-card:has(.sg-doc-card__link):hover {
+  box-shadow: var(--sg-shadow-hover);
+  border-color: var(--sg-border-strong);
+}
+
+.sg-doc-card h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--sg-font-bold);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.sg-doc-card__link {
+  color: var(--sg-text);
+  text-decoration: none;
+}
+
+.sg-doc-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--sg-radius-lg);
+}
+
+.sg-doc-card__link:hover {
+  color: var(--sg-link);
+}
+
+.sg-doc-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--sg-text-muted);
+}
+
+/* Verification and Bootstrap panels */
+.sg-doc-verify-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.sg-doc-panel {
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+  background: var(--sg-doc-panel-bg);
+  padding: 1.35rem 1.5rem;
+}
+
+.sg-doc-panel__label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--sg-text-muted);
+  margin: 0 0 0.55rem;
+}
+
+.sg-doc-panel__detail {
+  margin: 0.65rem 0 0;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: var(--sg-text-muted);
+}
+
+/* A link that wraps mid-sentence overlaps the next one's box, so keyboard
+   checks read it as covered (WCAG 2.4.12). Keep each link in one piece. */
+.sg-doc-panel__detail a {
+  display: inline-block;
+}
+
+.sg-doc-install-card {
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+  background: var(--sg-doc-panel-bg);
+  overflow: hidden;
+}
+
+.sg-doc-install-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1.35rem;
+}
+
+.sg-doc-install-row + .sg-doc-install-row {
+  border-top: 1px solid var(--sg-border);
+}
+
+.sg-doc-install-row code {
+  background: none;
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+}
+
+/* Token swatch cells */
+.sg-token-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  height: 1.85rem;
+  padding: 0 0.45rem;
+  border-radius: var(--sg-radius-sm);
+  border: 1px solid var(--sg-border-strong);
+  font-weight: 700;
+  font-size: 0.8125rem;
+}
+
+.sg-token-bar {
+  display: inline-block;
+  width: 2.75rem;
+  height: 1.1rem;
+  border-radius: var(--sg-radius-sm);
+  border: 1px solid var(--sg-border-strong);
+  vertical-align: middle;
+}
+
+/* Interactive preview stage — spacious canvas, quiet compact controls */
+.sg-doc-stage {
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+  overflow: hidden;
+  background: var(--sg-bg);
+  box-shadow: var(--sg-shadow);
+}
+
+.sg-doc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem 1.35rem;
+  border-bottom: 1px solid var(--sg-border);
+  background: var(--sg-doc-panel-bg);
+}
+
+.sg-doc-toolgroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sg-doc-toolgroup__label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--sg-text-muted);
+  margin-right: 0.3rem;
+}
+
+.sg-doc-canvas-outer {
+  padding: 2.25rem 2rem;
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  overflow-x: auto;
+}
+
+@media (max-width: 48rem) {
+  .sg-doc-canvas-outer {
+    padding: 1.35rem 1.1rem;
+  }
+}
+
+.sg-doc-canvas-inner {
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.sg-doc-canvas-inner[data-width="768"] {
+  max-width: 48rem;
+}
+
+.sg-doc-canvas-inner[data-width="320"] {
+  max-width: 20rem;
+}
+
+.sg-doc-fixture[hidden] {
+  display: none;
+}
+
+/* Usage and source tabs — clean single frame, no double-boxed code blocks */
+.sg-doc-tabs {
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+  overflow: hidden;
+  background: var(--sg-bg);
+  box-shadow: var(--sg-shadow);
+}
+
+.sg-doc-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--sg-border);
+  background: var(--sg-doc-panel-bg);
+}
+
+.sg-doc-tab {
+  min-height: 2.1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sg-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sg-doc-tab:hover {
+  background: var(--sg-doc-panel-bg);
+  border-color: var(--sg-border);
+}
+
+.sg-doc-tab[aria-selected="true"] {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+}
+
+[data-sg-theme="light"] .sg-doc-tab[aria-selected="true"] {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-doc-tabpanel {
+  padding: 1.35rem 1.5rem;
+}
+
+.sg-doc-tabpanel[hidden] {
+  display: none;
+}
+
+.sg-doc-codebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.sg-doc-filename {
+  font-family: var(--sg-font-mono);
+  font-size: 0.8125rem;
+  color: var(--sg-text-muted);
+}
+
+.sg-doc-code {
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border);
+  background: var(--sg-doc-panel-bg);
+  color: var(--sg-text);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.sg-doc-source-block + .sg-doc-source-block {
+  margin-top: 1.5rem;
+}
+
+/* Filter bar */
+.sg-doc-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.sg-doc-filter label {
+  font-weight: 700;
+}
+
+.sg-doc-filter input {
+  flex: 1 1 16rem;
+  max-width: 26rem;
+  min-height: 2.6rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font: inherit;
+}
+
+/* Airy horizontal-rule tables (matches scangov.css .table:not(.table-sm)) */
+.sg-doc-table-wrap {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+}
+
+.sg-doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+
+.sg-doc-table th,
+.sg-doc-table td {
+  padding: 0.85rem 1.05rem;
+  border-bottom: 1px solid var(--sg-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.sg-doc-table tbody tr:last-child th,
+.sg-doc-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sg-doc-table tbody tr:hover > * {
+  background: var(--sg-doc-panel-bg);
+}
+
+.sg-doc-table th[scope="col"] {
+  background: var(--sg-doc-panel-bg);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Footer (matches footer.html across ScanGov sites) */
+.sg-doc-footer {
+  margin-top: 5rem;
+  border-top: 1px solid var(--sg-border);
+  padding: 2.5rem 0;
+  color: var(--sg-text-muted);
+  font-size: 0.875rem;
+}
+
+.sg-doc-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.sg-doc-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sg-doc-footer__links a {
+  color: var(--sg-text-muted);
+  text-decoration: none;
+}
+
+.sg-doc-footer__links a:hover {
+  color: var(--sg-link);
+  text-decoration: underline;
+}

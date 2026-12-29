@@ -1,0 +1,41 @@
+{
+  "slug": "eleventy-layouts",
+  "title": "11ty documentation, 404, and Schema.org templates",
+  "category": "eleventy",
+  "delivery": "eleventy-template",
+  "deliveryLabel": "11ty Nunjucks layout shells & JSON-LD helper",
+  "summary": "Eleventy layout shells composing ScanGov header, sidenav, action buttons, table of contents, 404 recovery, footer, and Schema.org Article + BreadcrumbList JSON-LD.",
+  "requiresClientJs": false,
+  "a11yApplicable": false,
+  "a11yNotApplicableLabel": "N/A (11ty build templates & JSON-LD)",
+  "a11yNotApplicableReason": "Nunjucks build-time layout shells and JSON-LD script tags; each rendered UI component inside them is verified independently.",
+  "stylesheets": [],
+  "sourceFiles": ["index.js", "docs.njk", "404.njk", "schema-docs.njk"],
+  "classTokens": [
+    { "selector": "docs.njk / 404.njk", "tokens": "Inherits @scangov/tokens, @scangov/nav-menu, @scangov/page-header, @scangov/site-footer", "notes": "Composes versioned ScanGov shortcodes with <main id=\"main-content\" tabindex=\"-1\">." },
+    { "selector": "schema-docs.njk", "tokens": "None (application/ld+json)", "notes": "Emits BreadcrumbList and Article structured data in <head>." }
+  ],
+  "bootstrapUsage": {
+    "withoutBootstrap": "Composes standalone @scangov/* shortcodes without requiring Bootstrap grid or bundle JS.",
+    "withBootstrap": "Drop-in replacement for _includes/layouts/docs.html, _includes/layouts/404.html, and _includes/schema-docs.html."
+  },
+  "props": [
+    { "name": "siteTitle / siteUrl", "type": "string", "default": "\"ScanGov Docs\"", "description": "WebSite name and canonical root URL in JSON-LD." },
+    { "name": "pageUrl / title / description", "type": "string", "default": "\"\"", "description": "Article metadata serialized safely into application/ld+json." },
+    { "name": "orgName / orgUrl", "type": "string", "default": "\"ScanGov\"", "description": "Organization author record." }
+  ],
+  "examples": {
+    "html": "<!-- Output of renderSchemaJsonLd(...) inside <head> -->\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"name\":\"Color contrast\"}</script>",
+    "eleventy": "// eleventy.config.js\nimport { renderSchemaJsonLd } from '@scangov/eleventy-layouts';\n\neleventyConfig.addShortcode('sgSchemaDocs', renderSchemaJsonLd);\n// Copy or symlink docs.njk and 404.njk into _includes/layouts/",
+    "vue": "// Schema JSON-LD helper also works in SSR head builders:\nimport { renderSchemaJsonLd } from '@scangov/eleventy-layouts';",
+    "svelte": "// +page.server.js\nimport { renderSchemaJsonLd } from '@scangov/eleventy-layouts';",
+    "preact": "import { renderSchemaJsonLd } from '@scangov/eleventy-layouts';"
+  },
+  "screenReader": {
+    "validatedVersion": null,
+    "reviewedAt": null,
+    "reviewer": "",
+    "assistiveTech": "",
+    "notes": ""
+  }
+}
