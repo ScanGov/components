@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T00:24:58.615Z",
+  "generatedAt": "2026-12-29T01:19:51.024Z",
   "pathPrefix": "/components/",
   "components": [
     {
@@ -294,7 +294,7 @@
       "version": "0.1.0",
       "category": "ui",
       "delivery": "template-and-element",
-      "sourceHash": "b47dd097b64f3ecf09a97afe3c6f284bcdcce99ebfdc1a5afd9ffaeb808f5691",
+      "sourceHash": "68f6997936f51c31c3db1cdb553f1cc25323f9dd5c02e3ad8f36bcc6678be203",
       "release": {
         "tag": "messages-v0.1.0",
         "tarballName": "scangov-messages-0.1.0.tgz",

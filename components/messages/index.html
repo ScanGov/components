@@ -124,7 +124,7 @@
         <div class="sg-doc-panel">
           <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
           <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
-          <p class="sg-doc-panel__detail">wcag22-aa across 4 matrix states (2026-12-28).</p>
+          <p class="sg-doc-panel__detail">wcag-aaa across 4 matrix states (2026-12-29).</p>
         </div>
         <div class="sg-doc-panel">
           <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
@@ -811,6 +811,8 @@ if (typeof document !== &#39;undefined&#39;) {
 }
 
 .sg-message__link {
+  /* One piece, so a wrapped link never overlaps the text around it (WCAG 2.4.12). */
+  display: inline-block;
   color: var(--sg-link);
   font-weight: 700;
 }
