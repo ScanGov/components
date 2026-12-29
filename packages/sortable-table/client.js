@@ -1,80 +1,157 @@
 // <sg-sortable-table> — Zero-dependency accessible column sorting.
-// Upgrades `th[data-sort-col]` headers into keyboard `<button>` controls,
-// updates `aria-sort="ascending" | "descending" | "none"`, respects `data-sort`
-// (such as zero-padded WCAG criterion keys), and announces sort changes politely.
+// Upgrades `th[data-sort-col]` headers OR `<table data-sortable>` headers into
+// keyboard `<button>` controls, updates `aria-sort="ascending" | "descending" | "none"`,
+// respects cell `data-sort` (such as signed numbers and zero-padded WCAG keys),
+// and announces sort changes politely.
 
 const SORT_SVG = `<svg class="sg-sort-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 6 3-3 3 3"/><path d="m5 10 3 3 3-3"/></svg>`;
 
-function cellValue(cell, isNumber) {
-  if (!cell) return isNumber ? -Infinity : '';
+function parseSignedNumber(raw) {
+  const trimmed = String(raw ?? '').trim().replace(/[,%$\s]/g, '');
+  if (!trimmed || !/^-?\d+(\.\d+)?$/.test(trimmed)) return null;
+  const num = Number(trimmed);
+  return Number.isFinite(num) ? num : null;
+}
+
+function cellRawValue(cell) {
+  if (!cell) return '';
   const raw = cell.hasAttribute('data-sort')
     ? cell.getAttribute('data-sort')
     : cell.textContent;
-  const clean = String(raw ?? '').trim();
-  if (isNumber) {
-    const num = Number(clean.replace(/[,%$\s]/g, ''));
-    return Number.isFinite(num) ? num : -Infinity;
-  }
-  return clean;
+  return String(raw ?? '').trim();
 }
 
-export class SgSortableTableElement extends HTMLElement {
-  connectedCallback() {
-    this.table = this.querySelector('table');
-    this.status = this.querySelector('[data-sort-status]');
-    if (!this.table) return;
+export function enhanceSortableTable(table, statusEl = null, hostEl = null) {
+  if (!table || table.__sgSortableEnhanced) return;
+  table.__sgSortableEnhanced = true;
 
-    const headers = [...this.table.querySelectorAll('thead th[data-sort-col]')];
-    headers.forEach((th, index) => {
-      if (th.querySelector('.sg-sort-btn')) return;
-      if (!th.hasAttribute('aria-sort')) th.setAttribute('aria-sort', 'none');
-      const label = th.textContent.trim();
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'sg-sort-btn';
-      btn.innerHTML = `<span>${label.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>${SORT_SVG}`;
-      btn.addEventListener('click', () => this.sortByColumn(th, index, label));
-      th.textContent = '';
-      th.appendChild(btn);
-    });
-  }
+  const explicitHeaders = [...table.querySelectorAll('thead th[data-sort-col]')];
+  const allHeaders = [...table.querySelectorAll('thead th')];
+  const sortableHeaders = explicitHeaders.length
+    ? explicitHeaders
+    : (table.hasAttribute('data-sortable')
+        ? allHeaders.filter((th) => th.getAttribute('data-sort-method') !== 'none' && !th.hasAttribute('data-no-sort'))
+        : []);
 
-  sortByColumn(activeTh, colIndex, label) {
-    const tbody = this.table?.tBodies?.[0];
+  if (!sortableHeaders.length) return;
+
+  const sortByColumn = (activeTh, colIndex, label, forcedDir = '') => {
+    const tbody = table.tBodies?.[0];
     if (!tbody) return;
 
     const current = activeTh.getAttribute('aria-sort');
-    const isNumber = activeTh.getAttribute('data-sort-type') === 'number';
-    const nextDir = current === 'ascending'
-      ? 'descending'
-      : current === 'descending'
-        ? 'ascending'
-        : (isNumber ? 'descending' : 'ascending');
+    const isNumber = activeTh.getAttribute('data-sort-type') === 'number'
+      || activeTh.getAttribute('data-sort-method') === 'number';
+    const defaultReverse = activeTh.hasAttribute('data-sort-reverse');
 
-    for (const th of this.table.querySelectorAll('thead th[data-sort-col]')) {
+    const nextDir = forcedDir || (
+      current === 'ascending'
+        ? 'descending'
+        : current === 'descending'
+          ? 'ascending'
+          : ((isNumber || defaultReverse) ? 'descending' : 'ascending')
+    );
+
+    for (const th of sortableHeaders) {
       th.setAttribute('aria-sort', th === activeTh ? nextDir : 'none');
     }
 
     const rows = [...tbody.rows];
     const dirFactor = nextDir === 'ascending' ? 1 : -1;
     rows.sort((a, b) => {
-      const av = cellValue(a.cells[colIndex], isNumber);
-      const bv = cellValue(b.cells[colIndex], isNumber);
-      if (isNumber) return (av - bv) * dirFactor;
-      return String(av).localeCompare(String(bv), undefined, { numeric: true, sensitivity: 'base' }) * dirFactor;
+      const aRaw = cellRawValue(a.cells[colIndex]);
+      const bRaw = cellRawValue(b.cells[colIndex]);
+      const aNum = parseSignedNumber(aRaw);
+      const bNum = parseSignedNumber(bRaw);
+      if (isNumber || (aNum !== null && bNum !== null)) {
+        const av = aNum ?? -Infinity;
+        const bv = bNum ?? -Infinity;
+        return (av - bv) * dirFactor;
+      }
+      return aRaw.localeCompare(bRaw, undefined, { numeric: true, sensitivity: 'base' }) * dirFactor;
     });
 
     tbody.append(...rows);
-    if (this.status) {
-      this.status.textContent = `Sorted by ${label}, ${nextDir}.`;
+    if (statusEl) {
+      statusEl.textContent = `Sorted by ${label}, ${nextDir}.`;
     }
-    this.dispatchEvent(new CustomEvent('sg-sort', {
+    (hostEl || table).dispatchEvent(new CustomEvent('sg-sort', {
       bubbles: true,
-      detail: { column: activeTh.getAttribute('data-sort-col'), direction: nextDir, label },
+      detail: { column: activeTh.getAttribute('data-sort-col') || label, direction: nextDir, label },
     }));
+  };
+
+  let defaultSortTarget = null;
+  allHeaders.forEach((th, colIndex) => {
+    if (!sortableHeaders.includes(th)) return;
+    if (th.querySelector('.sg-sort-btn')) return;
+
+    // Remove legacy font-icon placeholders (<i class="fa-solid fa-sort">) before wrapping
+    th.querySelectorAll('i.fa-sort, svg.fa-sort').forEach((icon) => icon.remove());
+
+    if (!th.hasAttribute('aria-sort')) th.setAttribute('aria-sort', 'none');
+    const label = th.textContent.replace(/\s+/g, ' ').trim();
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sg-sort-btn';
+    btn.innerHTML = `<span>${label.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>${SORT_SVG}`;
+    btn.addEventListener('click', () => sortByColumn(th, colIndex, label));
+    th.textContent = '';
+    th.appendChild(btn);
+
+    if (th.hasAttribute('data-sort-default') && !defaultSortTarget) {
+      defaultSortTarget = {
+        th,
+        colIndex,
+        label,
+        dir: th.hasAttribute('data-sort-reverse') ? 'descending' : 'ascending',
+      };
+    }
+  });
+
+  if (defaultSortTarget) {
+    sortByColumn(defaultSortTarget.th, defaultSortTarget.colIndex, defaultSortTarget.label, defaultSortTarget.dir);
   }
+}
+
+export class SgSortableTableElement extends HTMLElement {
+  connectedCallback() {
+    this.table = this.querySelector('table');
+    this.status = this.querySelector('[data-sort-status]');
+    if (!this.status) {
+      this.status = document.createElement('p');
+      this.status.className = 'sg-visually-hidden';
+      this.status.setAttribute('data-sort-status', '');
+      this.status.setAttribute('role', 'status');
+      this.status.setAttribute('aria-live', 'polite');
+      this.appendChild(this.status);
+    }
+    if (this.table) {
+      enhanceSortableTable(this.table, this.status, this);
+    }
+  }
+}
+
+function initStandaloneSortableTables(root = document) {
+  if (!root?.querySelectorAll) return;
+  root.querySelectorAll('table[data-sortable]').forEach((table) => {
+    if (!table.closest('sg-sortable-table')) {
+      enhanceSortableTable(table);
+    }
+  });
 }
 
 if (typeof customElements !== 'undefined' && !customElements.get('sg-sortable-table')) {
   customElements.define('sg-sortable-table', SgSortableTableElement);
+}
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => initStandaloneSortableTables(document));
+  } else {
+    initStandaloneSortableTables(document);
+  }
+  if (typeof window !== 'undefined') {
+    window.sgEnhanceSortableTable = enhanceSortableTable;
+  }
 }

@@ -37,6 +37,25 @@ export function renderEmbed({
 }
 
 /**
+ * Render a standalone collapsible transcript disclosure using native <details> (zero JS required).
+ */
+export function renderTranscript({
+  id = '',
+  paragraphs = [],
+  label = 'Transcript',
+  className = '',
+} = {}) {
+  const clean = Array.isArray(paragraphs) ? paragraphs.filter(Boolean) : [];
+  if (!clean.length) return '';
+  const idAttr = id ? ` id="${esc(id)}"` : '';
+  const cls = `sg-transcript${className ? ` ${esc(className)}` : ''}`;
+  return `<details class="${cls}"${idAttr}>`
+    + `<summary class="sg-transcript__summary">${TRANSCRIPT_SVG}<span>${esc(label)}</span></summary>`
+    + `<div class="sg-transcript__body">${clean.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`
+    + `</details>`;
+}
+
+/**
  * Render an audio overview card with native HTML <audio controls> and an
  * optional native <details> transcript (replaces Plyr + Bootstrap Collapse JS).
  */

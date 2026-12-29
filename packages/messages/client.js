@@ -1,10 +1,13 @@
 // Browser runtime for @scangov/messages:
+// - renderMessageElement(key, vars, opts)
+// - renderScanStateElement(opts)
 // - confirmDialog({ key, vars }): native <dialog> promise with Cancel focused first
-// - showToast({ severity, text, title }): accessible toast (danger/warning stay open until dismissed)
+// - showToast({ severity, text, title }): accessible toast (stays open until dismissed)
 // - showFieldErrors(form, errors) & clearFieldErrors(form): accessible form validation + summary
 // - [data-confirm-open="dialog-id"] / [data-confirm-close] declarative <dialog> wiring
 
 import {
+  cleanMessageVars,
   formatMessageHtml,
   formatMessageText,
   getMessage,
@@ -15,14 +18,16 @@ import {
 const ERROR_MARK = 'data-sg-field-error';
 
 export function renderMessageElement(key, vars = {}, opts = {}) {
-  const msg = getMessage(key, vars);
+  const safeVars = cleanMessageVars(vars);
+  const msg = getMessage(key, safeVars);
   const wrap = document.createElement('div');
   const severity = msg.severity || 'info';
-  wrap.className = `sg-message sg-message--${severity}${opts.className ? ` ${opts.className}` : ''}`;
-  if (opts.id) wrap.id = opts.id;
+  wrap.className = `sg-message sg-message--${severity}${opts?.className ? ` ${opts.className}` : ''}`;
+  if (opts?.id) wrap.id = opts.id;
+  wrap.dataset.message = msg.key;
 
   let role = '';
-  if (msg.type === 'empty') role = opts.live ? 'status' : '';
+  if (msg.type === 'empty') role = opts?.live ? 'status' : '';
   else if (msg.type === 'summary') role = 'alert';
   else if (msg.type === 'page') role = severity === 'danger' ? 'alert' : 'status';
   else if (msg.type !== 'state') role = 'status';
@@ -30,12 +35,13 @@ export function renderMessageElement(key, vars = {}, opts = {}) {
 
   if (msg.type === 'summary' || (msg.type === 'page' && severity === 'danger')) {
     wrap.tabIndex = -1;
+    wrap.setAttribute('data-message-focus', '');
   }
   if (msg.type === 'progress') wrap.setAttribute('aria-busy', 'true');
 
   const iconKey = msg.type === 'progress'
     ? 'compact-disc'
-    : ({ success: 'circle-check', info: 'circle-info', warning: 'triangle-exclamation', danger: 'circle-xmark' }[severity] || 'circle-info');
+    : ({ success: 'circle-check', info: 'circle-info', warning: 'triangle-exclamation', danger: 'circle-xmark', secondary: 'circle-question' }[severity] || 'circle-info');
 
   const badge = document.createElement('span');
   badge.className = 'sg-message__badge';
@@ -44,7 +50,7 @@ export function renderMessageElement(key, vars = {}, opts = {}) {
 
   const body = document.createElement('div');
   body.className = 'sg-message__body';
-  body.innerHTML = formatMessageHtml(msg.raw.text, vars);
+  body.innerHTML = formatMessageHtml(msg.raw.text, safeVars);
 
   if (msg.action?.href) {
     body.append(document.createTextNode(' '));
@@ -56,6 +62,49 @@ export function renderMessageElement(key, vars = {}, opts = {}) {
   }
 
   wrap.append(badge, body);
+  return wrap;
+}
+
+export function renderScanStateElement(opts = {}) {
+  const kinds = MESSAGES_CATALOG.scanStates?.kinds || {};
+  const def = kinds[opts.kind] || kinds.unknown || { tone: 'secondary', icon: 'circle-question' };
+  const tone = opts.tone || def.tone || 'secondary';
+  const wrap = document.createElement('div');
+  wrap.className = `sg-message sg-message--${tone}${opts.className ? ` ${opts.className}` : ''}`;
+  if (opts.id) wrap.id = opts.id;
+  if (opts.kind) wrap.dataset.kind = opts.kind;
+
+  const badge = document.createElement('span');
+  badge.className = 'sg-message__badge';
+  badge.setAttribute('aria-hidden', 'true');
+  badge.innerHTML = messageIconSvg(def.icon);
+
+  const bodyWrap = document.createElement('div');
+  bodyWrap.className = 'sg-message__body';
+
+  const appendPart = (into, part) => {
+    if (part === undefined || part === null || part === '') return;
+    into.appendChild(typeof part === 'string' ? document.createTextNode(part) : part);
+  };
+
+  if (opts.heading) {
+    const h2 = document.createElement('h2');
+    h2.className = `sg-message__heading${opts.headingClass ? ` ${opts.headingClass}` : ''}`;
+    appendPart(h2, opts.heading);
+    bodyWrap.appendChild(h2);
+  }
+  if (opts.body) {
+    const content = document.createElement('div');
+    content.className = 'sg-message__content';
+    appendPart(content, opts.body);
+    bodyWrap.appendChild(content);
+  }
+
+  bodyWrap.querySelectorAll('a:not(.sg-message__link):not(.btn)').forEach((a) => {
+    a.classList.add('sg-message__link');
+  });
+
+  wrap.append(badge, bodyWrap);
   return wrap;
 }
 
@@ -105,7 +154,8 @@ export function showToast({ severity = 'success', text = '', title = '' } = {}) 
 }
 
 export function confirmDialog({ key = 'site.remove.confirm', vars = {} } = {}) {
-  const msg = getMessage(key, vars);
+  const safeVars = cleanMessageVars(vars);
+  const msg = getMessage(key, safeVars);
   const opener = document.activeElement;
   const id = `sg-confirm-${Date.now()}`;
   const dialog = document.createElement('dialog');
@@ -119,12 +169,12 @@ export function confirmDialog({ key = 'site.remove.confirm', vars = {} } = {}) {
   const h2 = document.createElement('h2');
   h2.className = 'sg-dialog__title';
   h2.id = `${id}-title`;
-  h2.innerHTML = formatMessageHtml(msg.raw.title, vars);
+  h2.innerHTML = formatMessageHtml(msg.raw.title, safeVars);
 
   const desc = document.createElement('p');
   desc.className = 'sg-dialog__desc';
   desc.id = `${id}-desc`;
-  desc.innerHTML = formatMessageHtml(msg.raw.text, vars);
+  desc.innerHTML = formatMessageHtml(msg.raw.text, safeVars);
 
   const actions = document.createElement('div');
   actions.className = 'sg-dialog__actions';
@@ -167,7 +217,7 @@ export function confirmDialog({ key = 'site.remove.confirm', vars = {} } = {}) {
 
 function clearSingleField(input) {
   input.removeAttribute('aria-invalid');
-  input.classList.remove('sg-is-invalid');
+  input.classList.remove('sg-is-invalid', 'is-invalid');
   const id = input.dataset.sgErrorId;
   if (!id) return;
   document.getElementById(id)?.remove();
@@ -190,13 +240,13 @@ export function showFieldErrors(form, errors = {}) {
   clearFieldErrors(form);
   const shown = [];
 
-  for (const [name, spec] of Object.entries(errors)) {
+  for (const [name, spec] of Object.entries(errors || {})) {
     const escName = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(name) : name;
     const input = form.querySelector(`[name="${escName}"]`) || form.querySelector(`#${escName}`);
     if (!input) continue;
 
     const rawKey = typeof spec === 'string' ? spec : spec.key;
-    const vars = typeof spec === 'string' ? {} : (spec.vars || {});
+    const vars = cleanMessageVars(typeof spec === 'string' ? {} : (spec.vars || {}));
     const knownKey = MESSAGES_CATALOG.entries[rawKey] ? rawKey : 'form.field.invalid';
     const msg = getMessage(knownKey, vars);
 
@@ -214,7 +264,7 @@ export function showFieldErrors(form, errors = {}) {
 
     if (!isWarning) {
       input.setAttribute('aria-invalid', 'true');
-      input.classList.add('sg-is-invalid');
+      input.classList.add('sg-is-invalid', 'is-invalid');
     }
     input.dataset.sgErrorId = errId;
     input.setAttribute('aria-describedby', `${input.getAttribute('aria-describedby') || ''} ${errId}`.trim());
@@ -304,6 +354,7 @@ if (typeof document !== 'undefined') {
       get: getMessage,
       text: formatMessageText,
       render: renderMessageElement,
+      scanState: renderScanStateElement,
       confirm: confirmDialog,
       toast: showToast,
     };

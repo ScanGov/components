@@ -79,6 +79,10 @@
   flex: 1 1 auto;
 }
 
+.sg-message code {
+  color: inherit;
+}
+
 .sg-message__heading {
   margin: 0 0 0.35rem;
   font-family: var(--sg-font-bold);

@@ -9,11 +9,13 @@ export const TOKEN_GROUPS = [
     tokens: [
       { name: '--sg-bg', dark: '#1a1b2e', light: '#ffffff', bootstrap: '--bs-body-bg', kind: 'surface', usage: 'Primary page background.' },
       { name: '--sg-bg-subtle', dark: '#13141f', light: '#f4f6f9', bootstrap: '--bs-body-secondary-bg', kind: 'surface', usage: 'Recessed panels, sidebars, code toolbars, and closed data-table summaries.' },
-      { name: '--sg-surface-raised', dark: '#21233a', light: '#ffffff', bootstrap: '(card surface)', kind: 'surface', usage: 'Neutral cards, table headers, and elevated toolbars.' },
+      { name: '--sg-surface-raised', dark: '#202238', light: '#ffffff', bootstrap: '(card surface)', kind: 'surface', usage: 'Neutral cards, table headers, and elevated toolbars.' },
       { name: '--sg-text', dark: '#ffffff', light: '#13171f', bootstrap: '--bs-body-color', kind: 'text', usage: 'Primary body and heading text (>= 15:1 contrast on --sg-bg).' },
       { name: '--sg-text-muted', dark: '#b8bcc6', light: '#424b5c', bootstrap: '--bs-secondary-color', kind: 'text', usage: 'Subtitles, axis ticks, timestamps, and caveats (>= 7:1 contrast on --sg-bg and --sg-bg-subtle).' },
-      { name: '--sg-border', dark: 'rgba(255, 255, 255, 0.14)', light: '#d5dce8', bootstrap: '--bs-border-color', kind: 'border', usage: 'Card borders, table cells, and chart grid baselines.' },
-      { name: '--sg-border-strong', dark: 'rgba(255, 255, 255, 0.26)', light: '#94a3b8', bootstrap: '(form border)', kind: 'border', usage: 'Form inputs, badges, and interactive frame boundaries.' },
+      { name: '--sg-code-color', dark: '#ee9fc6', light: '#9c1c5a', bootstrap: '--bs-code-color', kind: 'text', usage: 'Inline code ink (>= 7:1 contrast on page and card surfaces).' },
+      { name: '--sg-border', dark: 'rgba(255, 255, 255, 0.10)', light: '#d5dce8', bootstrap: '--bs-border-color', kind: 'border', usage: 'Card borders, table cells, and chart grid baselines.' },
+      { name: '--sg-border-strong', dark: 'rgba(255, 255, 255, 0.22)', light: '#94a3b8', bootstrap: '(form border)', kind: 'border', usage: 'Form inputs, badges, and interactive frame boundaries.' },
+      { name: '--sg-control-border', dark: '#9ca3ab', light: '#6b7280', bootstrap: '--sg-control-border', kind: 'border', usage: 'Checkbox and radio button borders (>= 3:1 non-text contrast).' },
     ],
   },
   {
@@ -30,7 +32,7 @@ export const TOKEN_GROUPS = [
   {
     id: 'status-colors',
     title: 'Status and grade pairs',
-    description: 'Paired background and foreground tokens for A to F grades. Always pair status color with a visible letter grade or text label.',
+    description: 'Paired background and foreground tokens for A to F grades and task callouts. Always pair status color with a visible letter grade or text label.',
     tokens: [
       { name: '--sg-status-success-bg', dark: '#98ba2e', light: '#165e2a', bootstrap: '--bs-success', kind: 'pair', fgToken: '--sg-status-success-fg', usage: 'Grade A (90 to 100) fill. Paired with #13171f ink in dark (8.03:1) and #ffffff in light (7.87:1).' },
       { name: '--sg-status-success-fg', dark: '#13171f', light: '#ffffff', bootstrap: '--bs-text-success', kind: 'text', usage: 'Foreground ink on --sg-status-success-bg.' },
@@ -40,6 +42,8 @@ export const TOKEN_GROUPS = [
       { name: '--sg-status-danger-fg', dark: '#13171f', light: '#ffffff', bootstrap: '--bs-text-danger', kind: 'text', usage: 'Foreground ink on --sg-status-danger-bg.' },
       { name: '--sg-status-inaccessible-bg', dark: '#a0a8b2', light: '#4b5563', bootstrap: '--sg-inaccessible-bg', kind: 'pair', fgToken: '--sg-status-inaccessible-fg', usage: 'Unreachable or unscanned sites (7.47:1 with #13171f dark, 7.56:1 with #ffffff light).' },
       { name: '--sg-status-inaccessible-fg', dark: '#13171f', light: '#ffffff', bootstrap: '--sg-on-inaccessible', kind: 'text', usage: 'Foreground ink on --sg-status-inaccessible-bg.' },
+      { name: '--sg-status-info-bg', dark: '#2672de', light: '#58b4ff', bootstrap: '--sg-info-bg', kind: 'mark', usage: 'Tasks card and informational status fill.' },
+      { name: '--sg-status-info-fg', dark: '#ffffff', light: '#13171f', bootstrap: '--sg-on-info', kind: 'text', usage: 'Foreground ink on --sg-status-info-bg.' },
     ],
   },
   {
@@ -56,6 +60,11 @@ export const TOKEN_GROUPS = [
       { name: '--sg-indicator-security', dark: '#d95926', light: '#eb6834', bootstrap: '--sg-indicator-security', kind: 'mark', usage: 'Security single-series hue (.sg-series-security).' },
       { name: '--sg-indicator-usability', dark: '#b565d1', light: '#4a3aa7', bootstrap: '--sg-indicator-usability', kind: 'mark', usage: 'Usability single-series hue (.sg-series-usability).' },
       { name: '--sg-indicator-readability', dark: '#e63b7a', light: '#c2185b', bootstrap: '--sg-indicator-readability', kind: 'mark', usage: 'Readability single-series hue (.sg-series-readability); place last in side-by-side topic grids.' },
+      { name: '--sg-trend-accessibility', dark: '#a8f2ff', light: '#1a6fa0', bootstrap: '--sg-trend-accessibility', kind: 'mark', usage: 'Accessibility trend line in multi-series score history charts.' },
+      { name: '--sg-trend-botability', dark: '#e7f434', light: '#8a6500', bootstrap: '--sg-trend-botability', kind: 'mark', usage: 'Botability trend line in multi-series score history charts.' },
+      { name: '--sg-trend-security', dark: '#ff8d7b', light: '#c0392b', bootstrap: '--sg-trend-security', kind: 'mark', usage: 'Security trend line in multi-series score history charts.' },
+      { name: '--sg-trend-usability', dark: '#d5bfff', light: '#6b3fa0', bootstrap: '--sg-trend-usability', kind: 'mark', usage: 'Usability trend line in multi-series score history charts.' },
+      { name: '--sg-trend-readability', dark: '#ffb3d1', light: '#c2185b', bootstrap: '--sg-trend-readability', kind: 'mark', usage: 'Readability trend line in multi-series score history charts.' },
     ],
   },
   {
@@ -70,8 +79,8 @@ export const TOKEN_GROUPS = [
       { name: '--sg-radius', dark: '0.375rem', light: '0.375rem', bootstrap: '--bs-border-radius', kind: 'meta', usage: 'Cards, buttons, and inputs.' },
       { name: '--sg-radius-lg', dark: '0.5rem', light: '0.5rem', bootstrap: '--bs-border-radius-lg', kind: 'meta', usage: 'Preview stages and tab containers.' },
       { name: '--sg-shadow-sm', dark: '0 0.0625rem 0.125rem rgba(0,0,0,0.16)', light: '0.0625rem 0.0625rem 0 0 rgba(0,0,0,0.12)', bootstrap: '--bs-shadow-sm', kind: 'meta', usage: 'Compact toolbar buttons.' },
-      { name: '--sg-shadow', dark: '0 0.25rem 0.5rem rgba(0,0,0,0.25)', light: '0.25rem 0.25rem 0 0 rgba(0,0,0,0.18)', bootstrap: '--bs-shadow', kind: 'meta', usage: 'Standard and grade cards.' },
-      { name: '--sg-shadow-hover', dark: '0 0.375rem 0.75rem rgba(0,0,0,0.65)', light: '0.25rem 0.25rem 0 0 rgba(0,0,0,0.85)', bootstrap: '--bs-box-shadow-hover', kind: 'meta', usage: 'Interactive link card hover elevation.' },
+      { name: '--sg-shadow', dark: '0 0.25rem 0.5rem rgba(0,0,0,0.25)', light: '0.25rem 0.25rem 0 0 rgba(0,0,0,0.20)', bootstrap: '--bs-shadow', kind: 'meta', usage: 'Standard and grade cards.' },
+      { name: '--sg-shadow-hover', dark: '0 0.25rem 0.5rem rgba(0,0,0,1)', light: '0.25rem 0.25rem 0 0 rgba(0,0,0,1)', bootstrap: '--bs-box-shadow-hover', kind: 'meta', usage: 'Interactive link card hover elevation.' },
     ],
   },
 ];
