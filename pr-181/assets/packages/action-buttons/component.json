@@ -1,0 +1,42 @@
+{
+  "slug": "action-buttons",
+  "title": "Document and page action buttons",
+  "category": "ui",
+  "delivery": "template-and-element",
+  "deliveryLabel": "Zero-JS toolbar markup + <sg-action-buttons> export & clipboard runtime",
+  "summary": "Secondary icon-and-label toolbar for Edit, Copy link, Copy (Text, Markdown), Download (HTML, JSON, Markdown, Text, Word .docx), Print, and Reset with inline check feedback.",
+  "requiresClientJs": false,
+  "stylesheets": ["action-buttons.css"],
+  "clientScripts": ["client.js"],
+  "sourceFiles": ["index.js", "client.js", "action-buttons.css"],
+  "classTokens": [
+    { "selector": ".sg-actions-wrap, .sg-actions-bar", "tokens": "--sg-border", "notes": "Flex toolbar row with subtle bottom rule matching reports and policy tools." },
+    { "selector": ".sg-action-btn", "tokens": "--sg-bg, --sg-text, --sg-border-strong, --sg-radius, --sg-shadow-sm", "notes": "ScanGov secondary button style; inverts ink and background on hover." },
+    { "selector": ".sg-action-menu, .sg-action-menu__list", "tokens": "--sg-surface-raised, --sg-border-strong, --sg-shadow, --sg-link", "notes": "Native <details> Copy and Download menus that open without Popper or Bootstrap JS." }
+  ],
+  "bootstrapUsage": {
+    "withoutBootstrap": "Load tokens.css + action-buttons.css and @scangov/action-buttons/client. Builds Markdown, JSON, HTML, Text, and .docx in the browser with zero external dependencies.",
+    "withBootstrap": "Replaces action-buttons.html and actions.html while sharing catalog announcements with window.sgMessages if present."
+  },
+  "props": [
+    { "name": "contentSelector", "type": "string", "default": "\"\"", "description": "CSS selector for the article or policy body exported by Copy and Download." },
+    { "name": "filename", "type": "string", "default": "\"document\"", "description": "Base download filename before the YYYY-MM-DD date suffix." },
+    { "name": "copyFormats", "type": "Array<\"text\" | \"md\">", "default": "[\"text\", \"md\"]", "description": "Clipboard export formats offered in the Copy menu." },
+    { "name": "downloadFormats", "type": "Array<string>", "default": "[\"html\", \"json\", \"md\", \"txt\", \"docx\"]", "description": "File formats offered in the Download menu." },
+    { "name": "editHref / resetHref", "type": "string", "default": "\"\"", "description": "Optional Edit and Reset links." }
+  ],
+  "examples": {
+    "html": "<link rel=\"stylesheet\" href=\"/css/tokens.css\">\n<link rel=\"stylesheet\" href=\"/css/action-buttons.css\">\n<script type=\"module\" src=\"/js/action-buttons-client.js\"></script>\n\n<sg-action-buttons class=\"sg-actions-wrap\">\n  <div class=\"sg-actions-bar\" data-actions data-content=\"#policy-doc\" data-filename=\"accessibility-statement\">\n    <button type=\"button\" class=\"sg-action-btn\" data-action=\"copy-link\" aria-label=\"Copy link\">Copy link</button>\n  </div>\n  <span class=\"sg-visually-hidden\" data-action-status role=\"status\" aria-live=\"polite\"></span>\n</sg-action-buttons>",
+    "eleventy": "// eleventy.config.js\nimport { renderActionButtons } from '@scangov/action-buttons';\n\neleventyConfig.addShortcode('sgActionButtons', renderActionButtons);\n\n// Usage: {% sgActionButtons { contentSelector: '#policy-content', filename: 'accessibility-policy' } %}",
+    "vue": "<script setup>\nimport '@scangov/tokens/tokens.css';\nimport '@scangov/action-buttons/action-buttons.css';\nimport '@scangov/action-buttons/client';\nimport { renderActionButtons } from '@scangov/action-buttons';\n</script>\n\n<template>\n  <div v-html=\"renderActionButtons({ contentSelector: '#doc-body', filename: 'report' })\" />\n</template>",
+    "svelte": "<script>\n  import '@scangov/tokens/tokens.css';\n  import '@scangov/action-buttons/action-buttons.css';\n  import '@scangov/action-buttons/client';\n  import { renderActionButtons } from '@scangov/action-buttons';\n</script>\n\n{@html renderActionButtons({ contentSelector: '#doc-body', filename: 'report' })}",
+    "preact": "import '@scangov/tokens/tokens.css';\nimport '@scangov/action-buttons/action-buttons.css';\nimport '@scangov/action-buttons/client';\nimport { renderActionButtons } from '@scangov/action-buttons';\n\nexport function ReportActions() {\n  return <div dangerouslySetInnerHTML={{ __html: renderActionButtons({ contentSelector: '#doc-body', filename: 'report' }) }} />;\n}"
+  },
+  "screenReader": {
+    "validatedVersion": null,
+    "reviewedAt": null,
+    "reviewer": "",
+    "assistiveTech": "",
+    "notes": ""
+  }
+}
