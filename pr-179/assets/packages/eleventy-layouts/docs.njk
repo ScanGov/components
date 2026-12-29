@@ -1,0 +1,34 @@
+{# Three-column documentation layout for 11ty sites (@scangov/eleventy-layouts) #}
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  {% sgDocumentHead {
+    siteTitle: site.title,
+    siteUrl: site.url,
+    pageUrl: page.url,
+    title: title,
+    description: description
+  } %}
+  {% include "./schema-docs.njk" %}
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  {% sgSiteHeader { siteTitle: site.title, siteUrl: site.url, pageUrl: page.url, nav: nav } %}
+  <main id="main-content" tabindex="-1">
+    <article class="sg-docs-layout">
+      <div class="sg-docs-layout__sidenav">
+        {% sgSidenav sidenav, { currentUrl: page.url, ariaLabel: "Documentation sections" } %}
+      </div>
+      <div class="sg-docs-layout__content" id="post">
+        {% sgPageHeader { title: title, description: description, tags: tags } %}
+        {% sgActionButtons { contentSelector: "#post", filename: page.fileSlug or "guide" } %}
+        {{ content | safe }}
+      </div>
+      <div class="sg-docs-layout__toc">
+        {% if headings %}{% sgToc headings %}{% endif %}
+      </div>
+    </article>
+  </main>
+  {% sgSiteFooter { columns: footer, orgName: site.org, orgUrl: site["org-url"] } %}
+</body>
+</html>
