@@ -36,6 +36,27 @@ const SEVERITY_ICON = {
   secondary: 'circle-question',
 };
 
+export function hasMessage(key, catalog = MESSAGES_CATALOG) {
+  return Boolean(catalog?.entries && Object.hasOwn(catalog.entries, key));
+}
+
+export function cleanMessageVars(vars, catalog = MESSAGES_CATALOG) {
+  const clean = {};
+  if (!vars || typeof vars !== 'object') return clean;
+  const allowed = catalog?.placeholders;
+  if (Array.isArray(allowed)) {
+    for (const name of allowed) {
+      const value = vars[name];
+      if (typeof value === 'string' || typeof value === 'number') clean[name] = value;
+    }
+    return clean;
+  }
+  for (const [name, value] of Object.entries(vars)) {
+    if (typeof value === 'string' || typeof value === 'number') clean[name] = value;
+  }
+  return clean;
+}
+
 function fillText(words, vars = {}) {
   return String(words ?? '').replace(/\{(\w+)\}/g, (match, name) => (
     vars && vars[name] !== undefined && vars[name] !== null ? String(vars[name]) : match
@@ -106,8 +127,11 @@ export function messageIconSvg(iconName = 'circle-info') {
  * Domains and emails automatically wrap in <code> and never execute raw HTML.
  */
 export function renderMessage(key, vars = {}, options = {}) {
-  const msg = getMessage(key, vars, options.catalog || MESSAGES_CATALOG);
+  const catalog = options.catalog || MESSAGES_CATALOG;
+  const safeVars = cleanMessageVars(vars, catalog);
+  const msg = getMessage(key, safeVars, catalog);
   const role = options.staticPreview ? '' : roleForMessage(msg, options);
+  const shouldFocus = (msg.type === 'summary' || (msg.type === 'page' && msg.severity === 'danger')) && !options.staticPreview;
   const iconKey = msg.type === 'progress'
     ? 'compact-disc'
     : (SEVERITY_ICON[msg.severity] || 'circle-info');
@@ -116,18 +140,23 @@ export function renderMessage(key, vars = {}, options = {}) {
     options.id ? `id="${esc(options.id)}"` : '',
     role ? `role="${role}"` : '',
     msg.type === 'progress' && !options.staticPreview ? 'aria-busy="true"' : '',
-    (msg.type === 'summary' || (msg.type === 'page' && msg.severity === 'danger')) && !options.staticPreview
-      ? 'tabindex="-1"'
-      : '',
+    shouldFocus ? 'tabindex="-1" data-message-focus' : '',
+    `data-message="${esc(msg.key)}"`,
   ].filter(Boolean).join(' ');
 
-  const actionHtml = msg.action?.href
-    ? ` <a class="sg-message__link" href="${esc(msg.action.href)}">${esc(msg.action.label)}</a>.`
+  const link = options.action
+    ? {
+        ...options.action,
+        ...(options.action.href ? { href: fillText(options.action.href, safeVars) } : {}),
+      }
+    : msg.action;
+  const actionHtml = link?.href
+    ? ` <a class="sg-message__link" href="${esc(link.href)}">${esc(link.label)}</a>.`
     : '';
 
   return `<div ${attrs}>`
     + `<span class="sg-message__badge" aria-hidden="true">${messageIconSvg(iconKey)}</span>`
-    + `<div class="sg-message__body">${formatMessageHtml(msg.raw.text, vars)}${actionHtml}</div>`
+    + `<div class="sg-message__body">${formatMessageHtml(msg.raw.text, safeVars)}${actionHtml}</div>`
     + `</div>`;
 }
 
@@ -138,7 +167,10 @@ export function renderScanState({
   kind = 'unknown',
   tone = '',
   heading = '',
+  headingHtml = '',
+  headingClass = '',
   headingLevel = 2,
+  body = '',
   bodyHtml = '',
   bodyText = '',
   id = '',
@@ -155,12 +187,18 @@ export function renderScanState({
     kind ? `data-kind="${esc(kind)}"` : '',
   ].filter(Boolean).join(' ');
 
-  const innerBody = bodyHtml || esc(bodyText);
+  const resolvedHeading = headingHtml || (heading ? esc(heading) : '');
+  const rawBody = bodyHtml || body || (bodyText ? esc(bodyText) : '');
+  const styledBody = String(rawBody)
+    .replace(/<a (?![^>]*\bclass=)/g, '<a class="sg-message__link" ')
+    .replace(/<a ([^>]*?)class="(?![^"]*\b(?:sg-message__link|btn)\b)/g, '<a $1class="sg-message__link ');
+  const hClass = `sg-message__heading${headingClass ? ` ${esc(headingClass)}` : ''}`;
+
   return `<div ${attrs}>`
     + `<span class="sg-message__badge" aria-hidden="true">${messageIconSvg(def.icon)}</span>`
     + `<div class="sg-message__body">`
-    + (heading ? `<h${h} class="sg-message__heading">${esc(heading)}</h${h}>` : '')
-    + (innerBody ? `<div class="sg-message__content">${innerBody}</div>` : '')
+    + (resolvedHeading ? `<h${h} class="${hClass}">${resolvedHeading}</h${h}>` : '')
+    + (styledBody ? `<div class="sg-message__content">${styledBody}</div>` : '')
     + `</div>`
     + `</div>`;
 }
@@ -172,22 +210,31 @@ export function renderConfirmDialog({
   id = 'sg-confirm-dialog',
   key = 'site.remove.confirm',
   vars = {},
+  form = '',
   formAction = '',
   headingLevel = 2,
   catalog = MESSAGES_CATALOG,
 } = {}) {
-  const msg = getMessage(key, vars, catalog);
+  const entry = catalog.entries?.[key];
+  if (!entry || entry.type !== 'confirm') return '';
+  const safeVars = cleanMessageVars(vars, catalog);
+  const msg = getMessage(key, safeVars, catalog);
   const h = Math.min(Math.max(Number(headingLevel) || 2, 2), 6);
   const actionClass = msg.severity === 'danger' ? 'sg-dialog-btn sg-dialog-btn--danger' : 'sg-dialog-btn sg-dialog-btn--primary';
   const confirmLabel = msg.action?.label || 'Continue';
-  const actionControl = formAction
-    ? `<form method="post" action="${esc(formAction)}" class="sg-dialog__form"><button type="submit" class="${actionClass}">${esc(confirmLabel)}</button></form>`
-    : `<button type="button" class="${actionClass}" data-confirm-accept>${esc(confirmLabel)}</button>`;
+  let actionControl;
+  if (form) {
+    actionControl = `<button type="submit" form="${esc(form)}" class="${actionClass}">${esc(confirmLabel)}</button>`;
+  } else if (formAction) {
+    actionControl = `<form method="post" action="${esc(formAction)}" class="sg-dialog__form"><button type="submit" class="${actionClass}">${esc(confirmLabel)}</button></form>`;
+  } else {
+    actionControl = `<button type="button" class="${actionClass}" data-confirm-accept>${esc(confirmLabel)}</button>`;
+  }
 
   return `<dialog class="sg-dialog" id="${esc(id)}" data-confirm aria-labelledby="${esc(id)}-title" aria-describedby="${esc(id)}-desc">`
     + `<div class="sg-dialog__surface">`
-    + `<h${h} class="sg-dialog__title" id="${esc(id)}-title">${formatMessageHtml(msg.raw.title, vars)}</h${h}>`
-    + `<p class="sg-dialog__desc" id="${esc(id)}-desc">${formatMessageHtml(msg.raw.text, vars)}</p>`
+    + `<h${h} class="sg-dialog__title" id="${esc(id)}-title">${formatMessageHtml(msg.raw.title, safeVars)}</h${h}>`
+    + `<p class="sg-dialog__desc" id="${esc(id)}-desc">${formatMessageHtml(msg.raw.text, safeVars)}</p>`
     + `<div class="sg-dialog__actions">`
     + actionControl
     + `<button type="button" class="sg-dialog-btn" data-confirm-close>Cancel</button>`

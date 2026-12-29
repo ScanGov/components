@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "sourceHash": "0facf72e15bf62a996902c08fde0b8dc7b0317fc1b5b1a31b82669f05fe5f907",
+  "sourceHash": "c2f7a908fe61792c86735ad8e62a8b17dc84350a846221e82bafa5c98b64a767",
   "status": "passed",
   "target": "/harness/grade-card/",
   "tool": "ramp-check",
@@ -20,5 +20,5 @@
   },
   "cellsChecked": 4,
   "findingsCount": 0,
-  "checkedAt": "2026-12-29T00:56:35.474Z"
+  "checkedAt": "2026-12-29T22:18:36.992Z"
 }

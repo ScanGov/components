@@ -7,10 +7,12 @@
   "style": "./pagination.css",
   "exports": {
     ".": "./index.js",
+    "./client": "./client.js",
     "./pagination.css": "./pagination.css"
   },
   "files": [
     "index.js",
+    "client.js",
     "pagination.css",
     "component.json",
     "verification.json"

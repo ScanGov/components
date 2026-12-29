@@ -1,5 +1,5 @@
 // Zero-JS breadcrumb renderers for @scangov/breadcrumbs:
-// - renderBreadcrumb(items): standard hierarchical breadcrumb trail
+// - renderBreadcrumb(items, options): standard or profile hierarchical breadcrumb trail
 // - renderProfileBreadcrumb(opts): ScanGov organization / scanned domain breadcrumb
 
 function esc(value) {
@@ -22,24 +22,37 @@ function slugify(value) {
 const POINTER_SVG = `<svg class="sg-breadcrumb__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 
 /**
- * Render a standard hierarchical breadcrumb trail (replaces breadcrumb-default.html).
+ * Render a hierarchical breadcrumb trail (replaces breadcrumb-default.html & app breadcrumb bars).
  *
- * @param {Array<{label: string, href?: string, current?: boolean}>} items
+ * @param {Array<{label?: string, href?: string, html?: string, current?: boolean}>} items
  * @param {object} [options]
  * @param {string} [options.ariaLabel="Breadcrumb"]
+ * @param {'default'|'profile'} [options.variant="default"]
+ * @param {boolean} [options.showPointer=false]
  */
-export function renderBreadcrumb(items = [], { ariaLabel = 'Breadcrumb' } = {}) {
+export function renderBreadcrumb(items = [], {
+  ariaLabel = 'Breadcrumb',
+  variant = 'default',
+  showPointer = false,
+} = {}) {
   if (!items.length) return '';
+  const isProfile = variant === 'profile';
   const listHtml = items.map((item, idx) => {
-    const isCurrent = item.current ?? idx === items.length - 1;
-    const content = item.href && !isCurrent
-      ? `<a class="sg-breadcrumb__link" href="${esc(item.href)}">${esc(item.label)}</a>`
-      : `<span class="sg-breadcrumb__current">${esc(item.label)}</span>`;
-    return `<li class="sg-breadcrumb__item"${isCurrent ? ' aria-current="page"' : ''}>${content}</li>`;
+    const isCurrent = item.current ?? (!item.html && !item.href && idx === items.length - 1);
+    const lead = showPointer && idx === 0 ? POINTER_SVG : '';
+    let content;
+    if (item.html) {
+      content = item.html;
+    } else if (item.href && !isCurrent) {
+      content = `<a class="sg-breadcrumb__link" href="${esc(item.href)}">${esc(item.label)}</a>`;
+    } else {
+      content = `<span class="sg-breadcrumb__current">${esc(item.label)}</span>`;
+    }
+    return `<li class="sg-breadcrumb__item"${isCurrent ? ' aria-current="page"' : ''}>${lead}${content}</li>`;
   }).join('');
 
-  return `<nav class="sg-breadcrumb-nav" aria-label="${esc(ariaLabel)}">`
-    + `<ol class="sg-breadcrumb">${listHtml}</ol>`
+  return `<nav class="sg-breadcrumb-nav${isProfile ? ' sg-breadcrumb-nav--profile' : ''}" aria-label="${esc(ariaLabel)}">`
+    + `<ol class="sg-breadcrumb${isProfile ? ' sg-breadcrumb--profile' : ''}">${listHtml}</ol>`
     + `</nav>`;
 }
 

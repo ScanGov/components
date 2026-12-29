@@ -68,15 +68,19 @@ sg-sortable-table,
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  width: 100%;
+  min-height: 2.75rem;
   padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
+  text-align: inherit;
   cursor: pointer;
 }
 
-.sg-table .sg-table-num .sg-sort-btn {
+.sg-table .sg-table-num .sg-sort-btn,
+.text-end .sg-sort-btn {
   justify-content: flex-end;
   width: 100%;
 }
