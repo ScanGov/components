@@ -86,8 +86,12 @@ for (const item of toTag) {
 }
 
 if (doPush) {
-  execFileSync('git', ['push', 'origin', ...toTag.map((t) => t.tag)], { cwd: ROOT, stdio: 'inherit' });
-  console.log(`Pushed ${toTag.length} tag(s) to origin.`);
+  // Push one tag per command: GitHub drops `on.push.tags` workflow events when
+  // more than 3 tags are pushed in a single `git push`.
+  for (const item of toTag) {
+    execFileSync('git', ['push', 'origin', item.tag], { cwd: ROOT, stdio: 'inherit' });
+    console.log(`Pushed tag ${item.tag} to origin.`);
+  }
 } else if (!doCreate) {
   console.log(`\nRun 'node scripts/release-tags.mjs --push' after pushing to main to publish ${toTag.length} release tag(s).`);
 }
