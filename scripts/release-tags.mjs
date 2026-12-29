@@ -19,7 +19,33 @@ const PKGS_DIR = path.join(ROOT, 'packages');
 const args = process.argv.slice(2);
 const doPush = args.includes('--push');
 const doCreate = doPush || args.includes('--create');
+const allowUnpushed = args.includes('--allow-unpushed');
 const filterSlugs = new Set(args.filter((a) => !a.startsWith('--')));
+
+if (doCreate) {
+  const dirty = execFileSync('git', ['status', '--porcelain', 'packages'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  if (dirty) {
+    console.error('Refusing to tag while packages/ has uncommitted changes:\n' + dirty);
+    console.error('\nCommit and push your package changes to main first, then re-run.');
+    process.exit(1);
+  }
+}
+
+if (doPush && !allowUnpushed) {
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  let onOriginMain = false;
+  try {
+    execFileSync('git', ['merge-base', '--is-ancestor', head, 'origin/main'], { cwd: ROOT, stdio: 'ignore' });
+    onOriginMain = true;
+  } catch {
+    onOriginMain = false;
+  }
+  if (!onOriginMain) {
+    console.error(`Refusing to push release tags: HEAD (${head.slice(0, 7)}) is not yet on origin/main.`);
+    console.error('Push/merge your branch to main (and git pull) first, then re-run `node scripts/release-tags.mjs --push`.');
+    process.exit(1);
+  }
+}
 
 const existingTags = new Set(
   execFileSync('git', ['tag', '-l'], { cwd: ROOT, encoding: 'utf8' })
@@ -63,5 +89,5 @@ if (doPush) {
   execFileSync('git', ['push', 'origin', ...toTag.map((t) => t.tag)], { cwd: ROOT, stdio: 'inherit' });
   console.log(`Pushed ${toTag.length} tag(s) to origin.`);
 } else if (!doCreate) {
-  console.log(`\nRun 'node scripts/release-tags.mjs --push' when ready to publish ${toTag.length} release tag(s).`);
+  console.log(`\nRun 'node scripts/release-tags.mjs --push' after pushing to main to publish ${toTag.length} release tag(s).`);
 }

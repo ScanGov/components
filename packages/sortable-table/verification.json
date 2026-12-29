@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "sourceHash": "9cb29903edc017dc6e385219a8ee96e79902606671781171d9f54660d9fc6ac6",
+  "version": "0.1.1",
+  "sourceHash": "049479974783b1e360b7492632e18710a8d6641910bd1b2286d19a3616529f12",
   "status": "passed",
   "target": "/harness/sortable-table/",
   "tool": "ramp-check",

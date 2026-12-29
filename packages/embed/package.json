@@ -1,6 +1,6 @@
 {
   "name": "@scangov/embed",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Privacy-preserving click-to-load video/map <sg-embed>, native audio player with transcript disclosure, and captioned figure renderer.",
   "type": "module",
   "main": "./index.js",

@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "sourceHash": "c2f7a908fe61792c86735ad8e62a8b17dc84350a846221e82bafa5c98b64a767",
+  "version": "0.1.1",
+  "sourceHash": "d64aef2b5929e9d840985a9c85c14e6f13a814c92e330010dea62acc8a66e432",
   "status": "passed",
   "target": "/harness/grade-card/",
   "tool": "ramp-check",

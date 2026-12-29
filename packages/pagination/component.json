@@ -6,23 +6,66 @@
   "deliveryLabel": "Zero-JS HTML renderers (static links or client buttons)",
   "summary": "Windowed pagination with ellipses and page count summary for multi-page rankings, plus ScanGov topic filter pills and folder-style switcher tabs.",
   "requiresClientJs": false,
-  "stylesheets": ["pagination.css"],
-  "sourceFiles": ["index.js", "pagination.css"],
+  "stylesheets": [
+    "pagination.css"
+  ],
+  "sourceFiles": [
+    "index.js",
+    "pagination.css",
+    "client.js"
+  ],
   "classTokens": [
-    { "selector": ".sg-pagination, .sg-page-link", "tokens": "--sg-bg, --sg-text, --sg-border-strong, --sg-primary, --sg-primary-text", "notes": "Tabular-numeral page links and buttons; active item switches to dark ink fill in light mode." },
-    { "selector": ".sg-page-ellipsis, .sg-pagination-summary", "tokens": "--sg-text-muted, --sg-border", "notes": "Gap indicator and Page X of Y footer." },
-    { "selector": ".sg-filter-pills, .sg-filter-pill", "tokens": "--sg-bg, --sg-text, --sg-border-strong, --sg-shadow-sm, --sg-font-mono", "notes": "Topic filter pills and folder-style tabs used on standards and rankings switchers." }
+    {
+      "selector": ".sg-pagination, .sg-page-link",
+      "tokens": "--sg-bg, --sg-text, --sg-border-strong, --sg-primary, --sg-primary-text",
+      "notes": "Tabular-numeral page links and buttons; active item switches to dark ink fill in light mode."
+    },
+    {
+      "selector": ".sg-page-ellipsis, .sg-pagination-summary",
+      "tokens": "--sg-text-muted, --sg-border",
+      "notes": "Gap indicator and Page X of Y footer."
+    },
+    {
+      "selector": ".sg-filter-pills, .sg-filter-pill",
+      "tokens": "--sg-bg, --sg-text, --sg-border-strong, --sg-shadow-sm, --sg-font-mono",
+      "notes": "Topic filter pills and folder-style tabs used on standards and rankings switchers."
+    }
   ],
   "bootstrapUsage": {
     "withoutBootstrap": "Load tokens.css + pagination.css. Works in static HTML (`mode: \"link\"`) and client tables (`mode: \"button\"`).",
     "withBootstrap": "Replaces pagination.html, pagination.mjs, and filter-pill.html without leaking Bootstrap .page-link overrides."
   },
   "props": [
-    { "name": "currentPage", "type": "number", "default": "1", "description": "1-based active page number." },
-    { "name": "totalPages", "type": "number", "default": "1", "description": "Total page count; returns empty string when 1 or less." },
-    { "name": "mode", "type": "\"link\" | \"button\"", "default": "\"link\"", "description": "Emits <a href> links for static builds or <button data-page> controls for interactive views." },
-    { "name": "windowRadius", "type": "number", "default": "2", "description": "Pages shown on each side of currentPage before collapsing into ellipses." },
-    { "name": "variant", "type": "\"pills\" | \"tabs\"", "default": "\"pills\"", "description": "Visual treatment for renderFilterPills()." }
+    {
+      "name": "currentPage",
+      "type": "number",
+      "default": "1",
+      "description": "1-based active page number."
+    },
+    {
+      "name": "totalPages",
+      "type": "number",
+      "default": "1",
+      "description": "Total page count; returns empty string when 1 or less."
+    },
+    {
+      "name": "mode",
+      "type": "\"link\" | \"button\"",
+      "default": "\"link\"",
+      "description": "Emits <a href> links for static builds or <button data-page> controls for interactive views."
+    },
+    {
+      "name": "windowRadius",
+      "type": "number",
+      "default": "2",
+      "description": "Pages shown on each side of currentPage before collapsing into ellipses."
+    },
+    {
+      "name": "variant",
+      "type": "\"pills\" | \"tabs\"",
+      "default": "\"pills\"",
+      "description": "Visual treatment for renderFilterPills()."
+    }
   ],
   "examples": {
     "html": "<link rel=\"stylesheet\" href=\"/css/tokens.css\">\n<link rel=\"stylesheet\" href=\"/css/pagination.css\">\n\n<div class=\"sg-pagination-wrap\">\n  <nav aria-label=\"Page navigation\">\n    <ul class=\"sg-pagination\">\n      <li class=\"sg-page-item\"><a class=\"sg-page-link\" href=\"/rankings/counties/4/\">Previous</a></li>\n      <li class=\"sg-page-item\"><a class=\"sg-page-link\" href=\"/rankings/counties/\">1</a></li>\n      <li class=\"sg-page-item\"><span class=\"sg-page-ellipsis\" aria-hidden=\"true\">…</span></li>\n      <li class=\"sg-page-item\"><a class=\"sg-page-link is-active\" href=\"/rankings/counties/5/\" aria-current=\"page\">5</a></li>\n      <li class=\"sg-page-item\"><a class=\"sg-page-link\" href=\"/rankings/counties/6/\">Next</a></li>\n    </ul>\n  </nav>\n  <p class=\"sg-pagination-summary\">Page 5 of 29</p>\n</div>",

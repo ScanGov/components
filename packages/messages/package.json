@@ -1,6 +1,6 @@
 {
   "name": "@scangov/messages",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ScanGov plain-language message catalog, inline status/scan-state alerts, native confirm <dialog>, toasts, and accessible form field errors.",
   "type": "module",
   "main": "./index.js",
