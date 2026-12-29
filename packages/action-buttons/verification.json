@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "sourceHash": "b4a00806805b3523b2f1ef41acf273b491f34356318be2d91201b672abbab2f3",
+  "version": "0.1.1",
+  "sourceHash": "1bd2148251ab75a8a909440a13a2294d1dcce8622d6036c7d557e19c55b6c816",
   "status": "passed",
   "target": "/harness/action-buttons/",
   "tool": "ramp-check",

@@ -1,6 +1,6 @@
 {
   "name": "@scangov/site-footer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ScanGov multi-column site footer, scroll-aware CTA band, connect and related callouts, and 404 helper block.",
   "type": "module",
   "main": "./index.js",

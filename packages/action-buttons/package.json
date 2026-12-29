@@ -1,6 +1,6 @@
 {
   "name": "@scangov/action-buttons",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ScanGov document and page action toolbar (Edit, Copy link, Copy, Download HTML/JSON/Markdown/Text/DOCX, Print, Reset) with zero Bootstrap JS.",
   "type": "module",
   "main": "./index.js",

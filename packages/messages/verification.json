@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "sourceHash": "b1a6d5cd9405caafea950a5a2ef494894691b3dbe97e12d8c28337e8c0d95cea",
+  "version": "0.1.1",
+  "sourceHash": "965df0fa036261cf9ad7f0bf95eccf31ef9d7c50a863a34d69fd8214465e3fa8",
   "status": "passed",
   "target": "/harness/messages/",
   "tool": "ramp-check",

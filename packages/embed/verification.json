@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "sourceHash": "8076e879613eac418e338c7b37eb835dd5b744972e1ffa40ab515d40ce39cd47",
+  "version": "0.1.1",
+  "sourceHash": "040e6d2021fc861f11957415b9060a35c904e77d9d8fc113ddce0ed71b940d26",
   "status": "passed",
   "target": "/harness/embed/",
   "tool": "ramp-check",

@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "sourceHash": "51274d50045f427dec9a2673b1daaff5c64df5ff3105dc05fc0ca8253bb26ecd",
+  "version": "0.1.1",
+  "sourceHash": "d8243ad810c68617479c40050cd1e4e72b4b5b80e2ebcd9094ec0097ff59f6d4",
   "status": "passed",
   "target": "/harness/breadcrumbs/",
   "tool": "ramp-check",

@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "sourceHash": "5b78154ff387d99dce30a0ec7d50d6d6a0fc03566413efd19c132aa58c1bcc88",
+  "version": "0.1.1",
+  "sourceHash": "f359216979288ae636ad71c7be5b795b3b8dd41c08892acfe390e72540e76040",
   "status": "passed",
   "target": "/harness/tokens/",
   "tool": "ramp-check",
