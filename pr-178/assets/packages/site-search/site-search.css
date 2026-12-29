@@ -1,0 +1,108 @@
+/* @scangov/site-search — Search box and client results list backed by @scangov/tokens */
+
+sg-search {
+  display: block;
+}
+
+.sg-search-form {
+  max-width: 38rem;
+}
+
+.sg-search-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--sg-text);
+}
+
+.sg-search-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.sg-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.85rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--sg-border-strong);
+  border-right: 0;
+  border-radius: var(--sg-radius-lg) 0 0 var(--sg-radius-lg);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: var(--sg-font-sans);
+  font-size: 1rem;
+}
+
+.sg-search-input:focus-visible {
+  position: relative;
+  z-index: 2;
+}
+
+/* Monochrome ink button matching ScanGov's .search-form .btn-primary */
+.sg-search-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: 0.55rem 1.25rem;
+  border: 1px solid var(--sg-text);
+  border-radius: 0 var(--sg-radius-lg) var(--sg-radius-lg) 0;
+  background: var(--sg-text);
+  color: var(--sg-bg);
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.sg-search-submit:hover {
+  filter: opacity(0.88);
+}
+
+.sg-search-status {
+  margin: 0.85rem 0 0;
+  font-size: 0.9rem;
+  color: var(--sg-text-muted);
+}
+
+.sg-search-status:empty {
+  display: none;
+}
+
+.sg-search-results {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+  max-width: 44rem;
+}
+
+.sg-search-results:empty {
+  display: none;
+}
+
+.sg-search-result {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+  background: var(--sg-bg-subtle);
+}
+
+.sg-search-result__link {
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--sg-link);
+}
+
+.sg-search-result__snippet {
+  margin: 0.35rem 0 0;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: var(--sg-text-muted);
+}

@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Site header, sidenav, and table of contents (v0.1.0) - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-178/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-178/assets/catalog.css">
+  <link rel="stylesheet" href="/components/pr-178/assets/packages/nav-menu/nav-menu.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-178/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-178/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-178/">Components</a></li>
+          <li><a href="/components/pr-178/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-178/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-178/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-178/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-178/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <nav aria-label="Breadcrumb">
+      <ol class="sg-doc-breadcrumb">
+        <li><a href="/components/pr-178/">Components</a></li>
+        <li>UI components</li>
+        <li aria-current="page">Site header, sidenav, and table of contents</li>
+      </ol>
+    </nav>
+
+    <h1>Site header, sidenav, and table of contents</h1>
+    <p class="sg-doc-lead">Pre-rendered ScanGov cross-property tab strip, primary navbar with native &lt;details&gt; submenus, open borderless sidenav, and scroll-spy table of contents.</p>
+    <ul class="sg-doc-meta-list">
+      <li>Package: @scangov/nav-menu</li>
+      <li>Version: v0.1.0</li>
+      <li>Release tag: nav-menu-v0.1.0</li>
+      <li>Delivery: Zero-JS HTML renderers + &lt;sg-nav&gt; keyboard &amp; mobile enhancement</li>
+    </ul>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-178/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-178/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-178/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/nav-menu/" aria-current="page"><span>Site header, sidenav, and table of contents</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-178/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-178/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-178/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-178/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="interactive-preview">Interactive preview</h2>
+      <div class="sg-doc-stage">
+        <div class="sg-doc-toolbar">
+          <div class="sg-doc-toolgroup" role="group" aria-label="Example variant"><span class="sg-doc-toolgroup__label">Example</span><button type="button" class="sg-btn sg-btn--sm" data-fixture-btn="site-header" aria-pressed="true">Site header and property tabs</button><button type="button" class="sg-btn sg-btn--sm" data-fixture-btn="sidenav-and-toc" aria-pressed="false">Sidenav and table of contents</button></div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview surface theme">
+            <span class="sg-doc-toolgroup__label">Surface</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="inherit" aria-pressed="true">Match page</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview width">
+            <span class="sg-doc-toolgroup__label">Width</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="full" aria-pressed="true">Full</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="768" aria-pressed="false">768px</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="320" aria-pressed="false">320px</button>
+          </div>
+        </div>
+        <div class="sg-doc-canvas-outer">
+          <div class="sg-doc-canvas-inner">
+            <div class="sg-doc-fixture" data-fixture-panel="site-header"><header class="sg-site-header"><nav class="sg-sites-bar" aria-label="Preview ScanGov properties"><div class="sg-sites-bar__inner"><ul class="sg-sites-tabs"><li><a class="sg-sites-tab" href="https://scangov.com">ScanGov</a></li><li><a class="sg-sites-tab" href="https://standards.scangov.org">Standards</a></li><li><a class="sg-sites-tab is-active" href="https://scangov.org" aria-current="page">Project</a></li><li><a class="sg-sites-tab" href="https://docs.scangov.org">Docs</a></li><li><a class="sg-sites-tab" href="https://data.scangov.org">Data</a></li></ul></div></nav><sg-nav><nav class="sg-navbar" aria-label="Preview primary navigation"><div class="sg-navbar__inner"><a class="sg-navbar__brand" href="#brand-home"><svg class="sg-nav-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/><path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/><path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/><path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/></svg><span>Project ScanGov</span></a><button type="button" class="sg-nav-toggle nav-toggle" aria-expanded="false">Menu</button><ul class="sg-nav-list"><li class="sg-nav-item"><a class="sg-nav-link" href="/pulse/">Pulse</a></li><li class="sg-nav-item"><details class="sg-nav-submenu" name="preview-site-nav"><summary class="sg-nav-link">Rankings</summary><ul class="sg-nav-flyout"><li><a class="sg-nav-sublink" href="/rankings/states/">States</a></li><li><a class="sg-nav-sublink is-active" href="/rankings/counties/" aria-current="page">Counties</a></li><li><a class="sg-nav-sublink" href="/rankings/cities/">Cities</a></li></ul></details></li><li class="sg-nav-item"><a class="sg-nav-link" href="/methodology/">Methodology</a></li></ul></div></nav></sg-nav></header></div><div class="sg-doc-fixture" data-fixture-panel="sidenav-and-toc" hidden><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem;"><nav class="sg-sidenav" aria-label="Preview standards sections"><ul class="sg-sidenav__list"><li class="sg-sidenav__group">Audit indicators</li><li class="sg-sidenav__item"><a class="sg-sidenav__link sg-sidenav__link--nested is-active" href="/standards/accessibility/" aria-current="page">Accessibility</a></li><li class="sg-sidenav__item"><a class="sg-sidenav__link sg-sidenav__link--nested" href="/standards/botability/">Botability</a></li><li class="sg-sidenav__item"><a class="sg-sidenav__link sg-sidenav__link--nested" href="/standards/security/">Security</a></li><li class="sg-sidenav__item"><a class="sg-sidenav__link" href="/standards/scoring/">Scoring guide</a></li></ul></nav><nav class="sg-toc" aria-label="Preview page contents" data-sg-toc><p class="sg-toc__heading">On this page</p><ul class="sg-toc__list"><li class="sg-toc__item"><a class="sg-toc__link" href="#overview-sec">What this check tests</a></li><li class="sg-toc__item"><a class="sg-toc__link" href="#why-sec">Why it matters for users</a></li><li class="sg-toc__item sg-toc__item--nested"><a class="sg-toc__link" href="#fix-sec">How to fix failing pages</a></li></ul></nav></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="verification-and-install">Verification, install, and upgrade</h2>
+      <div class="sg-doc-verify-grid">
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
+          <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">wcag-aaa across 4 matrix states (2026-12-29).</p>
+        </div>
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
+          <div><span class="sg-badge sg-badge--warning">Not screen reader reviewed (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">Set &quot;validatedVersion&quot;: &quot;0.1.0&quot; in component.json after testing with a screen reader.</p>
+          
+          <p class="sg-doc-panel__detail">Set <code>"validatedVersion": "0.1.0"</code> in <a href="https://github.com/ScanGov/components/edit/main/packages/nav-menu/component.json">packages/nav-menu/component.json on GitHub</a> (<a href="/components/pr-178/guides/screen-reader-reviews/">review guide</a>).</p>
+        </div>
+      </div>
+
+      <div class="sg-doc-install-card">
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Add to package.json (GitHub Release tarball)</div>
+            <code id="install-dep-nav-menu">&quot;@scangov/nav-menu&quot;: &quot;https://github.com/ScanGov/components/releases/download/nav-menu-v0.1.0/scangov-nav-menu-0.1.0.tgz&quot;</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="install-dep-nav-menu">Copy dependency</button>
+        </div>
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Install or upgrade to v0.1.0 via CLI</div>
+            <code id="upgrade-cmd-nav-menu">npm install @scangov/nav-menu@https://github.com/ScanGov/components/releases/download/nav-menu-v0.1.0/scangov-nav-menu-0.1.0.tgz</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="upgrade-cmd-nav-menu">Copy command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="usage-and-source">Usage and source code</h2>
+      <div class="sg-doc-tabs">
+        <div role="tablist" aria-label="Framework examples and package source" class="sg-doc-tablist">
+          <button type="button" role="tab" class="sg-doc-tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">HTML / Template</button><button type="button" role="tab" class="sg-doc-tab" id="tab-eleventy" aria-controls="panel-eleventy" aria-selected="false" tabindex="-1">11ty &amp; Node</button><button type="button" role="tab" class="sg-doc-tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1">Vue 3</button><button type="button" role="tab" class="sg-doc-tab" id="tab-svelte" aria-controls="panel-svelte" aria-selected="false" tabindex="-1">Svelte 5</button><button type="button" role="tab" class="sg-doc-tab" id="tab-preact" aria-controls="panel-preact" aria-selected="false" tabindex="-1">Preact</button><button type="button" role="tab" class="sg-doc-tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source (3)</button>
+        </div>
+        <div role="tabpanel" class="sg-doc-tabpanel" id="panel-html" aria-labelledby="tab-html"><div class="sg-doc-codebar"><span class="sg-doc-filename">HTML / Template usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-nav-menu-html">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-nav-menu-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/nav-menu.css&quot;&gt;
+&lt;script type=&quot;module&quot; src=&quot;/js/nav-menu-client.js&quot;&gt;&lt;/script&gt;
+
+&lt;sg-nav&gt;
+  &lt;nav class=&quot;sg-navbar&quot; aria-label=&quot;Main&quot;&gt;
+    &lt;div class=&quot;sg-navbar__inner&quot;&gt;
+      &lt;a class=&quot;sg-navbar__brand&quot; href=&quot;/&quot;&gt;Project ScanGov&lt;/a&gt;
+      &lt;button type=&quot;button&quot; class=&quot;sg-nav-toggle nav-toggle&quot; aria-expanded=&quot;false&quot;&gt;Menu&lt;/button&gt;
+      &lt;ul class=&quot;sg-nav-list&quot;&gt;
+        &lt;li class=&quot;sg-nav-item&quot;&gt;&lt;a class=&quot;sg-nav-link is-active&quot; href=&quot;/rankings/&quot; aria-current=&quot;page&quot;&gt;Rankings&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/sg-nav&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-eleventy" aria-labelledby="tab-eleventy" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">11ty &amp; Node usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-nav-menu-eleventy">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-nav-menu-eleventy">// eleventy.config.js
+import { renderSiteHeader, renderSidenav, renderToc } from &#39;@scangov/nav-menu&#39;;
+
+eleventyConfig.addShortcode(&#39;sgSiteHeader&#39;, renderSiteHeader);
+eleventyConfig.addShortcode(&#39;sgSidenav&#39;, renderSidenav);
+eleventyConfig.addShortcode(&#39;sgToc&#39;, renderToc);</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-nav-menu-vue">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-nav-menu-vue">&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/nav-menu/nav-menu.css&#39;;
+import &#39;@scangov/nav-menu/client&#39;;
+import { renderSiteHeader } from &#39;@scangov/nav-menu&#39;;
+
+defineProps({ nav: Array, pageUrl: String });
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-html=&quot;renderSiteHeader({ siteTitle: &#39;ScanGov Docs&#39;, nav, pageUrl })&quot; /&gt;
+&lt;/template&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-nav-menu-svelte">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-nav-menu-svelte">&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import &#39;@scangov/nav-menu/nav-menu.css&#39;;
+  import &#39;@scangov/nav-menu/client&#39;;
+  import { renderSiteHeader } from &#39;@scangov/nav-menu&#39;;
+
+  let { nav = [], pageUrl = &#39;/&#39; } = $props();
+&lt;/script&gt;
+
+{@html renderSiteHeader({ siteTitle: &#39;ScanGov Docs&#39;, nav, pageUrl })}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-preact" aria-labelledby="tab-preact" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-nav-menu-preact">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-nav-menu-preact">import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/nav-menu/nav-menu.css&#39;;
+import &#39;@scangov/nav-menu/client&#39;;
+import { renderSiteHeader } from &#39;@scangov/nav-menu&#39;;
+
+export function Header({ nav, pageUrl }) {
+  return &lt;div dangerouslySetInnerHTML={{ __html: renderSiteHeader({ nav, pageUrl }) }} /&gt;;
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/nav-menu/index.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-nav-menu-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-nav-menu-0">// Zero-JS navigation renderers for @scangov/nav-menu:
+// - renderSiteHeader(): cross-property ScanGov tab strip + 3-bar ScanGov logo + responsive primary nav
+// - renderSidenav(): open borderless sticky section navigation
+// - renderToc(): &quot;On this page&quot; table of contents rail (and compact mobile disclosure)
+
+export const SCANGOV_SITES = [
+  { title: &#39;ScanGov&#39;, url: &#39;https://scangov.com&#39; },
+  { title: &#39;Standards&#39;, url: &#39;https://standards.scangov.org&#39; },
+  { title: &#39;Project&#39;, url: &#39;https://scangov.org&#39; },
+  { title: &#39;Docs&#39;, url: &#39;https://docs.scangov.org&#39; },
+  { title: &#39;Data&#39;, url: &#39;https://data.scangov.org&#39; },
+];
+
+export const SCANGOV_LOGO_SVG = `&lt;svg class=&quot;sg-nav-logo&quot; viewBox=&quot;0 0 1500 1500&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;`
+  + `&lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z&quot; fill=&quot;currentColor&quot;/&gt;`
+  + `&lt;path d=&quot;M636.699 440.538H1061.96V1075.38H636.699V440.538Z&quot; fill=&quot;currentColor&quot;/&gt;`
+  + `&lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z&quot; fill=&quot;currentColor&quot;/&gt;`
+  + `&lt;path d=&quot;M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z&quot; fill=&quot;currentColor&quot;/&gt;`
+  + `&lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z&quot; fill=&quot;currentColor&quot;/&gt;`
+  + `&lt;path d=&quot;M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z&quot; fill=&quot;currentColor&quot;/&gt;`
+  + `&lt;/svg&gt;`;
+
+function esc(value) {
+  return String(value ?? &#39;&#39;)
+    .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+    .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+    .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+    .replace(/&quot;/g, &#39;&amp;quot;&#39;)
+    .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+}
+
+function isNavActive(itemUrl, pageUrl) {
+  if (!itemUrl || !pageUrl) return false;
+  if (pageUrl === itemUrl) return true;
+  if (itemUrl !== &#39;/&#39; &amp;&amp; pageUrl.startsWith(itemUrl)) {
+    return itemUrl.endsWith(&#39;/&#39;) || pageUrl.charAt(itemUrl.length) === &#39;/&#39;;
+  }
+  return false;
+}
+
+/**
+ * Render the ScanGov site header with optional cross-property tab strip,
+ * brand mark, native &lt;details&gt; submenus, and &lt;sg-nav&gt; progressive enhancement.
+ */
+export function renderSiteHeader({
+  siteTitle = &#39;Project ScanGov&#39;,
+  siteUrl = &#39;https://scangov.org&#39;,
+  brandHref = &#39;/&#39;,
+  pageUrl = &#39;/&#39;,
+  nav = [],
+  sites = SCANGOV_SITES,
+  showSitesBar = true,
+  sitesLabel = &#39;ScanGov sites&#39;,
+  mainLabel = &#39;Main&#39;,
+  menuName = &#39;sg-site-nav&#39;,
+} = {}) {
+  const sitesBar = showSitesBar &amp;&amp; sites.length
+    ? `&lt;nav class=&quot;sg-sites-bar&quot; aria-label=&quot;${esc(sitesLabel)}&quot;&gt;`
+      + `&lt;div class=&quot;sg-sites-bar__inner&quot;&gt;&lt;ul class=&quot;sg-sites-tabs&quot;&gt;`
+      + sites.map((item) =&gt; {
+          const active = item.url === siteUrl;
+          return `&lt;li&gt;&lt;a class=&quot;sg-sites-tab${active ? &#39; is-active&#39; : &#39;&#39;}&quot; href=&quot;${esc(item.url)}&quot;${active ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${esc(item.title)}&lt;/a&gt;&lt;/li&gt;`;
+        }).join(&#39;&#39;)
+      + `&lt;/ul&gt;&lt;/div&gt;&lt;/nav&gt;`
+    : &#39;&#39;;
+
+  const navItems = nav.map((item) =&gt; {
+    if (Array.isArray(item.items) &amp;&amp; item.items.length &gt; 0) {
+      const children = item.items.map((sub) =&gt; {
+        const active = isNavActive(sub.url, pageUrl);
+        return `&lt;li&gt;&lt;a class=&quot;sg-nav-sublink${active ? &#39; is-active&#39; : &#39;&#39;}&quot; href=&quot;${esc(sub.url)}&quot;${active ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${esc(sub.title)}&lt;/a&gt;&lt;/li&gt;`;
+      }).join(&#39;&#39;);
+      return `&lt;li class=&quot;sg-nav-item&quot;&gt;`
+        + `&lt;details class=&quot;sg-nav-submenu&quot; name=&quot;${esc(menuName)}&quot;&gt;`
+        + `&lt;summary class=&quot;sg-nav-link&quot;&gt;${esc(item.title)}&lt;/summary&gt;`
+        + `&lt;ul class=&quot;sg-nav-flyout&quot;&gt;${children}&lt;/ul&gt;`
+        + `&lt;/details&gt;&lt;/li&gt;`;
+    }
+    const active = isNavActive(item.url, pageUrl);
+    return `&lt;li class=&quot;sg-nav-item&quot;&gt;`
+      + `&lt;a class=&quot;sg-nav-link${active ? &#39; is-active&#39; : &#39;&#39;}&quot; href=&quot;${esc(item.url)}&quot;${active ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${esc(item.title)}&lt;/a&gt;`
+      + `&lt;/li&gt;`;
+  }).join(&#39;&#39;);
+
+  return `&lt;header class=&quot;sg-site-header&quot;&gt;`
+    + sitesBar
+    + `&lt;sg-nav&gt;`
+    + `&lt;nav class=&quot;sg-navbar&quot; aria-label=&quot;${esc(mainLabel)}&quot;&gt;`
+    + `&lt;div class=&quot;sg-navbar__inner&quot;&gt;`
+    + `&lt;a class=&quot;sg-navbar__brand&quot; href=&quot;${esc(brandHref)}&quot;&gt;${SCANGOV_LOGO_SVG}&lt;span&gt;${esc(siteTitle)}&lt;/span&gt;&lt;/a&gt;`
+    + `&lt;button type=&quot;button&quot; class=&quot;sg-nav-toggle nav-toggle&quot; aria-expanded=&quot;false&quot;&gt;Menu&lt;/button&gt;`
+    + `&lt;ul class=&quot;sg-nav-list&quot;&gt;${navItems}&lt;/ul&gt;`
+    + `&lt;/div&gt;`
+    + `&lt;/nav&gt;`
+    + `&lt;/sg-nav&gt;`
+    + `&lt;/header&gt;`;
+}
+
+/**
+ * Render the open, borderless ScanGov sticky section sidenav.
+ */
+export function renderSidenav(items = [], { currentUrl = &#39;&#39;, ariaLabel = &#39;Section navigation&#39; } = {}) {
+  const rows = items.map((item) =&gt; {
+    if (Array.isArray(item.items) &amp;&amp; item.items.length &gt; 0) {
+      const children = item.items.map((sub) =&gt; {
+        const active = sub.url === currentUrl;
+        return `&lt;li class=&quot;sg-sidenav__item&quot;&gt;`
+          + `&lt;a class=&quot;sg-sidenav__link sg-sidenav__link--nested${active ? &#39; is-active&#39; : &#39;&#39;}&quot; href=&quot;${esc(sub.url)}&quot;${active ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${esc(sub.title)}&lt;/a&gt;`
+          + `&lt;/li&gt;`;
+      }).join(&#39;&#39;);
+      return `&lt;li class=&quot;sg-sidenav__group&quot;&gt;${esc(item.title)}&lt;/li&gt;${children}`;
+    }
+    const active = item.url === currentUrl;
+    return `&lt;li class=&quot;sg-sidenav__item&quot;&gt;`
+      + `&lt;a class=&quot;sg-sidenav__link${active ? &#39; is-active&#39; : &#39;&#39;}&quot; href=&quot;${esc(item.url)}&quot;${active ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${esc(item.title)}&lt;/a&gt;`
+      + `&lt;/li&gt;`;
+  }).join(&#39;&#39;);
+
+  return `&lt;nav class=&quot;sg-sidenav&quot; aria-label=&quot;${esc(ariaLabel)}&quot;&gt;&lt;ul class=&quot;sg-sidenav__list&quot;&gt;${rows}&lt;/ul&gt;&lt;/nav&gt;`;
+}
+
+/**
+ * Render the &quot;On this page&quot; table of contents rail (or mobile &lt;details&gt; disclosure).
+ */
+export function renderToc(headings = [], { title = &#39;On this page&#39;, ariaLabel = &#39;On this page&#39;, collapsible = false } = {}) {
+  if (!headings.length) return &#39;&#39;;
+  const list = `&lt;ul class=&quot;sg-toc__list&quot;&gt;`
+    + headings.map((h) =&gt; {
+        const nested = Number(h.level) &gt;= 3 ? &#39; sg-toc__item--nested&#39; : &#39;&#39;;
+        return `&lt;li class=&quot;sg-toc__item${nested}&quot;&gt;&lt;a class=&quot;sg-toc__link&quot; href=&quot;#${esc(h.id)}&quot;&gt;${esc(h.title)}&lt;/a&gt;&lt;/li&gt;`;
+      }).join(&#39;&#39;)
+    + `&lt;/ul&gt;`;
+
+  if (collapsible) {
+    return `&lt;nav class=&quot;sg-toc sg-toc--mobile&quot; aria-label=&quot;${esc(ariaLabel)}&quot; data-sg-toc&gt;`
+      + `&lt;details class=&quot;sg-toc__details&quot;&gt;&lt;summary class=&quot;sg-toc__summary&quot;&gt;${esc(title)}&lt;/summary&gt;${list}&lt;/details&gt;`
+      + `&lt;/nav&gt;`;
+  }
+
+  return `&lt;nav class=&quot;sg-toc&quot; aria-label=&quot;${esc(ariaLabel)}&quot; data-sg-toc&gt;`
+    + `&lt;p class=&quot;sg-toc__heading&quot;&gt;${esc(title)}&lt;/p&gt;`
+    + list
+    + `&lt;/nav&gt;`;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/nav-menu/client.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-nav-menu-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-nav-menu-1">// &lt;sg-nav&gt; — Progressive-enhancement behavior for server-rendered navigation
+// and [data-sg-toc] scroll-spy links.
+
+export class SgNavElement extends HTMLElement {
+  connectedCallback() {
+    this.toggle = this.querySelector(&#39;.nav-toggle, .sg-nav-toggle&#39;);
+    this.addEventListener(&#39;keydown&#39;, this);
+    this.addEventListener(&#39;focusout&#39;, this);
+    this.addEventListener(&#39;click&#39;, this);
+    document.addEventListener(&#39;click&#39;, this);
+  }
+
+  disconnectedCallback() {
+    document.removeEventListener(&#39;click&#39;, this);
+  }
+
+  get openMenus() {
+    return this.querySelectorAll(&#39;details[open]&#39;);
+  }
+
+  closeAll(except) {
+    for (const d of this.openMenus) {
+      if (d !== except) d.open = false;
+    }
+  }
+
+  get flyout() {
+    const panel = this.querySelector(&#39;details &gt; ul&#39;);
+    return panel ? getComputedStyle(panel).position === &#39;absolute&#39; : false;
+  }
+
+  setOpen(open) {
+    this.toggleAttribute(&#39;open&#39;, open);
+    if (this.toggle) this.toggle.setAttribute(&#39;aria-expanded&#39;, String(open));
+  }
+
+  handleEvent(event) {
+    if (event.type === &#39;keydown&#39; &amp;&amp; event.key === &#39;Escape&#39;) {
+      const open = event.target.closest(&#39;details[open]&#39;);
+      if (open &amp;&amp; this.contains(open)) {
+        open.open = false;
+        open.querySelector(&#39;summary&#39;)?.focus();
+        event.stopPropagation();
+      } else if (this.hasAttribute(&#39;open&#39;) &amp;&amp; this.toggle) {
+        this.setOpen(false);
+        this.toggle.focus();
+      }
+    }
+    if (event.type === &#39;focusout&#39; &amp;&amp; event.relatedTarget &amp;&amp; !this.contains(event.relatedTarget)) {
+      if (this.flyout) this.closeAll();
+    }
+    if (event.type === &#39;click&#39;) {
+      if (this.toggle &amp;&amp; (event.target === this.toggle || this.toggle.contains(event.target))) {
+        this.setOpen(!this.hasAttribute(&#39;open&#39;));
+        return;
+      }
+      if (!this.contains(event.target) &amp;&amp; this.flyout) this.closeAll();
+    }
+  }
+}
+
+export function initTocScrollSpy(root = document) {
+  if (typeof IntersectionObserver === &#39;undefined&#39;) return;
+  for (const toc of root.querySelectorAll(&#39;[data-sg-toc]&#39;)) {
+    if (toc.dataset.sgTocReady === &#39;true&#39;) continue;
+    toc.dataset.sgTocReady = &#39;true&#39;;
+    const links = [...toc.querySelectorAll(&#39;a[href^=&quot;#&quot;]&#39;)];
+    const targets = links
+      .map((a) =&gt; document.getElementById(a.getAttribute(&#39;href&#39;).slice(1)))
+      .filter(Boolean);
+    if (!targets.length) continue;
+    const observer = new IntersectionObserver((entries) =&gt; {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links) {
+          link.classList.toggle(&#39;is-active&#39;, link.getAttribute(&#39;href&#39;) === `#${entry.target.id}`);
+        }
+      }
+    }, { rootMargin: &#39;0px 0px -70% 0px&#39;, threshold: 0 });
+    for (const target of targets) observer.observe(target);
+  }
+}
+
+if (typeof customElements !== &#39;undefined&#39; &amp;&amp; !customElements.get(&#39;sg-nav&#39;)) {
+  customElements.define(&#39;sg-nav&#39;, SgNavElement);
+}
+if (typeof document !== &#39;undefined&#39;) {
+  if (document.readyState === &#39;loading&#39;) {
+    document.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; initTocScrollSpy());
+  } else {
+    initTocScrollSpy();
+  }
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/nav-menu/nav-menu.css (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-nav-menu-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-nav-menu-2">/* @scangov/nav-menu — Site header, cross-property tabs, sidenav, and TOC styles */
+
+.sg-site-header {
+  background: var(--sg-bg);
+  color: var(--sg-text);
+}
+
+/* Cross-property top tab strip */
+.sg-sites-bar {
+  border-bottom: 1px solid var(--sg-border);
+  padding-top: 0.35rem;
+}
+
+.sg-sites-bar__inner {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 1.25rem;
+}
+
+.sg-sites-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+.sg-sites-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--sg-border);
+  border-bottom: 0;
+  border-radius: var(--sg-radius) var(--sg-radius) 0 0;
+  color: var(--sg-text);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sg-sites-tab:hover,
+.sg-sites-tab.is-active {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+}
+
+.sg-sites-tab.is-active {
+  font-weight: 700;
+}
+
+[data-sg-theme=&quot;light&quot;] .sg-sites-tab.is-active,
+[data-bs-theme=&quot;light&quot;] .sg-sites-tab.is-active {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+/* Primary navbar */
+sg-nav {
+  display: block;
+}
+
+.sg-navbar {
+  border-bottom: 1px solid var(--sg-border);
+  background: var(--sg-bg);
+}
+
+.sg-navbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  padding: 0.85rem 1.25rem;
+}
+
+.sg-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--sg-text);
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.sg-nav-logo {
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: none;
+}
+
+.sg-nav-toggle {
+  display: none;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-family: var(--sg-font-sans);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.sg-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sg-nav-item {
+  position: relative;
+}
+
+.sg-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--sg-radius-sm);
+  color: var(--sg-text);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sg-nav-link::-webkit-details-marker {
+  display: none;
+}
+
+.sg-nav-submenu &gt; summary.sg-nav-link::after {
+  content: &quot;▾&quot;;
+  font-size: 0.75em;
+}
+
+.sg-nav-link:hover {
+  color: var(--sg-link);
+}
+
+.sg-nav-link.is-active {
+  background: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+}
+
+[data-sg-theme=&quot;light&quot;] .sg-nav-link.is-active,
+[data-bs-theme=&quot;light&quot;] .sg-nav-link.is-active {
+  background: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-nav-flyout {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 30;
+  min-width: 13rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid var(--sg-border-strong);
+  border-radius: var(--sg-radius);
+  background: var(--sg-surface-raised);
+  box-shadow: var(--sg-shadow);
+}
+
+.sg-nav-sublink {
+  display: block;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--sg-radius-sm);
+  color: var(--sg-text);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.sg-nav-sublink:hover,
+.sg-nav-sublink.is-active {
+  background: var(--sg-bg-subtle);
+  color: var(--sg-link);
+}
+
+@media (max-width: 44rem) and (scripting: enabled) {
+  .sg-sites-bar {
+    display: none;
+  }
+
+  .sg-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  sg-nav:not([open]) .sg-nav-list {
+    display: none;
+  }
+
+  sg-nav[open] .sg-nav-list {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--sg-border);
+  }
+
+  .sg-nav-flyout {
+    position: static;
+    box-shadow: none;
+    margin-top: 0.25rem;
+  }
+}
+
+/* Open borderless sticky sidenav */
+.sg-sidenav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.sg-sidenav__group {
+  margin: 1.25rem 0 0.35rem;
+  padding: 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--sg-text-muted);
+}
+
+.sg-sidenav__group:first-child {
+  margin-top: 0;
+}
+
+.sg-sidenav__item {
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-sidenav__link {
+  display: block;
+  padding: 0.5rem 0.6rem;
+  margin: 0.125rem 0;
+  border-radius: var(--sg-radius-sm);
+  color: var(--sg-text);
+  text-decoration: none;
+}
+
+.sg-sidenav__link--nested {
+  padding-left: 1.25rem;
+}
+
+.sg-sidenav__link:hover {
+  color: var(--sg-link);
+}
+
+.sg-sidenav__link.is-active {
+  background: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+}
+
+[data-sg-theme=&quot;light&quot;] .sg-sidenav__link.is-active,
+[data-bs-theme=&quot;light&quot;] .sg-sidenav__link.is-active {
+  background: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+/* Table of contents (&quot;On this page&quot;) */
+.sg-toc {
+  font-size: 0.875rem;
+}
+
+.sg-toc__heading {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--sg-border);
+  font-weight: 700;
+  color: var(--sg-text);
+}
+
+.sg-toc__details {
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius);
+  padding: 0.65rem 0.9rem;
+  background: var(--sg-bg-subtle);
+}
+
+.sg-toc__summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.sg-toc__list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.sg-toc:not(.sg-toc--mobile) .sg-toc__list {
+  margin-top: 0;
+}
+
+.sg-toc__item + .sg-toc__item {
+  margin-top: 0.4rem;
+}
+
+.sg-toc__item--nested {
+  padding-left: 0.85rem;
+}
+
+.sg-toc__link {
+  display: block;
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--sg-radius-sm);
+  color: var(--sg-text-muted);
+  text-decoration: none;
+}
+
+.sg-toc__link:hover,
+.sg-toc__link.is-active {
+  color: var(--sg-text);
+  background: var(--sg-bg-subtle);
+}
+</code></pre></div></div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Load tokens.css + nav-menu.css and @scangov/nav-menu/client. Submenus and mobile toggle run without Bootstrap Collapse or Dropdown JS.</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Can replace nav.html, sidenav.html, and toc.html on Bootstrap 5 sites while inheriting [data-bs-theme] dark and light tokens.</p></div></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/pr-178/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Site header, sidenav, and table of contents"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Site header, sidenav, and table of contents</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-sites-bar, .sg-sites-tab</code></th><td><code>--sg-bg, --sg-text, --sg-border, --sg-primary, --sg-primary-text</code></td><td>Cross-property ScanGov top tab strip; solid dark ink active pill in light mode.</td></tr><tr><th scope="row"><code>.sg-navbar, .sg-navbar__brand</code></th><td><code>--sg-bg, --sg-text, --sg-border, --sg-font-bold</code></td><td>Primary navigation bar and 3-bar ScanGov SVG brand mark.</td></tr><tr><th scope="row"><code>.sg-nav-link, .sg-nav-flyout</code></th><td><code>--sg-text, --sg-link, --sg-surface-raised, --sg-shadow</code></td><td>Top-level links and native &lt;details&gt; submenu flyouts.</td></tr><tr><th scope="row"><code>.sg-sidenav, .sg-sidenav__link</code></th><td><code>--sg-text, --sg-text-muted, --sg-border, --sg-primary</code></td><td>Open borderless sticky section navigation matching docs and standards.</td></tr><tr><th scope="row"><code>.sg-toc, .sg-toc__link</code></th><td><code>--sg-text, --sg-text-muted, --sg-bg-subtle, --sg-border</code></td><td>Sticky right-rail or mobile disclosure table of contents.</td></tr></tbody></table></div></section>
+
+    <section class="sg-doc-section">
+      <h2 id="properties">Properties and options</h2>
+      <div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Properties and options for Site header, sidenav, and table of contents">
+        <table class="sg-doc-table">
+          <caption class="sg-visually-hidden">Properties and options for Site header, sidenav, and table of contents</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>siteTitle</code></th><td><code>string</code></td><td><code>&quot;Project ScanGov&quot;</code></td><td>Brand title rendered beside the 3-bar ScanGov mark.</td></tr><tr><th scope="row"><code>siteUrl</code></th><td><code>string</code></td><td><code>&quot;https://scangov.org&quot;</code></td><td>Highlights the matching property tab in the top strip.</td></tr><tr><th scope="row"><code>pageUrl</code></th><td><code>string</code></td><td><code>&quot;/&quot;</code></td><td>Marks the active nav or sidenav item with aria-current=&quot;page&quot;.</td></tr><tr><th scope="row"><code>nav</code></th><td><code>Array&lt;NavItem&gt;</code></td><td><code>[]</code></td><td>Primary nav links or submenu groups ({ title, url, items }).</td></tr><tr><th scope="row"><code>headings</code></th><td><code>Array&lt;{id, title, level}&gt;</code></td><td><code>[]</code></td><td>Heading anchors rendered by renderToc().</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#interactive-preview">Interactive preview</a></li><li><a href="#verification-and-install">Verification, install, and upgrade</a></li><li><a href="#usage-and-source">Usage and source code</a></li><li><a href="#bootstrap-usage">Using with and without Bootstrap</a></li><li><a href="#token-inheritance">Classes and design token inheritance</a></li><li><a href="#properties">Properties and options</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-178/assets/catalog.js" defer></script>
+  <script type="module" src="/components/pr-178/assets/packages/nav-menu/client.js"></script>
+</body>
+</html>
