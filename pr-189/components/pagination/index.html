@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Windowed pagination and filter pills (v0.1.1) - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-189/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-189/assets/catalog.css">
+  <link rel="stylesheet" href="/components/pr-189/assets/packages/pagination/pagination.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-189/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-189/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-189/">Components</a></li>
+          <li><a href="/components/pr-189/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-189/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-189/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-189/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-189/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <nav aria-label="Breadcrumb">
+      <ol class="sg-doc-breadcrumb">
+        <li><a href="/components/pr-189/">Components</a></li>
+        <li>UI components</li>
+        <li aria-current="page">Windowed pagination and filter pills</li>
+      </ol>
+    </nav>
+
+    <h1>Windowed pagination and filter pills</h1>
+    <p class="sg-doc-lead">Windowed pagination with ellipses and page count summary for multi-page rankings, plus ScanGov topic filter pills and folder-style switcher tabs.</p>
+    <ul class="sg-doc-meta-list">
+      <li>Package: @scangov/pagination</li>
+      <li>Version: v0.1.1</li>
+      <li>Release tag: pagination-v0.1.1</li>
+      <li>Delivery: Zero-JS HTML renderers (static links or client buttons)</li>
+    </ul>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.1</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/nav-menu/"><span>Site header and sidenav</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/pagination/" aria-current="page"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.1</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="interactive-preview">Interactive preview</h2>
+      <div class="sg-doc-stage">
+        <div class="sg-doc-toolbar">
+          <div class="sg-doc-toolgroup" role="group" aria-label="Example variant"><span class="sg-doc-toolgroup__label">Example</span><button type="button" class="sg-btn sg-btn--sm" data-fixture-btn="windowed-pages" aria-pressed="true">Windowed rankings pagination</button><button type="button" class="sg-btn sg-btn--sm" data-fixture-btn="filter-pills" aria-pressed="false">Topic filter pills and tabs</button></div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview surface theme">
+            <span class="sg-doc-toolgroup__label">Surface</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="inherit" aria-pressed="true">Match page</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview width">
+            <span class="sg-doc-toolgroup__label">Width</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="full" aria-pressed="true">Full</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="768" aria-pressed="false">768px</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="320" aria-pressed="false">320px</button>
+          </div>
+        </div>
+        <div class="sg-doc-canvas-outer">
+          <div class="sg-doc-canvas-inner">
+            <div class="sg-doc-fixture" data-fixture-panel="windowed-pages"><div class="sg-pagination-wrap"><nav aria-label="Sample rankings pages"><ul class="sg-pagination"><li class="sg-page-item"><a class="sg-page-link" href="#counties-page-/4/" aria-label="Previous page">Previous</a></li><li class="sg-page-item"><a class="sg-page-link" href="#counties-page-">1</a></li><li class="sg-page-item"><span class="sg-page-ellipsis" aria-hidden="true">…</span></li><li class="sg-page-item"><a class="sg-page-link" href="#counties-page-/3/">3</a></li><li class="sg-page-item"><a class="sg-page-link" href="#counties-page-/4/">4</a></li><li class="sg-page-item"><a class="sg-page-link is-active" href="#counties-page-/5/" aria-current="page">5</a></li><li class="sg-page-item"><a class="sg-page-link" href="#counties-page-/6/">6</a></li><li class="sg-page-item"><a class="sg-page-link" href="#counties-page-/7/">7</a></li><li class="sg-page-item"><span class="sg-page-ellipsis" aria-hidden="true">…</span></li><li class="sg-page-item"><a class="sg-page-link" href="#counties-page-/29/">29</a></li><li class="sg-page-item"><a class="sg-page-link" href="#counties-page-/6/" aria-label="Next page">Next</a></li></ul></nav><p class="sg-pagination-summary">Page 5 of 29</p></div></div><div class="sg-doc-fixture" data-fixture-panel="filter-pills" hidden><nav aria-label="Sample topic pills"><ul class="sg-filter-pills"><li><a class="sg-filter-pill is-active" href="#all" aria-current="page"><span>All checks</span> <span class="sg-filter-pill__count">58</span></a></li><li><a class="sg-filter-pill" href="#a11y"><span>Accessibility</span> <span class="sg-filter-pill__count">22</span></a></li><li><a class="sg-filter-pill" href="#sec"><span>Security</span> <span class="sg-filter-pill__count">14</span></a></li><li><a class="sg-filter-pill" href="#bot"><span>Botability</span> <span class="sg-filter-pill__count">12</span></a></li></ul></nav></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="verification-and-install">Verification, install, and upgrade</h2>
+      <div class="sg-doc-verify-grid">
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
+          <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.1)</span></div>
+          <p class="sg-doc-panel__detail">wcag-aaa across 4 matrix states (2026-12-29).</p>
+        </div>
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Manual screen reader review (v0.1.1)</p>
+          <div><span class="sg-badge sg-badge--warning">Not screen reader reviewed (v0.1.1)</span></div>
+          <p class="sg-doc-panel__detail">Set &quot;validatedVersion&quot;: &quot;0.1.1&quot; in component.json after testing with a screen reader.</p>
+          
+          <p class="sg-doc-panel__detail">Set <code>"validatedVersion": "0.1.1"</code> in <a href="https://github.com/ScanGov/components/edit/main/packages/pagination/component.json">packages/pagination/component.json on GitHub</a> (<a href="/components/pr-189/guides/screen-reader-reviews/">review guide</a>).</p>
+        </div>
+      </div>
+
+      <div class="sg-doc-install-card">
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Add to package.json (GitHub Release tarball)</div>
+            <code id="install-dep-pagination">&quot;@scangov/pagination&quot;: &quot;https://github.com/ScanGov/components/releases/download/pagination-v0.1.1/scangov-pagination-0.1.1.tgz&quot;</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="install-dep-pagination">Copy dependency</button>
+        </div>
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Install or upgrade to v0.1.1 via CLI</div>
+            <code id="upgrade-cmd-pagination">npm install @scangov/pagination@https://github.com/ScanGov/components/releases/download/pagination-v0.1.1/scangov-pagination-0.1.1.tgz</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="upgrade-cmd-pagination">Copy command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="usage-and-source">Usage and source code</h2>
+      <div class="sg-doc-tabs">
+        <div role="tablist" aria-label="Framework examples and package source" class="sg-doc-tablist">
+          <button type="button" role="tab" class="sg-doc-tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">HTML / Template</button><button type="button" role="tab" class="sg-doc-tab" id="tab-eleventy" aria-controls="panel-eleventy" aria-selected="false" tabindex="-1">11ty &amp; Node</button><button type="button" role="tab" class="sg-doc-tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1">Vue 3</button><button type="button" role="tab" class="sg-doc-tab" id="tab-svelte" aria-controls="panel-svelte" aria-selected="false" tabindex="-1">Svelte 5</button><button type="button" role="tab" class="sg-doc-tab" id="tab-preact" aria-controls="panel-preact" aria-selected="false" tabindex="-1">Preact</button><button type="button" role="tab" class="sg-doc-tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source (3)</button>
+        </div>
+        <div role="tabpanel" class="sg-doc-tabpanel" id="panel-html" aria-labelledby="tab-html"><div class="sg-doc-codebar"><span class="sg-doc-filename">HTML / Template usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-pagination-html">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-pagination-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/pagination.css&quot;&gt;
+
+&lt;div class=&quot;sg-pagination-wrap&quot;&gt;
+  &lt;nav aria-label=&quot;Page navigation&quot;&gt;
+    &lt;ul class=&quot;sg-pagination&quot;&gt;
+      &lt;li class=&quot;sg-page-item&quot;&gt;&lt;a class=&quot;sg-page-link&quot; href=&quot;/rankings/counties/4/&quot;&gt;Previous&lt;/a&gt;&lt;/li&gt;
+      &lt;li class=&quot;sg-page-item&quot;&gt;&lt;a class=&quot;sg-page-link&quot; href=&quot;/rankings/counties/&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+      &lt;li class=&quot;sg-page-item&quot;&gt;&lt;span class=&quot;sg-page-ellipsis&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;sg-page-item&quot;&gt;&lt;a class=&quot;sg-page-link is-active&quot; href=&quot;/rankings/counties/5/&quot; aria-current=&quot;page&quot;&gt;5&lt;/a&gt;&lt;/li&gt;
+      &lt;li class=&quot;sg-page-item&quot;&gt;&lt;a class=&quot;sg-page-link&quot; href=&quot;/rankings/counties/6/&quot;&gt;Next&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;p class=&quot;sg-pagination-summary&quot;&gt;Page 5 of 29&lt;/p&gt;
+&lt;/div&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-eleventy" aria-labelledby="tab-eleventy" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">11ty &amp; Node usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-pagination-eleventy">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-pagination-eleventy">// eleventy.config.js
+import { renderPagination, renderFilterPills } from &#39;@scangov/pagination&#39;;
+
+eleventyConfig.addShortcode(&#39;sgPagination&#39;, renderPagination);
+eleventyConfig.addShortcode(&#39;sgFilterPills&#39;, renderFilterPills);</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-pagination-vue">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-pagination-vue">&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/pagination/pagination.css&#39;;
+import { renderPagination } from &#39;@scangov/pagination&#39;;
+
+defineProps({ page: Number, totalPages: Number });
+defineEmits([&#39;change&#39;]);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div
+    @click=&quot;$event.target.closest(&#39;[data-page]&#39;) &amp;&amp; $emit(&#39;change&#39;, Number($event.target.closest(&#39;[data-page]&#39;).dataset.page))&quot;
+    v-html=&quot;renderPagination({ currentPage: page, totalPages, mode: &#39;button&#39; })&quot;
+  /&gt;
+&lt;/template&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-pagination-svelte">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-pagination-svelte">&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import &#39;@scangov/pagination/pagination.css&#39;;
+  import { renderPagination } from &#39;@scangov/pagination&#39;;
+
+  let { page = 1, totalPages = 10, onPageChange } = $props();
+&lt;/script&gt;
+
+&lt;div onclick={(e) =&gt; { const b = e.target.closest(&#39;[data-page]&#39;); if (b) onPageChange?.(Number(b.dataset.page)); }}&gt;
+  {@html renderPagination({ currentPage: page, totalPages, mode: &#39;button&#39; })}
+&lt;/div&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-preact" aria-labelledby="tab-preact" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-pagination-preact">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-pagination-preact">import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/pagination/pagination.css&#39;;
+import { renderPagination } from &#39;@scangov/pagination&#39;;
+
+export function Pager({ page, totalPages, onPageChange }) {
+  return (
+    &lt;div
+      onClick={(e) =&gt; {
+        const btn = e.target.closest(&#39;[data-page]&#39;);
+        if (btn &amp;&amp; onPageChange) onPageChange(Number(btn.dataset.page));
+      }}
+      dangerouslySetInnerHTML={{ __html: renderPagination({ currentPage: page, totalPages, mode: &#39;button&#39; }) }}
+    /&gt;
+  );
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/pagination/index.js (v0.1.1)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-pagination-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-pagination-0">// Zero-JS windowed pagination and topic filter pill/tab renderers for @scangov/pagination.
+// Unifies _includes/pagination.html, public/js/pagination.mjs, and _includes/filter-pill.html.
+
+function esc(value) {
+  return String(value ?? &#39;&#39;)
+    .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+    .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+    .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+    .replace(/&quot;/g, &#39;&amp;quot;&#39;)
+    .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+}
+
+/**
+ * Compute visible 1-based page numbers with null gaps for ellipses.
+ */
+export function paginationWindow(currentPage, totalPages, radius = 2) {
+  const out = [];
+  let lastShown = 0;
+  for (let p = 1; p &lt;= totalPages; p++) {
+    if (p === 1 || p === totalPages || (p &gt;= currentPage - radius &amp;&amp; p &lt;= currentPage + radius)) {
+      if (lastShown &amp;&amp; p - lastShown &gt; 1) out.push(null);
+      out.push(p);
+      lastShown = p;
+    }
+  }
+  return out;
+}
+
+/**
+ * Render windowed pagination as static links (`mode: &quot;link&quot;`) or client buttons (`mode: &quot;button&quot;`).
+ */
+export function renderPagination({
+  currentPage = 1,
+  totalPages = 1,
+  hrefs = [],
+  basePath = &#39;/page/&#39;,
+  mode = &#39;link&#39;,
+  ariaLabel = &#39;Page navigation&#39;,
+  showSummary = true,
+  windowRadius = 2,
+  className = &#39;&#39;,
+} = {}) {
+  if (totalPages &lt;= 1) return &#39;&#39;;
+  const current = Math.min(Math.max(Number(currentPage) || 1, 1), totalPages);
+  const pageHref = (p) =&gt; {
+    if (Array.isArray(hrefs) &amp;&amp; hrefs[p - 1]) return hrefs[p - 1];
+    return p === 1 ? basePath.replace(/page\/?$/, &#39;&#39;) || &#39;/&#39; : `${basePath.replace(/\/?$/, &#39;/&#39;)}${p}/`;
+  };
+
+  const makeControl = (page, text, { disabled = false, active = false, label = &#39;&#39;, actionClass = &#39;&#39; } = {}) =&gt; {
+    const aria = [
+      label ? `aria-label=&quot;${esc(label)}&quot;` : &#39;&#39;,
+      active ? &#39;aria-current=&quot;page&quot;&#39; : &#39;&#39;,
+    ].filter(Boolean).join(&#39; &#39;);
+
+    if (mode === &#39;button&#39;) {
+      const classes = [&#39;sg-page-link&#39;, actionClass, active ? &#39;is-active&#39; : &#39;&#39;].filter(Boolean).join(&#39; &#39;);
+      return `&lt;button type=&quot;button&quot; class=&quot;${esc(classes)}&quot; data-page=&quot;${page}&quot;${disabled ? &#39; disabled&#39; : &#39;&#39;}${aria ? ` ${aria}` : &#39;&#39;}&gt;${esc(text)}&lt;/button&gt;`;
+    }
+    if (disabled) {
+      return `&lt;span class=&quot;sg-page-link is-disabled&quot; aria-disabled=&quot;true&quot;&gt;${esc(text)}&lt;/span&gt;`;
+    }
+    return `&lt;a class=&quot;sg-page-link${active ? &#39; is-active&#39; : &#39;&#39;}&quot; href=&quot;${esc(pageHref(page))}&quot;${aria ? ` ${aria}` : &#39;&#39;}&gt;${esc(text)}&lt;/a&gt;`;
+  };
+
+  const steps = paginationWindow(current, totalPages, windowRadius);
+  const items = [
+    `&lt;li class=&quot;sg-page-item&quot;&gt;${makeControl(current - 1, &#39;Previous&#39;, { disabled: current &lt;= 1, label: &#39;Previous page&#39;, actionClass: &#39;js-pagination-prev&#39; })}&lt;/li&gt;`,
+    ...steps.map((step) =&gt; (
+      step === null
+        ? `&lt;li class=&quot;sg-page-item&quot;&gt;&lt;span class=&quot;sg-page-ellipsis&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/span&gt;&lt;/li&gt;`
+        : `&lt;li class=&quot;sg-page-item&quot;&gt;${makeControl(step, String(step), { active: step === current, actionClass: &#39;js-pagination-page&#39; })}&lt;/li&gt;`
+    )),
+    `&lt;li class=&quot;sg-page-item&quot;&gt;${makeControl(current + 1, &#39;Next&#39;, { disabled: current &gt;= totalPages, label: &#39;Next page&#39;, actionClass: &#39;js-pagination-next&#39; })}&lt;/li&gt;`,
+  ].join(&#39;&#39;);
+
+  return `&lt;div class=&quot;sg-pagination-wrap${className ? ` ${esc(className)}` : &#39;&#39;}&quot;&gt;`
+    + `&lt;nav aria-label=&quot;${esc(ariaLabel)}&quot;&gt;&lt;ul class=&quot;sg-pagination&quot;&gt;${items}&lt;/ul&gt;&lt;/nav&gt;`
+    + (showSummary ? `&lt;p class=&quot;sg-pagination-summary&quot;&gt;Page ${current} of ${totalPages}&lt;/p&gt;` : &#39;&#39;)
+    + `&lt;/div&gt;`;
+}
+
+/**
+ * Convenience helper for client-paginated tables given (currentPage, totalRows, pageSize).
+ */
+export function renderClientPagination(currentPage, totalRows, pageSize = 50, options = {}) {
+  if (!totalRows || totalRows &lt;= pageSize) return &#39;&#39;;
+  const totalPages = Math.ceil(totalRows / pageSize);
+  return renderPagination({
+    currentPage,
+    totalPages,
+    mode: &#39;button&#39;,
+    className: options.className ?? &#39;mt-3&#39;,
+    showSummary: options.showSummary ?? true,
+    ...options,
+  });
+}
+
+/**
+ * Render ScanGov topic filter pills or folder-style filter tabs (replaces filter-pill.html).
+ */
+export function renderFilterPills(items = [], { variant = &#39;pills&#39;, ariaLabel = &#39;Topic filter&#39;, id = &#39;&#39;, className = &#39;&#39; } = {}) {
+  if (!items.length) return &#39;&#39;;
+  const isTabs = variant === &#39;tabs&#39;;
+  const listHtml = items.map((item) =&gt; {
+    const active = Boolean(item.active);
+    const iconHtml = item.iconHtml ? `${item.iconHtml} ` : &#39;&#39;;
+    const countHtml = item.count !== undefined &amp;&amp; item.count !== null
+      ? ` &lt;span class=&quot;sg-filter-pill__count&quot;&gt;${esc(item.count)}&lt;/span&gt;`
+      : &#39;&#39;;
+    return `&lt;li&gt;`
+      + `&lt;a class=&quot;sg-filter-pill${isTabs ? &#39; sg-filter-pill--tab&#39; : &#39;&#39;}${active ? &#39; is-active&#39; : &#39;&#39;}&quot; href=&quot;${esc(item.href || &#39;#&#39;)}&quot;${active ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;`
+      + `${iconHtml}&lt;span&gt;${esc(item.label)}&lt;/span&gt;${countHtml}`
+      + `&lt;/a&gt;&lt;/li&gt;`;
+  }).join(&#39;&#39;);
+
+  const ulId = id ? ` id=&quot;${esc(id)}&quot;` : &#39;&#39;;
+  const navClass = className ? ` class=&quot;${esc(className)}&quot;` : &#39;&#39;;
+  return `&lt;nav aria-label=&quot;${esc(ariaLabel)}&quot;${navClass}&gt;`
+    + `&lt;ul${ulId} class=&quot;sg-filter-pills${isTabs ? &#39; sg-filter-pills--tabs&#39; : &#39;&#39;}&quot;&gt;${listHtml}&lt;/ul&gt;`
+    + `&lt;/nav&gt;`;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/pagination/pagination.css (v0.1.1)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-pagination-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-pagination-1">/* @scangov/pagination — Windowed pagination controls and topic filter pills/tabs */
+
+.sg-pagination-wrap {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sg-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sg-page-item {
+  display: flex;
+}
+
+.sg-page-link,
+.sg-page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  font-family: var(--sg-font-sans);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+button.sg-page-link {
+  cursor: pointer;
+}
+
+.sg-page-link:hover:not(.is-disabled):not(:disabled) {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+}
+
+.sg-page-link.is-active {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+}
+
+[data-sg-theme=&quot;light&quot;] .sg-page-link.is-active,
+[data-bs-theme=&quot;light&quot;] .sg-page-link.is-active {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-page-link.is-disabled,
+.sg-page-link:disabled,
+.sg-page-ellipsis {
+  color: var(--sg-text-muted);
+  border-color: var(--sg-border);
+  cursor: default;
+}
+
+.sg-pagination-summary {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--sg-text-muted);
+}
+
+/* Topic filter pills and folder tabs */
+.sg-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sg-filter-pills--tabs {
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  box-shadow: var(--sg-shadow-sm);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sg-filter-pill--tab {
+  border-bottom: 0;
+  border-radius: var(--sg-radius) var(--sg-radius) 0 0;
+  box-shadow: none;
+}
+
+.sg-filter-pill:hover {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+}
+
+.sg-filter-pill.is-active {
+  background: var(--sg-primary);
+  border-color: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+}
+
+[data-sg-theme=&quot;light&quot;] .sg-filter-pill.is-active,
+[data-bs-theme=&quot;light&quot;] .sg-filter-pill.is-active {
+  background: var(--sg-text);
+  border-color: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.sg-filter-pill__count {
+  font-family: var(--sg-font-mono);
+  font-size: 0.78rem;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/pagination/client.js (v0.1.1)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-pagination-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-pagination-2">// Browser helper for @scangov/pagination — exposes window.renderPagination(currentPage, totalRows, pageSize)
+// and re-exports renderPagination / renderClientPagination for ES module consumers.
+
+import { paginationWindow, renderClientPagination, renderFilterPills, renderPagination } from &#39;./index.js&#39;;
+
+export { paginationWindow, renderClientPagination, renderFilterPills, renderPagination };
+
+if (typeof window !== &#39;undefined&#39;) {
+  window.renderPagination = renderClientPagination;
+}
+</code></pre></div></div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Load tokens.css + pagination.css. Works in static HTML (`mode: &quot;link&quot;`) and client tables (`mode: &quot;button&quot;`).</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Replaces pagination.html, pagination.mjs, and filter-pill.html without leaking Bootstrap .page-link overrides.</p></div></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/pr-189/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Windowed pagination and filter pills"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Windowed pagination and filter pills</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-pagination, .sg-page-link</code></th><td><code>--sg-bg, --sg-text, --sg-border-strong, --sg-primary, --sg-primary-text</code></td><td>Tabular-numeral page links and buttons; active item switches to dark ink fill in light mode.</td></tr><tr><th scope="row"><code>.sg-page-ellipsis, .sg-pagination-summary</code></th><td><code>--sg-text-muted, --sg-border</code></td><td>Gap indicator and Page X of Y footer.</td></tr><tr><th scope="row"><code>.sg-filter-pills, .sg-filter-pill</code></th><td><code>--sg-bg, --sg-text, --sg-border-strong, --sg-shadow-sm, --sg-font-mono</code></td><td>Topic filter pills and folder-style tabs used on standards and rankings switchers.</td></tr></tbody></table></div></section>
+
+    <section class="sg-doc-section">
+      <h2 id="properties">Properties and options</h2>
+      <div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Properties and options for Windowed pagination and filter pills">
+        <table class="sg-doc-table">
+          <caption class="sg-visually-hidden">Properties and options for Windowed pagination and filter pills</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>currentPage</code></th><td><code>number</code></td><td><code>1</code></td><td>1-based active page number.</td></tr><tr><th scope="row"><code>totalPages</code></th><td><code>number</code></td><td><code>1</code></td><td>Total page count; returns empty string when 1 or less.</td></tr><tr><th scope="row"><code>mode</code></th><td><code>&quot;link&quot; | &quot;button&quot;</code></td><td><code>&quot;link&quot;</code></td><td>Emits &lt;a href&gt; links for static builds or &lt;button data-page&gt; controls for interactive views.</td></tr><tr><th scope="row"><code>windowRadius</code></th><td><code>number</code></td><td><code>2</code></td><td>Pages shown on each side of currentPage before collapsing into ellipses.</td></tr><tr><th scope="row"><code>variant</code></th><td><code>&quot;pills&quot; | &quot;tabs&quot;</code></td><td><code>&quot;pills&quot;</code></td><td>Visual treatment for renderFilterPills().</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#interactive-preview">Interactive preview</a></li><li><a href="#verification-and-install">Verification, install, and upgrade</a></li><li><a href="#usage-and-source">Usage and source code</a></li><li><a href="#bootstrap-usage">Using with and without Bootstrap</a></li><li><a href="#token-inheritance">Classes and design token inheritance</a></li><li><a href="#properties">Properties and options</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-189/assets/catalog.js" defer></script>
+
+</body>
+</html>

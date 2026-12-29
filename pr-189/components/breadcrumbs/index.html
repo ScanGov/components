@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Breadcrumbs and profile trail (v0.1.1) - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-189/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-189/assets/catalog.css">
+  <link rel="stylesheet" href="/components/pr-189/assets/packages/breadcrumbs/breadcrumbs.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-189/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-189/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-189/">Components</a></li>
+          <li><a href="/components/pr-189/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-189/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-189/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-189/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-189/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <nav aria-label="Breadcrumb">
+      <ol class="sg-doc-breadcrumb">
+        <li><a href="/components/pr-189/">Components</a></li>
+        <li>UI components</li>
+        <li aria-current="page">Breadcrumbs and profile trail</li>
+      </ol>
+    </nav>
+
+    <h1>Breadcrumbs and profile trail</h1>
+    <p class="sg-doc-lead">Immediate-render monospace breadcrumb trails for documentation hierarchies and ScanGov organization-to-domain audit profiles.</p>
+    <ul class="sg-doc-meta-list">
+      <li>Package: @scangov/breadcrumbs</li>
+      <li>Version: v0.1.1</li>
+      <li>Release tag: breadcrumbs-v0.1.1</li>
+      <li>Delivery: Zero-JS HTML renderer &amp; copyable template</li>
+    </ul>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.1</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/breadcrumbs/" aria-current="page"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/nav-menu/"><span>Site header and sidenav</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.1</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-189/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-189/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="interactive-preview">Interactive preview</h2>
+      <div class="sg-doc-stage">
+        <div class="sg-doc-toolbar">
+          <div class="sg-doc-toolgroup" role="group" aria-label="Example variant"><span class="sg-doc-toolgroup__label">Example</span><button type="button" class="sg-btn sg-btn--sm" data-fixture-btn="hierarchy" aria-pressed="true">Hierarchy breadcrumb</button><button type="button" class="sg-btn sg-btn--sm" data-fixture-btn="profile" aria-pressed="false">Organization and domain profile trail</button></div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview surface theme">
+            <span class="sg-doc-toolgroup__label">Surface</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="inherit" aria-pressed="true">Match page</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview width">
+            <span class="sg-doc-toolgroup__label">Width</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="full" aria-pressed="true">Full</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="768" aria-pressed="false">768px</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="320" aria-pressed="false">320px</button>
+          </div>
+        </div>
+        <div class="sg-doc-canvas-outer">
+          <div class="sg-doc-canvas-inner">
+            <div class="sg-doc-fixture" data-fixture-panel="hierarchy"><nav class="sg-breadcrumb-nav" aria-label="Sample hierarchy breadcrumb"><ol class="sg-breadcrumb"><li class="sg-breadcrumb__item"><a class="sg-breadcrumb__link" href="#rankings">Rankings</a></li><li class="sg-breadcrumb__item"><a class="sg-breadcrumb__link" href="#counties">Counties</a></li><li class="sg-breadcrumb__item" aria-current="page"><span class="sg-breadcrumb__current">Texas</span></li></ol></nav></div><div class="sg-doc-fixture" data-fixture-panel="profile" hidden><nav class="sg-breadcrumb-nav sg-breadcrumb-nav--profile" aria-label="Sample profile breadcrumb"><ol class="sg-breadcrumb sg-breadcrumb--profile"><li class="sg-breadcrumb__item"><svg class="sg-breadcrumb__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><a class="sg-breadcrumb__link" href="#org-travis">Travis County</a></li><li class="sg-breadcrumb__item" aria-current="page"><a class="sg-breadcrumb__link" href="#domain-travis">traviscountytx.gov</a></li></ol></nav></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="verification-and-install">Verification, install, and upgrade</h2>
+      <div class="sg-doc-verify-grid">
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
+          <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.1)</span></div>
+          <p class="sg-doc-panel__detail">wcag-aaa across 4 matrix states (2026-12-29).</p>
+        </div>
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Manual screen reader review (v0.1.1)</p>
+          <div><span class="sg-badge sg-badge--warning">Not screen reader reviewed (v0.1.1)</span></div>
+          <p class="sg-doc-panel__detail">Set &quot;validatedVersion&quot;: &quot;0.1.1&quot; in component.json after testing with a screen reader.</p>
+          
+          <p class="sg-doc-panel__detail">Set <code>"validatedVersion": "0.1.1"</code> in <a href="https://github.com/ScanGov/components/edit/main/packages/breadcrumbs/component.json">packages/breadcrumbs/component.json on GitHub</a> (<a href="/components/pr-189/guides/screen-reader-reviews/">review guide</a>).</p>
+        </div>
+      </div>
+
+      <div class="sg-doc-install-card">
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Add to package.json (GitHub Release tarball)</div>
+            <code id="install-dep-breadcrumbs">&quot;@scangov/breadcrumbs&quot;: &quot;https://github.com/ScanGov/components/releases/download/breadcrumbs-v0.1.1/scangov-breadcrumbs-0.1.1.tgz&quot;</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="install-dep-breadcrumbs">Copy dependency</button>
+        </div>
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Install or upgrade to v0.1.1 via CLI</div>
+            <code id="upgrade-cmd-breadcrumbs">npm install @scangov/breadcrumbs@https://github.com/ScanGov/components/releases/download/breadcrumbs-v0.1.1/scangov-breadcrumbs-0.1.1.tgz</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="upgrade-cmd-breadcrumbs">Copy command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="usage-and-source">Usage and source code</h2>
+      <div class="sg-doc-tabs">
+        <div role="tablist" aria-label="Framework examples and package source" class="sg-doc-tablist">
+          <button type="button" role="tab" class="sg-doc-tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">HTML / Template</button><button type="button" role="tab" class="sg-doc-tab" id="tab-eleventy" aria-controls="panel-eleventy" aria-selected="false" tabindex="-1">11ty &amp; Node</button><button type="button" role="tab" class="sg-doc-tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1">Vue 3</button><button type="button" role="tab" class="sg-doc-tab" id="tab-svelte" aria-controls="panel-svelte" aria-selected="false" tabindex="-1">Svelte 5</button><button type="button" role="tab" class="sg-doc-tab" id="tab-preact" aria-controls="panel-preact" aria-selected="false" tabindex="-1">Preact</button><button type="button" role="tab" class="sg-doc-tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source (3)</button>
+        </div>
+        <div role="tabpanel" class="sg-doc-tabpanel" id="panel-html" aria-labelledby="tab-html"><div class="sg-doc-codebar"><span class="sg-doc-filename">HTML / Template usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-breadcrumbs-html">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-breadcrumbs-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/breadcrumbs.css&quot;&gt;
+
+&lt;nav class=&quot;sg-breadcrumb-nav&quot; aria-label=&quot;Breadcrumb&quot;&gt;
+  &lt;ol class=&quot;sg-breadcrumb&quot;&gt;
+    &lt;li class=&quot;sg-breadcrumb__item&quot;&gt;&lt;a class=&quot;sg-breadcrumb__link&quot; href=&quot;/&quot;&gt;Rankings&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;sg-breadcrumb__item&quot;&gt;&lt;a class=&quot;sg-breadcrumb__link&quot; href=&quot;/rankings/counties/&quot;&gt;Counties&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;sg-breadcrumb__item&quot; aria-current=&quot;page&quot;&gt;&lt;span class=&quot;sg-breadcrumb__current&quot;&gt;Texas&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-eleventy" aria-labelledby="tab-eleventy" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">11ty &amp; Node usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-breadcrumbs-eleventy">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-breadcrumbs-eleventy">// eleventy.config.js
+import { renderBreadcrumb, renderProfileBreadcrumb } from &#39;@scangov/breadcrumbs&#39;;
+
+eleventyConfig.addShortcode(&#39;sgBreadcrumb&#39;, renderBreadcrumb);
+eleventyConfig.addShortcode(&#39;sgProfileBreadcrumb&#39;, renderProfileBreadcrumb);</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-breadcrumbs-vue">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-breadcrumbs-vue">&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/breadcrumbs/breadcrumbs.css&#39;;
+import { renderBreadcrumb } from &#39;@scangov/breadcrumbs&#39;;
+
+defineProps({ items: { type: Array, required: true } });
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-html=&quot;renderBreadcrumb(items)&quot; /&gt;
+&lt;/template&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-breadcrumbs-svelte">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-breadcrumbs-svelte">&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import &#39;@scangov/breadcrumbs/breadcrumbs.css&#39;;
+  import { renderBreadcrumb } from &#39;@scangov/breadcrumbs&#39;;
+
+  let { items = [] } = $props();
+&lt;/script&gt;
+
+{@html renderBreadcrumb(items)}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-preact" aria-labelledby="tab-preact" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-breadcrumbs-preact">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-breadcrumbs-preact">import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/breadcrumbs/breadcrumbs.css&#39;;
+import { renderBreadcrumb } from &#39;@scangov/breadcrumbs&#39;;
+
+export function Breadcrumbs({ items }) {
+  return &lt;div dangerouslySetInnerHTML={{ __html: renderBreadcrumb(items) }} /&gt;;
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/breadcrumbs/index.js (v0.1.1)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-breadcrumbs-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-breadcrumbs-0">// Zero-JS breadcrumb renderers for @scangov/breadcrumbs:
+// - renderBreadcrumb(items, options): standard or profile hierarchical breadcrumb trail
+// - renderProfileBreadcrumb(opts): ScanGov organization / scanned domain breadcrumb
+
+function esc(value) {
+  return String(value ?? &#39;&#39;)
+    .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+    .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+    .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+    .replace(/&quot;/g, &#39;&amp;quot;&#39;)
+    .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+}
+
+function slugify(value) {
+  return String(value ?? &#39;&#39;)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, &#39;-&#39;)
+    .replace(/^-+|-+$/g, &#39;&#39;);
+}
+
+const POINTER_SVG = `&lt;svg class=&quot;sg-breadcrumb__icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;m13 6 6 6-6 6&quot;/&gt;&lt;/svg&gt;`;
+
+/**
+ * Render a hierarchical breadcrumb trail (replaces breadcrumb-default.html &amp; app breadcrumb bars).
+ *
+ * @param {Array&lt;{label?: string, href?: string, html?: string, current?: boolean}&gt;} items
+ * @param {object} [options]
+ * @param {string} [options.ariaLabel=&quot;Breadcrumb&quot;]
+ * @param {&#39;default&#39;|&#39;profile&#39;} [options.variant=&quot;default&quot;]
+ * @param {boolean} [options.showPointer=false]
+ */
+export function renderBreadcrumb(items = [], {
+  ariaLabel = &#39;Breadcrumb&#39;,
+  variant = &#39;default&#39;,
+  showPointer = false,
+} = {}) {
+  if (!items.length) return &#39;&#39;;
+  const isProfile = variant === &#39;profile&#39;;
+  const listHtml = items.map((item, idx) =&gt; {
+    const isCurrent = item.current ?? (!item.html &amp;&amp; !item.href &amp;&amp; idx === items.length - 1);
+    const lead = showPointer &amp;&amp; idx === 0 ? POINTER_SVG : &#39;&#39;;
+    let content;
+    if (item.html) {
+      content = item.html;
+    } else if (item.href &amp;&amp; !isCurrent) {
+      content = `&lt;a class=&quot;sg-breadcrumb__link&quot; href=&quot;${esc(item.href)}&quot;&gt;${esc(item.label)}&lt;/a&gt;`;
+    } else {
+      content = `&lt;span class=&quot;sg-breadcrumb__current&quot;&gt;${esc(item.label)}&lt;/span&gt;`;
+    }
+    return `&lt;li class=&quot;sg-breadcrumb__item&quot;${isCurrent ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;}&gt;${lead}${content}&lt;/li&gt;`;
+  }).join(&#39;&#39;);
+
+  return `&lt;nav class=&quot;sg-breadcrumb-nav${isProfile ? &#39; sg-breadcrumb-nav--profile&#39; : &#39;&#39;}&quot; aria-label=&quot;${esc(ariaLabel)}&quot;&gt;`
+    + `&lt;ol class=&quot;sg-breadcrumb${isProfile ? &#39; sg-breadcrumb--profile&#39; : &#39;&#39;}&quot;&gt;${listHtml}&lt;/ol&gt;`
+    + `&lt;/nav&gt;`;
+}
+
+/**
+ * Render the monospace organization / domain profile breadcrumb (replaces breadcrumb-profile.html).
+ */
+export function renderProfileBreadcrumb({
+  orgName = &#39;&#39;,
+  orgHref = &#39;&#39;,
+  domain = &#39;&#39;,
+  domainHref = &#39;&#39;,
+  orgPage = false,
+  ariaLabel = &#39;Profile breadcrumb&#39;,
+} = {}) {
+  const resolvedOrgHref = orgHref || (orgName ? `/org/${slugify(orgName)}/` : &#39;&#39;);
+  const resolvedDomainHref = domainHref || (domain ? `/profile/${slugify(domain)}/overall/` : &#39;&#39;);
+
+  if (orgPage &amp;&amp; orgName) {
+    return `&lt;nav class=&quot;sg-breadcrumb-nav sg-breadcrumb-nav--profile&quot; aria-label=&quot;${esc(ariaLabel)}&quot;&gt;`
+      + `&lt;ol class=&quot;sg-breadcrumb sg-breadcrumb--profile&quot;&gt;`
+      + `&lt;li class=&quot;sg-breadcrumb__item&quot; aria-current=&quot;page&quot;&gt;${POINTER_SVG}&lt;a class=&quot;sg-breadcrumb__link&quot; href=&quot;${esc(resolvedOrgHref)}&quot;&gt;${esc(orgName)}&lt;/a&gt;&lt;/li&gt;`
+      + `&lt;/ol&gt;`
+      + `&lt;/nav&gt;`;
+  }
+
+  return `&lt;nav class=&quot;sg-breadcrumb-nav sg-breadcrumb-nav--profile&quot; aria-label=&quot;${esc(ariaLabel)}&quot;&gt;`
+    + `&lt;ol class=&quot;sg-breadcrumb sg-breadcrumb--profile&quot;&gt;`
+    + (orgName ? `&lt;li class=&quot;sg-breadcrumb__item&quot;&gt;${POINTER_SVG}&lt;a class=&quot;sg-breadcrumb__link&quot; href=&quot;${esc(resolvedOrgHref)}&quot;&gt;${esc(orgName)}&lt;/a&gt;&lt;/li&gt;` : &#39;&#39;)
+    + (domain ? `&lt;li class=&quot;sg-breadcrumb__item&quot; aria-current=&quot;page&quot;&gt;${!orgName ? POINTER_SVG : &#39;&#39;}&lt;a class=&quot;sg-breadcrumb__link&quot; href=&quot;${esc(resolvedDomainHref)}&quot;&gt;${esc(domain)}&lt;/a&gt;&lt;/li&gt;` : &#39;&#39;)
+    + `&lt;/ol&gt;`
+    + `&lt;/nav&gt;`;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/breadcrumbs/breadcrumbs.css (v0.1.1)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-breadcrumbs-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-breadcrumbs-1">/* @scangov/breadcrumbs — Monospace hierarchy and profile breadcrumb trails */
+
+.sg-breadcrumb-nav {
+  font-family: var(--sg-font-mono);
+  font-size: 0.875rem;
+  color: var(--sg-text-muted);
+}
+
+.sg-breadcrumb-nav--profile {
+  font-size: 1.05rem;
+}
+
+.sg-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sg-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sg-breadcrumb__item + .sg-breadcrumb__item::before {
+  content: &quot;/&quot;;
+  color: var(--sg-text-muted);
+}
+
+.sg-breadcrumb__link,
+.sg-breadcrumb__item a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  color: var(--sg-link);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.sg-breadcrumb__link:hover,
+.sg-breadcrumb__item a:hover {
+  text-decoration: underline;
+}
+
+.sg-breadcrumb__item a.bc-domain,
+.sg-breadcrumb__item a.bc-domain:visited {
+  color: var(--sg-text);
+}
+
+.sg-breadcrumb__item a.bc-domain:hover {
+  color: var(--sg-link);
+}
+
+.sg-breadcrumb__item .bc-domain-name {
+  font-weight: 700;
+}
+
+.sg-breadcrumb__current {
+  color: var(--sg-text);
+}
+
+.sg-breadcrumb__icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  color: var(--sg-primary);
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/breadcrumbs/breadcrumbs.njk (v0.1.1)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-breadcrumbs-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-breadcrumbs-2">{# Copyable 11ty / Nunjucks template for @scangov/breadcrumbs #}
+&lt;nav class=&quot;sg-breadcrumb-nav&quot; aria-label=&quot;{{ breadcrumbLabel or &#39;Breadcrumb&#39; }}&quot;&gt;
+  &lt;ol class=&quot;sg-breadcrumb&quot;&gt;
+    {% for item in breadcrumbItems %}
+      {% set isCurrent = loop.last %}
+      &lt;li class=&quot;sg-breadcrumb__item&quot;{% if isCurrent %} aria-current=&quot;page&quot;{% endif %}&gt;
+        {% if item.href and not isCurrent %}
+          &lt;a class=&quot;sg-breadcrumb__link&quot; href=&quot;{{ item.href }}&quot;&gt;{{ item.label }}&lt;/a&gt;
+        {% else %}
+          &lt;span class=&quot;sg-breadcrumb__current&quot;&gt;{{ item.label }}&lt;/span&gt;
+        {% endif %}
+      &lt;/li&gt;
+    {% endfor %}
+  &lt;/ol&gt;
+&lt;/nav&gt;
+</code></pre></div></div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Load tokens.css + breadcrumbs.css. Renders semantic &lt;nav&gt;&lt;ol&gt; markup with zero client JS or Font Awesome.</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Replaces breadcrumb-default.html and breadcrumb-profile.html without conflicting with Bootstrap&#39;s .breadcrumb rule.</p></div></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/pr-189/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Breadcrumbs and profile trail"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Breadcrumbs and profile trail</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-breadcrumb-nav, .sg-breadcrumb</code></th><td><code>--sg-font-mono, --sg-text-muted</code></td><td>Monospace breadcrumb trail matching reports and standards headers.</td></tr><tr><th scope="row"><code>.sg-breadcrumb__link, .sg-breadcrumb__current</code></th><td><code>--sg-link, --sg-text</code></td><td>Ancestor links and active aria-current=&quot;page&quot; label.</td></tr><tr><th scope="row"><code>.sg-breadcrumb__icon</code></th><td><code>--sg-primary</code></td><td>Inline SVG pointer accent on organization and domain profile pages.</td></tr></tbody></table></div></section>
+
+    <section class="sg-doc-section">
+      <h2 id="properties">Properties and options</h2>
+      <div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Properties and options for Breadcrumbs and profile trail">
+        <table class="sg-doc-table">
+          <caption class="sg-visually-hidden">Properties and options for Breadcrumbs and profile trail</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>items</code></th><td><code>Array&lt;{label, href?, current?}&gt;</code></td><td><code>[]</code></td><td>Trail items passed to renderBreadcrumb(items).</td></tr><tr><th scope="row"><code>orgName / domain</code></th><td><code>string</code></td><td><code>&quot;&quot;</code></td><td>Managing organization and domain slug passed to renderProfileBreadcrumb().</td></tr><tr><th scope="row"><code>orgPage</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Renders the single-segment organization profile trail when true.</td></tr><tr><th scope="row"><code>ariaLabel</code></th><td><code>string</code></td><td><code>&quot;Breadcrumb&quot;</code></td><td>Accessible landmark label on the &lt;nav&gt; element.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#interactive-preview">Interactive preview</a></li><li><a href="#verification-and-install">Verification, install, and upgrade</a></li><li><a href="#usage-and-source">Usage and source code</a></li><li><a href="#bootstrap-usage">Using with and without Bootstrap</a></li><li><a href="#token-inheritance">Classes and design token inheritance</a></li><li><a href="#properties">Properties and options</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-189/assets/catalog.js" defer></script>
+
+</body>
+</html>
