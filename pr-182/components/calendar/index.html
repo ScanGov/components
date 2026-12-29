@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Event calendar (v0.1.0) - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-182/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-182/assets/catalog.css">
+  <link rel="stylesheet" href="/components/pr-182/assets/packages/calendar/calendar.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-182/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-182/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-182/">Components</a></li>
+          <li><a href="/components/pr-182/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-182/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-182/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-182/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-182/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <nav aria-label="Breadcrumb">
+      <ol class="sg-doc-breadcrumb">
+        <li><a href="/components/pr-182/">Components</a></li>
+        <li>UI components</li>
+        <li aria-current="page">Event calendar</li>
+      </ol>
+    </nav>
+
+    <h1>Event calendar</h1>
+    <p class="sg-doc-lead">Server-rendered event list grouped by month with iCalendar (.ics) parsing, recurrence expansion, .ics/RSS export, and &lt;sg-calendar&gt; month grid enhancement.</p>
+    <ul class="sg-doc-meta-list">
+      <li>Package: @scangov/calendar</li>
+      <li>Version: v0.1.0</li>
+      <li>Release tag: calendar-v0.1.0</li>
+      <li>Delivery: Pre-rendered HTML + &lt;sg-calendar&gt; enhancement</li>
+    </ul>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-182/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-182/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-182/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/calendar/" aria-current="page"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/nav-menu/"><span>Site header and sidenav</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-182/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-182/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-182/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-182/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="interactive-preview">Interactive preview</h2>
+      <div class="sg-doc-stage">
+        <div class="sg-doc-toolbar">
+          
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview surface theme">
+            <span class="sg-doc-toolgroup__label">Surface</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="inherit" aria-pressed="true">Match page</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview width">
+            <span class="sg-doc-toolgroup__label">Width</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="full" aria-pressed="true">Full</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="768" aria-pressed="false">768px</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="320" aria-pressed="false">320px</button>
+          </div>
+        </div>
+        <div class="sg-doc-canvas-outer">
+          <div class="sg-doc-canvas-inner">
+            <div class="sg-doc-fixture" data-fixture-panel="schedule"><sg-calendar remember="off">
+<section class="sg-cal-month" data-month="2026-12">
+<h3>December 2026</h3>
+<ul class="sg-cal-events">
+<li class="sg-cal-event" id="event-103" data-category="standards">
+<h4 class="sg-cal-title">Annual security disclosure policy renewal</h4>
+<p class="sg-cal-when"><time datetime="2026-12-28">Monday, December 28, 2026</time></p>
+<p class="sg-cal-where">All ScanGov properties</p>
+<p class="sg-cal-category">Standards</p>
+</li>
+<li class="sg-cal-event" id="event-102" data-category="training">
+<h4 class="sg-cal-title">County clerk document publishing clinic</h4>
+<p class="sg-cal-when"><time datetime="2026-12-16T14:00">Wednesday, December 16, 2026, 2:00 pm to 3:00 pm</time></p>
+<p class="sg-cal-where">Online workshop</p>
+<p class="sg-cal-category">Workshops</p>
+</li>
+<li class="sg-cal-event" id="event-101" data-category="standards">
+<h4 class="sg-cal-title">Quarterly accessibility standards review</h4>
+<p class="sg-cal-when"><time datetime="2026-12-08T10:00">Tuesday, December 8, 2026, 10:00 am to 11:30 am</time></p>
+<p class="sg-cal-where">Conference room B and video stream</p>
+<p class="sg-cal-category">Standards</p>
+<ul class="sg-cal-links"><li><a href="#agenda-101">Read meeting agenda</a></li></ul>
+</li>
+</ul>
+</section>
+</sg-calendar></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="verification-and-install">Verification, install, and upgrade</h2>
+      <div class="sg-doc-verify-grid">
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
+          <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">wcag-aaa across 4 matrix states (2026-12-29).</p>
+        </div>
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
+          <div><span class="sg-badge sg-badge--warning">Not screen reader reviewed (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">Set &quot;validatedVersion&quot;: &quot;0.1.0&quot; in component.json after testing with a screen reader.</p>
+          
+          <p class="sg-doc-panel__detail">Set <code>"validatedVersion": "0.1.0"</code> in <a href="https://github.com/ScanGov/components/edit/main/packages/calendar/component.json">packages/calendar/component.json on GitHub</a> (<a href="/components/pr-182/guides/screen-reader-reviews/">review guide</a>).</p>
+        </div>
+      </div>
+
+      <div class="sg-doc-install-card">
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Add to package.json (GitHub Release tarball)</div>
+            <code id="install-dep-calendar">&quot;@scangov/calendar&quot;: &quot;https://github.com/ScanGov/components/releases/download/calendar-v0.1.0/scangov-calendar-0.1.0.tgz&quot;</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="install-dep-calendar">Copy dependency</button>
+        </div>
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Install or upgrade to v0.1.0 via CLI</div>
+            <code id="upgrade-cmd-calendar">npm install @scangov/calendar@https://github.com/ScanGov/components/releases/download/calendar-v0.1.0/scangov-calendar-0.1.0.tgz</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="upgrade-cmd-calendar">Copy command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="usage-and-source">Usage and source code</h2>
+      <div class="sg-doc-tabs">
+        <div role="tablist" aria-label="Framework examples and package source" class="sg-doc-tablist">
+          <button type="button" role="tab" class="sg-doc-tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">HTML / Template</button><button type="button" role="tab" class="sg-doc-tab" id="tab-eleventy" aria-controls="panel-eleventy" aria-selected="false" tabindex="-1">11ty &amp; Node</button><button type="button" role="tab" class="sg-doc-tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1">Vue 3</button><button type="button" role="tab" class="sg-doc-tab" id="tab-svelte" aria-controls="panel-svelte" aria-selected="false" tabindex="-1">Svelte 5</button><button type="button" role="tab" class="sg-doc-tab" id="tab-preact" aria-controls="panel-preact" aria-selected="false" tabindex="-1">Preact</button><button type="button" role="tab" class="sg-doc-tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source (3)</button>
+        </div>
+        <div role="tabpanel" class="sg-doc-tabpanel" id="panel-html" aria-labelledby="tab-html"><div class="sg-doc-codebar"><span class="sg-doc-filename">HTML / Template usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-calendar-html">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-calendar-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/calendar.css&quot;&gt;
+&lt;script type=&quot;module&quot; src=&quot;/js/calendar-client.js&quot;&gt;&lt;/script&gt;
+
+&lt;!-- Pre-rendered by renderCalendar(events); works even if the script is blocked --&gt;
+&lt;sg-calendar time-zone=&quot;America/Chicago&quot;&gt;
+  &lt;section class=&quot;sg-cal-month&quot; data-month=&quot;2026-12&quot;&gt;
+    &lt;h3&gt;December 2026&lt;/h3&gt;
+    &lt;ul class=&quot;sg-cal-events&quot;&gt;
+      &lt;li class=&quot;sg-cal-event&quot; id=&quot;event-1&quot; data-category=&quot;board&quot;&gt;
+        &lt;h4 class=&quot;sg-cal-title&quot;&gt;Public accessibility review&lt;/h4&gt;
+        &lt;p class=&quot;sg-cal-when&quot;&gt;&lt;time datetime=&quot;2026-12-15T10:00&quot;&gt;Tuesday, December 15, 2026, 10:00 am&lt;/time&gt;&lt;/p&gt;
+        &lt;p class=&quot;sg-cal-where&quot;&gt;Room 204&lt;/p&gt;
+        &lt;p class=&quot;sg-cal-category&quot;&gt;Board meetings&lt;/p&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/sg-calendar&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-eleventy" aria-labelledby="tab-eleventy" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">11ty &amp; Node usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-calendar-eleventy">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-calendar-eleventy">// eleventy.config.js
+import { renderCalendar } from &#39;@scangov/calendar&#39;;
+
+eleventyConfig.addShortcode(&#39;sgCalendar&#39;, renderCalendar);
+
+// In a template (full HTML list emitted at build time; client.js adds Month view):
+// {% sgCalendar meetings.events, { headingLevel: 2, categories: meetings.categories } %}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-calendar-vue">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-calendar-vue">&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/calendar/calendar.css&#39;;
+import &#39;@scangov/calendar/client&#39;;
+
+defineProps({
+  events: { type: Array, required: true },
+  categories: { type: Object, default: () =&gt; ({}) }
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;sg-calendar
+    remember=&quot;off&quot;
+    .eventsData=&quot;{ events, categories }&quot;
+    @sg-view-change=&quot;$emit(&#39;viewChange&#39;, $event.detail)&quot;
+  /&gt;
+&lt;/template&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-calendar-svelte">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-calendar-svelte">&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import &#39;@scangov/calendar/calendar.css&#39;;
+  import &#39;@scangov/calendar/client&#39;;
+
+  let { events = [], categories = {} } = $props();
+&lt;/script&gt;
+
+&lt;sg-calendar remember=&quot;off&quot; eventsData={{ events, categories }}&gt;&lt;/sg-calendar&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-preact" aria-labelledby="tab-preact" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-calendar-preact">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-calendar-preact">import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/calendar/calendar.css&#39;;
+import &#39;@scangov/calendar/client&#39;;
+
+export function MeetingCalendar({ events, categories = {} }) {
+  return &lt;sg-calendar remember=&quot;off&quot; eventsData={{ events, categories }} /&gt;;
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/calendar/index.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-calendar-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-calendar-0">// Isomorphic calendar core for @scangov/calendar (zero DOM, zero dependencies).
+// Runs identically in Node (11ty, Architect, static generators) and browsers.
+// Includes date formatting, month grids, iCalendar (.ics) parsing/recurrence/export,
+// RSS feed generation, and pre-rendered HTML list generation.
+
+const pad = (n, w = 2) =&gt; String(n).padStart(w, &#39;0&#39;);
+const esc = (s) =&gt; String(s ?? &#39;&#39;).replace(/[&amp;&lt;&gt;&quot;]/g, (c) =&gt; ({ &#39;&amp;&#39;: &#39;&amp;amp;&#39;, &#39;&lt;&#39;: &#39;&amp;lt;&#39;, &#39;&gt;&#39;: &#39;&amp;gt;&#39;, &#39;&quot;&#39;: &#39;&amp;quot;&#39; }[c]));
+
+const MONTHS = [&#39;January&#39;, &#39;February&#39;, &#39;March&#39;, &#39;April&#39;, &#39;May&#39;, &#39;June&#39;, &#39;July&#39;, &#39;August&#39;, &#39;September&#39;, &#39;October&#39;, &#39;November&#39;, &#39;December&#39;];
+export const WEEKDAYS = [&#39;Sunday&#39;, &#39;Monday&#39;, &#39;Tuesday&#39;, &#39;Wednesday&#39;, &#39;Thursday&#39;, &#39;Friday&#39;, &#39;Saturday&#39;];
+
+export const dayOf = (local) =&gt; local.slice(0, 10);
+export const monthOf = (local) =&gt; local.slice(0, 7);
+export const timeOf = (local) =&gt; (local.length &gt; 10 ? local.slice(11, 16) : &#39;&#39;);
+
+export function monthLabel(month) {
+  const [y, m] = month.split(&#39;-&#39;).map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+}
+
+export function dayLabel(day, { year = true } = {}) {
+  const [y, m, d] = day.split(&#39;-&#39;).map(Number);
+  const weekday = WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${weekday}, ${MONTHS[m - 1]} ${d}${year ? `, ${y}` : &#39;&#39;}`;
+}
+
+export function timeLabel(time) {
+  if (!time) return &#39;&#39;;
+  const [h, min] = time.split(&#39;:&#39;).map(Number);
+  if (min === 0 &amp;&amp; h === 12) return &#39;noon&#39;;
+  if (min === 0 &amp;&amp; h === 0) return &#39;midnight&#39;;
+  return `${h % 12 || 12}:${pad(min)} ${h &lt; 12 ? &#39;am&#39; : &#39;pm&#39;}`;
+}
+
+export function whenLabel(event) {
+  const start = dayOf(event.start);
+  let out = dayLabel(start);
+  if (event.allDay) {
+    if (event.end &amp;&amp; dayOf(event.end) !== start) out += ` to ${dayLabel(dayOf(event.end))}`;
+    return out;
+  }
+  out += `, ${timeLabel(timeOf(event.start))}`;
+  if (event.end) {
+    out += dayOf(event.end) === start
+      ? ` to ${timeLabel(timeOf(event.end))}`
+      : ` to ${dayLabel(dayOf(event.end))}, ${timeLabel(timeOf(event.end))}`;
+  }
+  return out;
+}
+
+export function addMonths(month, n) {
+  const [y, m] = month.split(&#39;-&#39;).map(Number);
+  const d = new Date(Date.UTC(y, m - 1 + n, 1));
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`;
+}
+
+function addDays(day, n) {
+  const [y, m, d] = day.split(&#39;-&#39;).map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d + n));
+  return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
+}
+
+export function monthGrid(month, weekStart = 0) {
+  const [y, m] = month.split(&#39;-&#39;).map(Number);
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const lead = (first - weekStart + 7) % 7;
+  const cells = [...Array(lead).fill(null), ...Array.from({ length: days }, (_, i) =&gt; `${month}-${pad(i + 1)}`)];
+  while (cells.length % 7) cells.push(null);
+  const weeks = [];
+  for (let i = 0; i &lt; cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  return weeks;
+}
+
+export function utcToLocal(date, timeZone) {
+  const parts = new Intl.DateTimeFormat(&#39;en-CA&#39;, {
+    timeZone,
+    hourCycle: &#39;h23&#39;,
+    year: &#39;numeric&#39;,
+    month: &#39;2-digit&#39;,
+    day: &#39;2-digit&#39;,
+    hour: &#39;2-digit&#39;,
+    minute: &#39;2-digit&#39;,
+  }).formatToParts(date);
+  const p = Object.fromEntries(parts.map((x) =&gt; [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+
+export function localToUtc(local, timeZone) {
+  const asUtc = (s) =&gt; Date.parse(`${s.length &gt; 10 ? s : `${s}T00:00`}:00Z`);
+  const want = asUtc(local);
+  let guess = want;
+  for (let i = 0; i &lt; 2; i++) guess += want - asUtc(utcToLocal(new Date(guess), timeZone));
+  return new Date(guess);
+}
+
+export function today(timeZone) {
+  const day = utcToLocal(new Date(), timeZone).slice(0, 10);
+  return { day, month: day.slice(0, 7) };
+}
+
+export const byStart = (a, b) =&gt; (a.start &lt; b.start ? -1 : a.start &gt; b.start ? 1 : 0);
+
+// ---- iCalendar (.ics) &amp; RSS ----
+
+const unescapeText = (s) =&gt; s.replace(/\\([nN,;\\])/g, (_, c) =&gt; (c === &#39;n&#39; || c === &#39;N&#39; ? &#39;\n&#39; : c));
+const escapeText = (s) =&gt; String(s ?? &#39;&#39;).replace(/[\\;,]/g, (c) =&gt; `\\${c}`).replace(/\r?\n/g, &#39;\\n&#39;);
+
+function splitLine(line) {
+  let quoted = false;
+  for (let i = 0; i &lt; line.length; i++) {
+    const c = line[i];
+    if (c === &#39;&quot;&#39;) quoted = !quoted;
+    else if (c === &#39;:&#39; &amp;&amp; !quoted) {
+      const [name, ...params] = line.slice(0, i).split(&#39;;&#39;);
+      return { name: name.toUpperCase(), params: params.join(&#39;;&#39;).toUpperCase(), value: line.slice(i + 1) };
+    }
+  }
+  return null;
+}
+
+function parseStamp(value, params, timeZone) {
+  const m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/.exec(value.trim());
+  if (!m) return null;
+  const [, y, mo, d, h, mi, , z] = m;
+  if (h === undefined || /VALUE=DATE(?!-)/.test(params)) return { local: `${y}-${mo}-${d}`, allDay: true };
+  if (z &amp;&amp; timeZone) return { local: utcToLocal(new Date(Date.UTC(+y, +mo - 1, +d, +h, +mi)), timeZone), allDay: false };
+  return { local: `${y}-${mo}-${d}T${h}:${mi}`, allDay: false };
+}
+
+function finishEvent(cur) {
+  const allDay = cur.start.allDay;
+  let end = cur.end ? cur.end.local : null;
+  if (end &amp;&amp; allDay) {
+    const [y, m, d] = end.split(&#39;-&#39;).map(Number);
+    const last = new Date(Date.UTC(y, m - 1, d - 1));
+    end = `${last.getUTCFullYear()}-${pad(last.getUTCMonth() + 1)}-${pad(last.getUTCDate())}`;
+    if (end &lt;= cur.start.local) end = null;
+  } else if (end) {
+    const nextDay = addDays(dayOf(cur.start.local), 1);
+    if (end &lt;= cur.start.local || end === `${nextDay}T00:00`) end = null;
+  }
+  return {
+    uid: cur.uid || &#39;&#39;,
+    title: cur.title || &#39;Untitled event&#39;,
+    start: cur.start.local,
+    end,
+    allDay,
+    category: cur.categories[0] || &#39;&#39;,
+    location: cur.location || &#39;&#39;,
+    description: cur.description || &#39;&#39;,
+    url: cur.url || &#39;&#39;,
+  };
+}
+
+const DAY_CODES = [&#39;SU&#39;, &#39;MO&#39;, &#39;TU&#39;, &#39;WE&#39;, &#39;TH&#39;, &#39;FR&#39;, &#39;SA&#39;];
+const dayNumber = (day) =&gt; {
+  const [y, m, d] = day.split(&#39;-&#39;).map(Number);
+  return Math.round(Date.UTC(y, m - 1, d) / 86400000);
+};
+
+export function expandRepeats(event, rule, { until, timeZone, except = [] } = {}) {
+  const r = Object.fromEntries(
+    rule.split(&#39;;&#39;).map((part) =&gt; part.split(&#39;=&#39;)).filter((kv) =&gt; kv.length === 2).map(([k, v]) =&gt; [k.toUpperCase(), v.toUpperCase()])
+  );
+  const known = [&#39;FREQ&#39;, &#39;INTERVAL&#39;, &#39;UNTIL&#39;, &#39;COUNT&#39;, &#39;BYDAY&#39;, &#39;BYMONTH&#39;, &#39;BYMONTHDAY&#39;, &#39;BYSETPOS&#39;, &#39;WKST&#39;];
+  if (![&#39;DAILY&#39;, &#39;WEEKLY&#39;, &#39;MONTHLY&#39;, &#39;YEARLY&#39;].includes(r.FREQ) || Object.keys(r).some((k) =&gt; !known.includes(k))) return null;
+  const byDay = r.BYDAY ? r.BYDAY.split(&#39;,&#39;) : null;
+  if (byDay &amp;&amp; byDay.some((d) =&gt; !DAY_CODES.includes(d))) return null;
+  const interval = Number(r.INTERVAL) || 1;
+  const count = r.COUNT ? Number(r.COUNT) : Infinity;
+  const byMonth = r.BYMONTH ? r.BYMONTH.split(&#39;,&#39;).map(Number) : null;
+  const byMonthDay = r.BYMONTHDAY ? r.BYMONTHDAY.split(&#39;,&#39;).map(Number) : null;
+  const setPos = r.BYSETPOS ? Number(r.BYSETPOS) : null;
+
+  const first = dayOf(event.start);
+  let last = until || `${new Date().getFullYear() + 1}-12-31`;
+  if (r.UNTIL) {
+    const stop = parseStamp(r.UNTIL, &#39;&#39;, timeZone);
+    if (stop &amp;&amp; dayOf(stop.local) &lt; last) last = dayOf(stop.local);
+  }
+  const skip = new Set(except.map((x) =&gt; (event.allDay ? dayOf(x) : x)));
+  const [fy, fm, fd] = first.split(&#39;-&#39;).map(Number);
+  const firstNumber = dayNumber(first);
+  const firstWeekday = new Date(Date.UTC(fy, fm - 1, fd)).getUTCDay();
+
+  const out = [];
+  let made = 0;
+  for (let day = first; day &lt;= last &amp;&amp; made &lt; count; day = addDays(day, 1)) {
+    const [y, m, d] = day.split(&#39;-&#39;).map(Number);
+    const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    const inByDay = !byDay || byDay.includes(DAY_CODES[weekday]);
+    const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const nth = setPos === null ? true : setPos &gt; 0 ? Math.ceil(d / 7) === setPos : Math.ceil((daysInMonth - d + 1) / 7) === -setPos;
+    const dayInMonth = byMonthDay ? byMonthDay.includes(d) : byDay ? inByDay &amp;&amp; nth : d === fd;
+    let hit = false;
+    if (r.FREQ === &#39;DAILY&#39;) hit = (dayNumber(day) - firstNumber) % interval === 0 &amp;&amp; inByDay;
+    else if (r.FREQ === &#39;WEEKLY&#39;) hit = Math.floor((dayNumber(day) - firstNumber + firstWeekday) / 7) % interval === 0 &amp;&amp; (byDay ? inByDay : weekday === firstWeekday);
+    else if (r.FREQ === &#39;MONTHLY&#39;) hit = ((y - fy) * 12 + (m - fm)) % interval === 0 &amp;&amp; dayInMonth;
+    else hit = (y - fy) % interval === 0 &amp;&amp; (byMonth ? byMonth.includes(m) : m === fm) &amp;&amp; dayInMonth;
+    if (!hit) continue;
+    made++;
+    if (!skip.has(event.allDay ? day : `${day}T${timeOf(event.start)}`)) out.push(day);
+  }
+  return out;
+}
+
+export function parseIcs(text, { timeZone, repeatUntil } = {}) {
+  const lines = String(text ?? &#39;&#39;).replace(/^\uFEFF/, &#39;&#39;).replace(/\r\n?/g, &#39;\n&#39;).replace(/\n[ \t]/g, &#39;&#39;).split(&#39;\n&#39;);
+  const events = [];
+  const skipped = { noStart: 0, repeats: 0 };
+  const horizon = repeatUntil || `${new Date().getFullYear() + 1}-12-31`;
+  let repeated = 0;
+  let cur = null;
+  let depth = 0;
+  for (const raw of lines) {
+    const line = splitLine(raw);
+    if (!line) continue;
+    const { name, params, value } = line;
+    if (name === &#39;BEGIN&#39;) {
+      if (value.trim().toUpperCase() === &#39;VEVENT&#39;) cur = { categories: [] };
+      else if (cur) depth++;
+      continue;
+    }
+    if (name === &#39;END&#39;) {
+      if (value.trim().toUpperCase() === &#39;VEVENT&#39; &amp;&amp; cur) {
+        if (!cur.start) skipped.noStart++;
+        else {
+          const event = finishEvent(cur);
+          const dates = cur.rule ? expandRepeats(event, cur.rule, { until: horizon, timeZone, except: cur.except }) : null;
+          if (cur.rule &amp;&amp; !dates) {
+            skipped.repeats++;
+            events.push({ ...event, repeats: true });
+          } else if (dates) {
+            repeated += dates.length;
+            for (const day of dates) {
+              events.push({
+                ...event,
+                uid: `${event.uid}-${day}`,
+                start: event.allDay ? day : `${day}T${timeOf(event.start)}`,
+                end: event.end &amp;&amp; !event.allDay &amp;&amp; dayOf(event.end) === dayOf(event.start) ? `${day}T${timeOf(event.end)}` : null,
+              });
+            }
+          } else {
+            events.push(event);
+          }
+        }
+        cur = null;
+      } else if (depth) depth--;
+      continue;
+    }
+    if (!cur || depth) continue;
+    if (name === &#39;DTSTART&#39; || name === &#39;DTEND&#39;) {
+      const st = parseStamp(value, params, timeZone);
+      if (st) cur[name === &#39;DTSTART&#39; ? &#39;start&#39; : &#39;end&#39;] = st;
+    } else if (name === &#39;SUMMARY&#39;) cur.title = unescapeText(value).trim();
+    else if (name === &#39;DESCRIPTION&#39;) cur.description = unescapeText(value).trim();
+    else if (name === &#39;LOCATION&#39;) cur.location = unescapeText(value).trim();
+    else if (name === &#39;UID&#39;) cur.uid = value.trim();
+    else if (name === &#39;URL&#39;) cur.url = value.trim();
+    else if (name === &#39;CATEGORIES&#39;) cur.categories.push(...value.split(&#39;,&#39;).map((c) =&gt; unescapeText(c).trim()).filter(Boolean));
+    else if (name === &#39;RRULE&#39;) cur.rule = value.trim();
+    else if (name === &#39;EXDATE&#39;) {
+      cur.except ??= [];
+      for (const v of value.split(&#39;,&#39;)) {
+        const st = parseStamp(v, params, timeZone);
+        if (st) cur.except.push(st.local);
+      }
+    }
+  }
+  return { events: events.sort(byStart), skipped, repeated };
+}
+
+const fold = (line) =&gt; {
+  const out = [];
+  let rest = line;
+  while (rest.length &gt; 74) {
+    out.push(rest.slice(0, 74));
+    rest = ` ${rest.slice(74)}`;
+  }
+  out.push(rest);
+  return out.join(&#39;\r\n&#39;);
+};
+const stampUtc = (d) =&gt; `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
+const compactDay = (day) =&gt; day.replaceAll(&#39;-&#39;, &#39;&#39;);
+
+export function writeIcs(events, { name = &#39;Calendar&#39;, timeZone = &#39;UTC&#39;, domain = &#39;calendar.invalid&#39;, now = new Date(), url } = {}) {
+  const lines = [&#39;BEGIN:VCALENDAR&#39;, &#39;VERSION:2.0&#39;, &#39;PRODID:-//ScanGov//sg-calendar//EN&#39;, &#39;CALSCALE:GREGORIAN&#39;, &#39;METHOD:PUBLISH&#39;, `X-WR-CALNAME:${escapeText(name)}`];
+  for (const e of events || []) {
+    lines.push(&#39;BEGIN:VEVENT&#39;, `UID:${e.id ?? e.uid}@${domain}`, `DTSTAMP:${stampUtc(now)}`);
+    if (e.allDay) {
+      lines.push(`DTSTART;VALUE=DATE:${compactDay(dayOf(e.start))}`, `DTEND;VALUE=DATE:${compactDay(addDays(dayOf(e.end || e.start), 1))}`);
+    } else {
+      lines.push(`DTSTART:${stampUtc(localToUtc(e.start, timeZone))}`);
+      if (e.end) lines.push(`DTEND:${stampUtc(localToUtc(e.end, timeZone))}`);
+    }
+    lines.push(`SUMMARY:${escapeText(e.title)}`);
+    const body = [e.description, ...(e.links || []).map((l) =&gt; `${l.text}: ${l.href}`)].filter(Boolean).join(&#39;\n&#39;);
+    if (body) lines.push(`DESCRIPTION:${escapeText(body)}`);
+    if (e.location) lines.push(`LOCATION:${escapeText(e.location)}`);
+    if (e.category) lines.push(`CATEGORIES:${escapeText(e.category)}`);
+    const link = url ? url(e) : e.url;
+    if (link) lines.push(`URL:${link}`);
+    lines.push(&#39;END:VEVENT&#39;);
+  }
+  lines.push(&#39;END:VCALENDAR&#39;);
+  return `${lines.map(fold).join(&#39;\r\n&#39;)}\r\n`;
+}
+
+export function writeRss(events, { title = &#39;Calendar&#39;, link = &#39;&#39;, self = &#39;&#39;, timeZone = &#39;UTC&#39;, url, limit = 50 } = {}) {
+  const items = [...(events || [])].sort(byStart).reverse().slice(0, limit).map((e) =&gt; {
+    const href = url ? url(e) : e.url || link;
+    const body = [whenLabel(e), e.location, e.description].filter(Boolean).join(&#39;. &#39;);
+    return `    &lt;item&gt;
+      &lt;title&gt;${esc(e.title)}&lt;/title&gt;
+      &lt;description&gt;${esc(body)}&lt;/description&gt;
+      &lt;pubDate&gt;${localToUtc(e.start, timeZone).toUTCString()}&lt;/pubDate&gt;
+      &lt;link&gt;${esc(href)}&lt;/link&gt;
+      &lt;guid isPermaLink=&quot;false&quot;&gt;${esc(`event-${e.id ?? e.uid}`)}&lt;/guid&gt;
+    &lt;/item&gt;`;
+  });
+  return `&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;rss xmlns:atom=&quot;http://www.w3.org/2005/Atom&quot; version=&quot;2.0&quot;&gt;
+  &lt;channel&gt;
+    &lt;title&gt;${esc(title)}&lt;/title&gt;
+    &lt;link&gt;${esc(link)}&lt;/link&gt;
+    &lt;description&gt;${esc(title)}&lt;/description&gt;
+    &lt;language&gt;en&lt;/language&gt;${self ? `\n    &lt;atom:link href=&quot;${esc(self)}&quot; rel=&quot;self&quot; type=&quot;application/rss+xml&quot; /&gt;` : &#39;&#39;}
+${items.join(&#39;\n&#39;)}
+  &lt;/channel&gt;
+&lt;/rss&gt;
+`;
+}
+
+// ---- Pre-rendered HTML ----
+
+/**
+ * Render the pre-rendered month-grouped event list HTML consumed by &lt;sg-calendar&gt;.
+ */
+export function renderList(events, { headingLevel = 2, order = &#39;newest&#39;, categories = {}, idPrefix = &#39;event&#39; } = {}) {
+  const h = Math.min(Math.max(headingLevel, 1), 5);
+  const sorted = [...(events || [])].sort(byStart);
+  if (order === &#39;newest&#39;) sorted.reverse();
+  const months = new Map();
+  for (const e of sorted) {
+    const m = monthOf(e.start);
+    if (!months.has(m)) months.set(m, []);
+    months.get(m).push(e);
+  }
+  let out = &#39;&#39;;
+  for (const [month, list] of months) {
+    out += `&lt;section class=&quot;sg-cal-month&quot; data-month=&quot;${month}&quot;&gt;\n&lt;h${h}&gt;${monthLabel(month)}&lt;/h${h}&gt;\n&lt;ul class=&quot;sg-cal-events&quot;&gt;\n`;
+    for (const e of list) {
+      const cat = e.category ? ` data-category=&quot;${esc(e.category)}&quot;` : &#39;&#39;;
+      const lastDay = e.end &amp;&amp; dayOf(e.end) !== dayOf(e.start) ? ` data-end=&quot;${esc(dayOf(e.end))}&quot;` : &#39;&#39;;
+      out += `&lt;li class=&quot;sg-cal-event&quot; id=&quot;${esc(idPrefix)}-${esc(e.id ?? e.uid)}&quot;${cat}${lastDay}&gt;\n`;
+      out += `&lt;h${h + 1} class=&quot;sg-cal-title&quot;&gt;${esc(e.title)}&lt;/h${h + 1}&gt;\n`;
+      out += `&lt;p class=&quot;sg-cal-when&quot;&gt;&lt;time datetime=&quot;${esc(e.start)}&quot;&gt;${esc(whenLabel(e))}&lt;/time&gt;&lt;/p&gt;\n`;
+      if (e.location) out += `&lt;p class=&quot;sg-cal-where&quot;&gt;${esc(e.location)}&lt;/p&gt;\n`;
+      if (e.category) out += `&lt;p class=&quot;sg-cal-category&quot;&gt;${esc(categories[e.category] || e.category)}&lt;/p&gt;\n`;
+      if (e.description) out += `&lt;p class=&quot;sg-cal-description&quot;&gt;${esc(e.description).replace(/\n/g, &#39;&lt;br&gt;&#39;)}&lt;/p&gt;\n`;
+      if (e.links?.length) {
+        out += `&lt;ul class=&quot;sg-cal-links&quot;&gt;${e.links.map((l) =&gt; `&lt;li&gt;&lt;a href=&quot;${esc(l.href)}&quot;&gt;${esc(l.text)}&lt;/a&gt;&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ul&gt;\n`;
+      }
+      out += `&lt;/li&gt;\n`;
+    }
+    out += `&lt;/ul&gt;\n&lt;/section&gt;\n`;
+  }
+  return out;
+}
+
+/**
+ * Convenience server/build helper returning the full &lt;sg-calendar&gt; wrapper
+ * around the pre-rendered list so the page works with or without JavaScript.
+ */
+export function renderCalendar(events, options = {}) {
+  const attrs = [];
+  if (options.view) attrs.push(`view=&quot;${esc(options.view)}&quot;`);
+  if (options.timeZone) attrs.push(`time-zone=&quot;${esc(options.timeZone)}&quot;`);
+  if (options.remember === false) attrs.push(&#39;remember=&quot;off&quot;&#39;);
+  const open = attrs.length ? `&lt;sg-calendar ${attrs.join(&#39; &#39;)}&gt;` : &#39;&lt;sg-calendar&gt;&#39;;
+  return `${open}\n${renderList(events, options)}&lt;/sg-calendar&gt;`;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/calendar/client.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-calendar-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-calendar-1">// &lt;sg-calendar&gt; — Progressive-enhancement Custom Element for @scangov/calendar.
+// Enhances server-rendered event lists in place AND accepts a live `.events`
+// property when mounted in Vue, Svelte, Preact, or client JavaScript.
+
+import {
+  monthGrid,
+  monthLabel,
+  dayLabel,
+  timeLabel,
+  addMonths,
+  today,
+  renderList,
+  WEEKDAYS,
+} from &#39;./index.js&#39;;
+
+let uid = 0;
+const esc = (s) =&gt; String(s ?? &#39;&#39;).replace(/[&amp;&lt;&gt;&quot;]/g, (c) =&gt; ({ &#39;&amp;&#39;: &#39;&amp;amp;&#39;, &#39;&lt;&#39;: &#39;&amp;lt;&#39;, &#39;&gt;&#39;: &#39;&amp;gt;&#39;, &#39;&quot;&#39;: &#39;&amp;quot;&#39; }[c]));
+
+export class SgCalendar extends HTMLElement {
+  #clientData = null;
+
+  get eventsData() {
+    return this.#clientData;
+  }
+
+  set eventsData(data) {
+    this.#clientData = data;
+    if (this.isConnected) {
+      this.innerHTML = &#39;&#39;;
+      this.ready = false;
+      this.connectedCallback();
+    }
+  }
+
+  async connectedCallback() {
+    if (this.ready) return;
+    this.ready = true;
+
+    if (!this.querySelector(&#39;.sg-cal-event&#39;) &amp;&amp; this.#clientData) {
+      const list = Array.isArray(this.#clientData) ? this.#clientData : (this.#clientData.events || []);
+      const categories = Array.isArray(this.#clientData) ? {} : (this.#clientData.categories || {});
+      const level = Number(this.getAttribute(&#39;heading-level&#39;)) || 3;
+      this.insertAdjacentHTML(&#39;beforeend&#39;, renderList(list, { headingLevel: level, categories }));
+    } else if (!this.querySelector(&#39;.sg-cal-event&#39;) &amp;&amp; this.getAttribute(&#39;src&#39;)) {
+      try {
+        const data = await fetch(this.getAttribute(&#39;src&#39;)).then((r) =&gt; r.json());
+        const level = Number(this.getAttribute(&#39;heading-level&#39;)) || 3;
+        this.insertAdjacentHTML(&#39;beforeend&#39;, renderList(data.events || data, { headingLevel: level, categories: data.categories || {} }));
+      } catch {
+        this.insertAdjacentHTML(&#39;beforeend&#39;, &#39;&lt;p&gt;The calendar is not available right now.&lt;/p&gt;&#39;);
+        return;
+      }
+    }
+
+    this.sections = [...this.querySelectorAll(&#39;.sg-cal-month&#39;)];
+    this.events = [...this.querySelectorAll(&#39;.sg-cal-event&#39;)].map((el) =&gt; {
+      const stamp = el.querySelector(&#39;time&#39;)?.getAttribute(&#39;datetime&#39;) || &#39;&#39;;
+      return {
+        el,
+        id: el.id,
+        day: stamp.slice(0, 10),
+        lastDay: el.dataset.end || stamp.slice(0, 10),
+        time: stamp.length &gt; 10 ? stamp.slice(11, 16) : &#39;&#39;,
+        title: el.querySelector(&#39;.sg-cal-title&#39;)?.textContent.trim() || &#39;&#39;,
+        category: el.dataset.category || &#39;&#39;,
+        categoryName: el.querySelector(&#39;.sg-cal-category&#39;)?.textContent.trim() || el.dataset.category || &#39;&#39;,
+      };
+    }).filter((e) =&gt; e.day);
+    if (!this.events.length) return;
+
+    const months = this.events.flatMap((e) =&gt; [e.day.slice(0, 7), e.lastDay.slice(0, 7)]).sort();
+    this.now = today(this.getAttribute(&#39;time-zone&#39;) || undefined);
+    this.first = months[0];
+    this.last = months.at(-1) &gt; this.now.month ? months.at(-1) : this.now.month;
+    this.off = new Set();
+    this.remember = this.getAttribute(&#39;remember&#39;) !== &#39;off&#39;;
+
+    const defaultMonth = this.getAttribute(&#39;month&#39;) || (
+      this.now.month &gt;= this.first &amp;&amp; this.now.month &lt;= months.at(-1) ? this.now.month : months.at(-1)
+    );
+    const params = new URLSearchParams(location.search);
+    const asked = this.remember ? params.get(&#39;month&#39;) : null;
+    this.month = /^\d{4}-\d{2}$/.test(asked || &#39;&#39;) &amp;&amp; asked &gt;= this.first &amp;&amp; asked &lt;= this.last ? asked : defaultMonth;
+    const askedView = this.remember ? params.get(&#39;view&#39;) : null;
+    this.view = (askedView || this.getAttribute(&#39;view&#39;)) === &#39;month&#39; ? &#39;month&#39; : &#39;list&#39;;
+
+    this.build();
+    this.addEventListener(&#39;click&#39;, this);
+    this.addEventListener(&#39;change&#39;, this);
+    this.show(false);
+  }
+
+  build() {
+    const id = `sg-cal-${++uid}`;
+    const categories = new Map();
+    for (const e of this.events) {
+      if (e.category &amp;&amp; !categories.has(e.category)) categories.set(e.category, e.categoryName);
+    }
+
+    const bar = document.createElement(&#39;div&#39;);
+    bar.className = &#39;sg-cal-bar&#39;;
+    bar.innerHTML = `
+      &lt;div class=&quot;sg-cal-views&quot; role=&quot;group&quot; aria-label=&quot;Calendar view&quot;&gt;
+        &lt;button type=&quot;button&quot; data-view=&quot;list&quot;&gt;List&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-view=&quot;month&quot;&gt;Month&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;sg-cal-nav&quot; role=&quot;group&quot; aria-label=&quot;Change month&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot;&gt;Previous&lt;span class=&quot;sg-cal-vh&quot;&gt; month&lt;/span&gt;&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;0&quot;&gt;Current month&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot;&gt;Next&lt;span class=&quot;sg-cal-vh&quot;&gt; month&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      ${categories.size &gt; 1 ? `&lt;fieldset class=&quot;sg-cal-filter&quot;&gt;&lt;legend&gt;Show&lt;/legend&gt;${[...categories].map(([value, name]) =&gt; `
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;${esc(value)}&quot; checked&gt; ${esc(name)}&lt;/label&gt;`).join(&#39;&#39;)}
+      &lt;/fieldset&gt;` : &#39;&#39;}
+      &lt;p class=&quot;sg-cal-status&quot; role=&quot;status&quot; id=&quot;${id}-status&quot;&gt;&lt;/p&gt;`;
+    this.grid = document.createElement(&#39;div&#39;);
+    this.grid.className = &#39;sg-cal-grid&#39;;
+    this.grid.hidden = true;
+    this.prepend(bar, this.grid);
+    this.status = bar.querySelector(&#39;[role=status]&#39;);
+    this.nav = bar.querySelector(&#39;.sg-cal-nav&#39;);
+    this.viewButtons = [...bar.querySelectorAll(&#39;[data-view]&#39;)];
+  }
+
+  handleEvent(event) {
+    const t = event.target;
+    if (event.type === &#39;change&#39; &amp;&amp; t.matches(&#39;.sg-cal-filter input&#39;)) {
+      this.off[t.checked ? &#39;delete&#39; : &#39;add&#39;](t.value);
+      this.dispatchEvent(new CustomEvent(&#39;sg-filter-change&#39;, { detail: { hiddenCategories: [...this.off] } }));
+      return this.show(true);
+    }
+    if (event.type !== &#39;click&#39;) return;
+    const button = t.closest(&#39;button&#39;);
+    if (!button || !this.contains(button)) return;
+    if (button.dataset.view) {
+      this.view = button.dataset.view;
+      this.dispatchEvent(new CustomEvent(&#39;sg-view-change&#39;, { detail: { view: this.view, month: this.month } }));
+      return this.show(true);
+    }
+    if (button.dataset.step !== undefined) {
+      if (button.getAttribute(&#39;aria-disabled&#39;) === &#39;true&#39;) return;
+      const step = Number(button.dataset.step);
+      this.month = step === 0
+        ? (this.now.month &gt;= this.first &amp;&amp; this.now.month &lt;= this.last ? this.now.month : this.first)
+        : addMonths(this.month, step);
+      this.dispatchEvent(new CustomEvent(&#39;sg-month-change&#39;, { detail: { month: this.month } }));
+      return this.show(true);
+    }
+  }
+
+  visible(e) {
+    return !this.off.has(e.category);
+  }
+
+  show(announce) {
+    const monthView = this.view === &#39;month&#39;;
+    this.setAttribute(&#39;view&#39;, this.view);
+    for (const b of this.viewButtons) b.setAttribute(&#39;aria-pressed&#39;, String(b.dataset.view === this.view));
+    this.nav.hidden = !monthView;
+    this.grid.hidden = !monthView;
+
+    for (const e of this.events) e.el.hidden = !this.visible(e);
+    let shown = 0;
+    for (const s of this.sections) {
+      const any = [...s.querySelectorAll(&#39;.sg-cal-event&#39;)].some((el) =&gt; !el.hidden);
+      const mine = !monthView || this.events.some(
+        (e) =&gt; e.el.parentElement.parentElement === s &amp;&amp; !e.el.hidden &amp;&amp; e.day.slice(0, 7) &lt;= this.month &amp;&amp; e.lastDay.slice(0, 7) &gt;= this.month
+      );
+      s.hidden = !any || !mine;
+      if (!s.hidden) shown += s.querySelectorAll(&#39;.sg-cal-event:not([hidden])&#39;).length;
+    }
+
+    if (monthView) {
+      this.drawMonth();
+      const targetCurrent = this.now.month &gt;= this.first &amp;&amp; this.now.month &lt;= this.last ? this.now.month : this.first;
+      for (const b of this.nav.querySelectorAll(&#39;[data-step]&#39;)) {
+        const step = Number(b.dataset.step);
+        const dead = (step &lt; 0 &amp;&amp; this.month &lt;= this.first)
+          || (step &gt; 0 &amp;&amp; this.month &gt;= this.last)
+          || (step === 0 &amp;&amp; this.month === targetCurrent);
+        b.setAttribute(&#39;aria-disabled&#39;, String(dead));
+      }
+    }
+
+    const count = `${shown} ${shown === 1 ? &#39;event&#39; : &#39;events&#39;}`;
+    const message = monthView
+      ? `${monthLabel(this.month)}: ${shown ? count : &#39;no events&#39;}.`
+      : (this.off.size ? `Showing ${count}.` : &#39;&#39;);
+    if (announce || monthView) this.status.textContent = message;
+    else this.status.textContent = &#39;&#39;;
+
+    if (announce &amp;&amp; this.remember) {
+      const params = new URLSearchParams(location.search);
+      if (monthView) {
+        params.set(&#39;view&#39;, &#39;month&#39;);
+        params.set(&#39;month&#39;, this.month);
+      } else {
+        params.delete(&#39;view&#39;);
+        params.delete(&#39;month&#39;);
+      }
+      const query = params.toString();
+      history.replaceState(null, &#39;&#39;, `${location.pathname}${query ? `?${query}` : &#39;&#39;}${location.hash}`);
+    }
+  }
+
+  drawMonth() {
+    const weekStart = this.getAttribute(&#39;week-start&#39;) === &#39;1&#39; ? 1 : 0;
+    const byDay = new Map();
+    for (const e of this.events) {
+      if (!this.visible(e) || e.day.slice(0, 7) &gt; this.month || e.lastDay.slice(0, 7) &lt; this.month) continue;
+      for (const day of monthGrid(this.month).flat()) {
+        if (!day || day &lt; e.day || day &gt; e.lastDay) continue;
+        if (!byDay.has(day)) byDay.set(day, []);
+        byDay.get(day).push(day === e.day ? e : { ...e, time: &#39;&#39; });
+      }
+    }
+    for (const list of byDay.values()) list.sort((a, b) =&gt; (a.time &lt; b.time ? -1 : a.time &gt; b.time ? 1 : 0));
+
+    const names = Array.from({ length: 7 }, (_, i) =&gt; WEEKDAYS[(i + weekStart) % 7]);
+    const head = names.map((n) =&gt; `&lt;th scope=&quot;col&quot;&gt;&lt;abbr title=&quot;${n}&quot;&gt;${n.slice(0, 3)}&lt;/abbr&gt;&lt;/th&gt;`).join(&#39;&#39;);
+    const rows = monthGrid(this.month, weekStart).map((week) =&gt; `&lt;tr&gt;${week.map((day) =&gt; {
+      if (!day) return &#39;&lt;td class=&quot;sg-cal-out&quot;&gt;&lt;/td&gt;&#39;;
+      const list = byDay.get(day) || [];
+      const current = day === this.now.day ? &#39; aria-current=&quot;date&quot;&#39; : &#39;&#39;;
+      const number = `&lt;span class=&quot;sg-cal-day&quot; aria-hidden=&quot;true&quot;&gt;${Number(day.slice(8))}&lt;/span&gt;&lt;span class=&quot;sg-cal-vh&quot;&gt;${dayLabel(day, { year: false })}${day === this.now.day ? &#39;, today&#39; : &#39;&#39;}&lt;/span&gt;`;
+      if (!list.length) return `&lt;td${current}&gt;${number}&lt;/td&gt;`;
+      const links = list.map((e) =&gt; `&lt;li&gt;&lt;a href=&quot;#${esc(e.id)}&quot;&gt;${e.time ? `&lt;span class=&quot;sg-cal-time&quot;&gt;${timeLabel(e.time)}&lt;/span&gt; ` : &#39;&#39;}${esc(e.title)}&lt;/a&gt;&lt;/li&gt;`).join(&#39;&#39;);
+      return `&lt;td${current} class=&quot;sg-cal-has&quot;&gt;${number}&lt;ul&gt;${links}&lt;/ul&gt;&lt;span class=&quot;sg-cal-count&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;${list.length}&lt;/span&gt;&lt;span class=&quot;sg-cal-vh&quot;&gt;${list.length} ${list.length === 1 ? &#39;event&#39; : &#39;events&#39;}, listed below&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;`;
+    }).join(&#39;&#39;)}&lt;/tr&gt;`).join(&#39;&#39;);
+
+    this.grid.innerHTML = `&lt;table class=&quot;sg-cal-table&quot;&gt;
+      &lt;caption&gt;${monthLabel(this.month)}&lt;/caption&gt;
+      &lt;thead&gt;&lt;tr&gt;${head}&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;${rows}&lt;/tbody&gt;
+    &lt;/table&gt;${byDay.size ? &#39;&#39; : `&lt;p class=&quot;sg-cal-empty&quot;&gt;No events in ${monthLabel(this.month)}.&lt;/p&gt;`}`;
+  }
+}
+
+if (typeof customElements !== &#39;undefined&#39; &amp;&amp; !customElements.get(&#39;sg-calendar&#39;)) {
+  customElements.define(&#39;sg-calendar&#39;, SgCalendar);
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/calendar/calendar.css (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-calendar-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-calendar-2">/* @scangov/calendar — Pre-rendered event list + &lt;sg-calendar&gt; month view.
+   Inherits ScanGov dark and light tokens automatically and remains customizable
+   via --sg-cal-* properties. */
+
+:where(sg-calendar) {
+  --sg-cal-ink: var(--sg-text, inherit);
+  --sg-cal-muted: var(--sg-text-muted, #4a5568);
+  --sg-cal-accent: var(--sg-primary, #1e42ad);
+  --sg-cal-on-accent: var(--sg-primary-text, #ffffff);
+  --sg-cal-line: var(--sg-border-strong, rgba(255, 255, 255, 0.26));
+  --sg-cal-surface: transparent;
+  --sg-cal-today: color-mix(in srgb, var(--sg-cal-accent) 14%, transparent);
+  --sg-cal-radius: var(--sg-radius, 0.375rem);
+  --sg-cal-focus: var(--sg-focus-ring, currentColor);
+  display: block;
+  container-type: inline-size;
+  color: var(--sg-cal-ink);
+}
+
+.sg-cal-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Pre-rendered month list */
+.sg-cal-month[hidden],
+.sg-cal-event[hidden] {
+  display: none;
+}
+
+.sg-cal-events {
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sg-cal-event {
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--sg-cal-line);
+  scroll-margin-top: 1rem;
+}
+
+.sg-cal-event:target {
+  outline: 2px solid var(--sg-cal-accent);
+  outline-offset: 0.35rem;
+}
+
+.sg-cal-event &gt; * {
+  margin: 0;
+}
+
+.sg-cal-event &gt; * + * {
+  margin-top: 0.25rem;
+}
+
+.sg-cal-title {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.sg-cal-when {
+  font-weight: 600;
+}
+
+.sg-cal-where,
+.sg-cal-category {
+  color: var(--sg-cal-muted);
+  font-size: 0.9375rem;
+}
+
+.sg-cal-links {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.sg-cal-links a {
+  color: var(--sg-link, var(--sg-cal-accent));
+  text-decoration: underline;
+}
+
+sg-calendar[view=&quot;month&quot;] .sg-cal-month &gt; :is(h1, h2, h3, h4, h5) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Interactive toolbar */
+.sg-cal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.sg-cal-views,
+.sg-cal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sg-cal-nav[hidden] {
+  display: none;
+}
+
+.sg-cal-bar button {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 2px solid var(--sg-cal-accent);
+  border-radius: var(--sg-cal-radius);
+  background: var(--sg-cal-surface);
+  color: var(--sg-cal-accent);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sg-cal-bar button:hover,
+.sg-cal-bar button[aria-pressed=&quot;true&quot;] {
+  background: var(--sg-cal-accent);
+  color: var(--sg-cal-on-accent);
+}
+
+.sg-cal-bar button[aria-disabled=&quot;true&quot;] {
+  border-style: dashed;
+  background: var(--sg-cal-surface);
+  color: var(--sg-cal-muted);
+  border-color: var(--sg-cal-muted);
+  cursor: default;
+}
+
+.sg-cal-bar button:focus-visible,
+.sg-cal-table a:focus-visible {
+  outline: 3px solid var(--sg-cal-focus);
+  outline-offset: 2px;
+}
+
+.sg-cal-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sg-cal-filter legend {
+  float: left;
+  margin-inline-end: 0.75rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.sg-cal-filter label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.75rem;
+  cursor: pointer;
+}
+
+.sg-cal-status {
+  flex-basis: 100%;
+  margin: 0;
+  min-height: 1.5rem;
+  color: var(--sg-cal-muted);
+  font-size: 0.9375rem;
+}
+
+/* Month table */
+.sg-cal-grid {
+  margin-bottom: 1.5rem;
+}
+
+.sg-cal-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.sg-cal-table caption {
+  padding-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: start;
+}
+
+.sg-cal-table th {
+  padding: 0.35rem;
+  border: 1px solid var(--sg-cal-line);
+  font-size: 0.875rem;
+  text-align: start;
+}
+
+.sg-cal-table abbr {
+  text-decoration: none;
+}
+
+.sg-cal-table td {
+  height: 5.25rem;
+  padding: 0.3rem;
+  border: 1px solid var(--sg-cal-line);
+  vertical-align: top;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.sg-cal-out {
+  background: color-mix(in srgb, var(--sg-cal-line) 22%, transparent);
+}
+
+.sg-cal-table td[aria-current=&quot;date&quot;] {
+  background: var(--sg-cal-today);
+}
+
+.sg-cal-table td[aria-current=&quot;date&quot;] .sg-cal-day {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.sg-cal-day {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--sg-cal-muted);
+}
+
+.sg-cal-table ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sg-cal-table li + li {
+  margin-top: 0.3rem;
+}
+
+.sg-cal-table a {
+  display: block;
+  color: var(--sg-link, var(--sg-cal-accent));
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.sg-cal-time {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sg-cal-count {
+  display: none;
+}
+
+.sg-cal-empty {
+  margin: 0.75rem 0 0;
+}
+
+@container (max-width: 36rem) {
+  .sg-cal-table td {
+    height: 3.125rem;
+    text-align: center;
+  }
+
+  .sg-cal-table th {
+    text-align: center;
+    padding-inline: 0;
+  }
+
+  .sg-cal-table ul {
+    display: none;
+  }
+
+  .sg-cal-has .sg-cal-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding: 0 0.3rem;
+    border-radius: 1rem;
+    background: var(--sg-cal-accent);
+    color: var(--sg-cal-on-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+}
+
+@media print {
+  .sg-cal-bar {
+    display: none;
+  }
+
+  .sg-cal-event {
+    break-inside: avoid;
+  }
+}
+</code></pre></div></div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Built originally for non-Bootstrap county hosting sites: load tokens.css + calendar.css + client.js, or set --sg-cal-accent to the site&#39;s brand color.</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Drop &lt;sg-calendar&gt; into any Bootstrap main column; :where(sg-calendar) picks up --sg-primary / --bs-primary via tokens.css without clashing with Bootstrap .table or .btn rules.</p></div></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/pr-182/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Event calendar"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Event calendar</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>:where(sg-calendar)</code></th><td><code>--sg-text -&gt; --sg-cal-ink, --sg-text-muted -&gt; --sg-cal-muted, --sg-primary -&gt; --sg-cal-accent, --sg-primary-text -&gt; --sg-cal-on-accent, --sg-border-strong -&gt; --sg-cal-line, --sg-focus-ring -&gt; --sg-cal-focus</code></td><td>Zero-specificity defaults inherit design tokens automatically and let any site override --sg-cal-accent locally.</td></tr><tr><th scope="row"><code>.sg-cal-bar button</code></th><td><code>--sg-cal-accent, --sg-cal-on-accent, --sg-cal-radius, --sg-cal-focus</code></td><td>List/Month toggle and month stepper buttons; uses aria-pressed and aria-disabled.</td></tr><tr><th scope="row"><code>.sg-cal-table, .sg-cal-event</code></th><td><code>--sg-cal-line, --sg-cal-today, --sg-link</code></td><td>Month grid collapses to day event counts below 36rem container width while keeping full event links below.</td></tr></tbody></table></div></section>
+
+    <section class="sg-doc-section">
+      <h2 id="properties">Properties and options</h2>
+      <div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Properties and options for Event calendar">
+        <table class="sg-doc-table">
+          <caption class="sg-visually-hidden">Properties and options for Event calendar</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>events</code></th><td><code>Array&lt;Event&gt;</code></td><td><code>[]</code></td><td>Passed to renderCalendar(events) on the server or .eventsData on &lt;sg-calendar&gt; in client frameworks.</td></tr><tr><th scope="row"><code>view</code></th><td><code>&quot;list&quot; | &quot;month&quot;</code></td><td><code>&quot;list&quot;</code></td><td>Initial view mode when enhanced.</td></tr><tr><th scope="row"><code>time-zone</code></th><td><code>string</code></td><td><code>reader time zone</code></td><td>Time zone used to highlight today.</td></tr><tr><th scope="row"><code>remember</code></th><td><code>&quot;on&quot; | &quot;off&quot;</code></td><td><code>&quot;on&quot;</code></td><td>Set to off to avoid syncing month and view into the page query string.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#interactive-preview">Interactive preview</a></li><li><a href="#verification-and-install">Verification, install, and upgrade</a></li><li><a href="#usage-and-source">Usage and source code</a></li><li><a href="#bootstrap-usage">Using with and without Bootstrap</a></li><li><a href="#token-inheritance">Classes and design token inheritance</a></li><li><a href="#properties">Properties and options</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-182/assets/catalog.js" defer></script>
+  <script type="module" src="/components/pr-182/assets/packages/calendar/client.js"></script>
+</body>
+</html>

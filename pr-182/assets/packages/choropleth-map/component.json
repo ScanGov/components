@@ -1,0 +1,43 @@
+{
+  "slug": "choropleth-map",
+  "title": "SVG choropleth and dot map",
+  "category": "data-viz",
+  "delivery": "template-and-element",
+  "deliveryLabel": "Zero-JS inline SVG renderer + optional <sg-choropleth-map>",
+  "summary": "Pre-projected county and state SVG maps supporting categorical grade fills, 45-degree partial-scan hatch patterns, sequential oklab color ramps, city dot overlays, and a keyboard-friendly <details> data table twin.",
+  "requiresClientJs": false,
+  "stylesheets": ["choropleth-map.css"],
+  "clientScripts": ["client.js"],
+  "sourceFiles": ["index.js", "client.js", "choropleth-map.css"],
+  "classTokens": [
+    { "selector": ".sg-map, .sg-map-county", "tokens": "--sg-bg, --sg-text, --sg-status-*-bg, --sg-chart-track", "notes": "Hairline-stroked polygons with role=\"img\" so keyboard users are never trapped in hundreds of SVG tab stops." },
+    { "selector": ".sg-map-hatch, .sg-swatch--hatch", "tokens": "--sg-status-inaccessible-bg", "notes": "45-degree diagonal hatch pattern distinguishing partial scans without relying on color alone." },
+    { "selector": ".sg-ramp, .sg-ramp-label", "tokens": "--sg-chart-series-1, --sg-bg, --sg-text-muted", "notes": "Sequential oklab color ramp for average-score state maps." },
+    { "selector": ".sg-chart-details, .sg-chart-table", "tokens": "--sg-bg-subtle, --sg-surface-raised, --sg-border", "notes": "Full keyboard and screen-reader table listing every region and profile link." }
+  ],
+  "bootstrapUsage": {
+    "withoutBootstrap": "Load tokens.css + choropleth-map.css. Optional client.js enables pointer click navigation on [data-href] polygons.",
+    "withBootstrap": "Matches scangov.css .sg-map, .sg-map-county, .sg-swatch--hatch, and .sg-ramp classes."
+  },
+  "props": [
+    { "name": "id / title", "type": "string", "default": "required", "description": "Figure ID and accessible heading." },
+    { "name": "viewBox", "type": "string", "default": "\"0 0 360 220\"", "description": "Pre-projected SVG coordinate box." },
+    { "name": "scale", "type": "\"grade\" | \"sequential\"", "default": "\"grade\"", "description": "Categorical grade tokens or continuous oklab score ramp." },
+    { "name": "regions", "type": "Array<{id, name, d, value?, grade?, partial?, href?}>", "default": "[]", "description": "SVG path data and audit values per region." },
+    { "name": "dots", "type": "Array<{label, cx, cy, value?, status?, href?}>", "default": "[]", "description": "Optional city or campus point markers overlaid on the map." }
+  ],
+  "examples": {
+    "html": "<link rel=\"stylesheet\" href=\"/css/tokens.css\">\n<link rel=\"stylesheet\" href=\"/css/choropleth-map.css\">\n\n<figure class=\"sg-chart sg-chart--map\" id=\"state-grades\" aria-labelledby=\"state-grades-title\">\n  <figcaption><h3 class=\"sg-chart-title\" id=\"state-grades-title\">County grades by region</h3></figcaption>\n</figure>",
+    "eleventy": "// eleventy.config.js\nimport { renderChoroplethMap } from '@scangov/choropleth-map';\n\neleventyConfig.addShortcode('sgChoroplethMap', renderChoroplethMap);",
+    "vue": "<script setup>\nimport '@scangov/tokens/tokens.css';\nimport '@scangov/choropleth-map/choropleth-map.css';\nimport '@scangov/choropleth-map/client';\n\ndefineProps({ spec: { type: Object, required: true } });\n</script>\n\n<template>\n  <sg-choropleth-map .spec=\"spec\" />\n</template>",
+    "svelte": "<script>\n  import '@scangov/tokens/tokens.css';\n  import '@scangov/choropleth-map/choropleth-map.css';\n  import '@scangov/choropleth-map/client';\n\n  let { spec } = $props();\n</script>\n\n<sg-choropleth-map {spec}></sg-choropleth-map>",
+    "preact": "import '@scangov/tokens/tokens.css';\nimport '@scangov/choropleth-map/choropleth-map.css';\nimport '@scangov/choropleth-map/client';\n\nexport function RegionMap({ spec }) {\n  return <sg-choropleth-map spec={spec} />;\n}"
+  },
+  "screenReader": {
+    "validatedVersion": null,
+    "reviewedAt": null,
+    "reviewer": "",
+    "assistiveTech": "",
+    "notes": ""
+  }
+}
