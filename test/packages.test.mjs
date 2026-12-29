@@ -19,7 +19,7 @@ import { renderDocumentHead } from '../packages/document-head/index.js';
 import { renderRobotsTxt, renderSecurityTxt } from '../packages/eleventy-site-files/index.js';
 import { renderSchemaJsonLd } from '../packages/eleventy-layouts/index.js';
 import { renderFilterableList } from '../packages/page-filter/index.js';
-import { renderSiteHeader, renderSidenav, renderToc } from '../packages/nav-menu/index.js';
+import { renderSiteHeader, renderSidenav } from '../packages/nav-menu/index.js';
 import { renderSearchForm, renderSiteSearch } from '../packages/site-search/index.js';
 import { renderAudioOverview, renderEmbed, renderFigureImage } from '../packages/embed/index.js';
 import { formatMessageText, renderConfirmDialog, renderMessage, renderScanState } from '../packages/messages/index.js';
@@ -133,7 +133,6 @@ test('pre-renders core UI, templates, and 11ty packages without DOM', () => {
   assert.match(renderFilterableList({ items: [{ label: 'Contrast', href: '#c' }] }), /<sg-filter/);
   assert.match(renderSiteHeader({ siteTitle: 'ScanGov Docs', nav: [{ title: 'Guides', url: '/guides/' }] }), /<sg-nav>/);
   assert.match(renderSidenav([{ title: 'Overview', url: '/' }], { currentUrl: '/' }), /aria-current="page"/);
-  assert.match(renderToc([{ id: 's1', title: 'Section 1', level: 2 }]), /href="#s1"/);
   assert.match(renderSiteSearch({ placeholder: 'Search standards', pages: [{ title: 'Contrast', url: '/c/', text: '4.5:1' }] }), /<sg-search/);
   assert.match(renderSearchForm({ action: '/search/' }), /role="search"/);
   assert.match(renderEmbed({ src: 'https://www.youtube-nocookie.com/embed/abc', title: 'Demo' }), /<sg-embed/);

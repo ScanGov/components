@@ -1,7 +1,6 @@
 // Zero-JS navigation renderers for @scangov/nav-menu:
 // - renderSiteHeader(): cross-property ScanGov tab strip + 3-bar ScanGov logo + responsive primary nav
 // - renderSidenav(): open borderless sticky section navigation
-// - renderToc(): "On this page" table of contents rail (and compact mobile disclosure)
 
 export const SCANGOV_SITES = [
   { title: 'ScanGov', url: 'https://scangov.com' },
@@ -117,28 +116,4 @@ export function renderSidenav(items = [], { currentUrl = '', ariaLabel = 'Sectio
   }).join('');
 
   return `<nav class="sg-sidenav" aria-label="${esc(ariaLabel)}"><ul class="sg-sidenav__list">${rows}</ul></nav>`;
-}
-
-/**
- * Render the "On this page" table of contents rail (or mobile <details> disclosure).
- */
-export function renderToc(headings = [], { title = 'On this page', ariaLabel = 'On this page', collapsible = false } = {}) {
-  if (!headings.length) return '';
-  const list = `<ul class="sg-toc__list">`
-    + headings.map((h) => {
-        const nested = Number(h.level) >= 3 ? ' sg-toc__item--nested' : '';
-        return `<li class="sg-toc__item${nested}"><a class="sg-toc__link" href="#${esc(h.id)}">${esc(h.title)}</a></li>`;
-      }).join('')
-    + `</ul>`;
-
-  if (collapsible) {
-    return `<nav class="sg-toc sg-toc--mobile" aria-label="${esc(ariaLabel)}" data-sg-toc>`
-      + `<details class="sg-toc__details"><summary class="sg-toc__summary">${esc(title)}</summary>${list}</details>`
-      + `</nav>`;
-  }
-
-  return `<nav class="sg-toc" aria-label="${esc(ariaLabel)}" data-sg-toc>`
-    + `<p class="sg-toc__heading">${esc(title)}</p>`
-    + list
-    + `</nav>`;
 }
