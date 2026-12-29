@@ -1,0 +1,15 @@
+{# Copyable 11ty / Nunjucks template for @scangov/breadcrumbs #}
+<nav class="sg-breadcrumb-nav" aria-label="{{ breadcrumbLabel or 'Breadcrumb' }}">
+  <ol class="sg-breadcrumb">
+    {% for item in breadcrumbItems %}
+      {% set isCurrent = loop.last %}
+      <li class="sg-breadcrumb__item"{% if isCurrent %} aria-current="page"{% endif %}>
+        {% if item.href and not isCurrent %}
+          <a class="sg-breadcrumb__link" href="{{ item.href }}">{{ item.label }}</a>
+        {% else %}
+          <span class="sg-breadcrumb__current">{{ item.label }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

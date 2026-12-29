@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Page hero header and scan details (v0.1.0) - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-183/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-183/assets/catalog.css">
+  <link rel="stylesheet" href="/components/pr-183/assets/packages/page-header/page-header.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-183/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-183/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-183/">Components</a></li>
+          <li><a href="/components/pr-183/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-183/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-183/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-183/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-183/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <nav aria-label="Breadcrumb">
+      <ol class="sg-doc-breadcrumb">
+        <li><a href="/components/pr-183/">Components</a></li>
+        <li>Document templates</li>
+        <li aria-current="page">Page hero header and scan details</li>
+      </ol>
+    </nav>
+
+    <h1>Page hero header and scan details</h1>
+    <p class="sg-doc-lead">Immediate-render ScanGov hero band, monospace domain scan metadata list, accessible info-icon links, topic badges, and reference lists.</p>
+    <ul class="sg-doc-meta-list">
+      <li>Package: @scangov/page-header</li>
+      <li>Version: v0.1.0</li>
+      <li>Release tag: page-header-v0.1.0</li>
+      <li>Delivery: Zero-JS HTML renderers &amp; copyable template</li>
+    </ul>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-183/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-183/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-183/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/nav-menu/"><span>Site header and sidenav</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-183/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-183/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/page-header/" aria-current="page"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-183/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-183/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="interactive-preview">Interactive preview</h2>
+      <div class="sg-doc-stage">
+        <div class="sg-doc-toolbar">
+          
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview surface theme">
+            <span class="sg-doc-toolgroup__label">Surface</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="inherit" aria-pressed="true">Match page</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview width">
+            <span class="sg-doc-toolgroup__label">Width</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="full" aria-pressed="true">Full</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="768" aria-pressed="false">768px</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="320" aria-pressed="false">320px</button>
+          </div>
+        </div>
+        <div class="sg-doc-canvas-outer">
+          <div class="sg-doc-canvas-inner">
+            <div class="sg-doc-fixture" data-fixture-panel="profile-hero"><div class="sg-page-hero"><div class="sg-tag-badges"><a class="sg-tag-badge" href="#tx-counties">Texas counties</a><a class="sg-tag-badge" href="#grade-a">Grade A</a></div><h3 class="sg-page-hero__title">Travis County, Texas</h3><p class="sg-page-hero__lead">Public audit results for traviscountytx.gov across accessibility, botability, security, and usability.</p><ul class="sg-scan-details"><li>Managed by: <a href="#org-travis">Travis County</a></li><li>Status: <a href="#status-200">200 OK</a></li><li>Pages: 1 (homepage only) &middot; <a href="https://scangov.com/plans">Get full site scan</a></li><li>Last scan: <span>December 27, 2026</span> <a class="sg-info-icon" href="https://docs.scangov.org/scans/" aria-label="How often ScanGov scans this site" title="How often ScanGov scans this site"><svg class="sg-info-icon__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></a></li></ul></div><div class="sg-resource-links"><h3 class="sg-resource-links__heading">Related data and documentation</h3><ul class="sg-resource-links__list"><li><a href="#methodology">County rankings methodology</a> — <span class="sg-resource-note">How scores weight each indicator</span></li><li><a href="#csv">Download raw audit CSV</a> — <span class="sg-resource-note">Updated daily</span></li></ul></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="verification-and-install">Verification, install, and upgrade</h2>
+      <div class="sg-doc-verify-grid">
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
+          <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">wcag-aaa across 4 matrix states (2026-12-29).</p>
+        </div>
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
+          <div><span class="sg-badge sg-badge--warning">Not screen reader reviewed (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">Set &quot;validatedVersion&quot;: &quot;0.1.0&quot; in component.json after testing with a screen reader.</p>
+          
+          <p class="sg-doc-panel__detail">Set <code>"validatedVersion": "0.1.0"</code> in <a href="https://github.com/ScanGov/components/edit/main/packages/page-header/component.json">packages/page-header/component.json on GitHub</a> (<a href="/components/pr-183/guides/screen-reader-reviews/">review guide</a>).</p>
+        </div>
+      </div>
+
+      <div class="sg-doc-install-card">
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Add to package.json (GitHub Release tarball)</div>
+            <code id="install-dep-page-header">&quot;@scangov/page-header&quot;: &quot;https://github.com/ScanGov/components/releases/download/page-header-v0.1.0/scangov-page-header-0.1.0.tgz&quot;</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="install-dep-page-header">Copy dependency</button>
+        </div>
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Install or upgrade to v0.1.0 via CLI</div>
+            <code id="upgrade-cmd-page-header">npm install @scangov/page-header@https://github.com/ScanGov/components/releases/download/page-header-v0.1.0/scangov-page-header-0.1.0.tgz</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="upgrade-cmd-page-header">Copy command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="usage-and-source">Usage and source code</h2>
+      <div class="sg-doc-tabs">
+        <div role="tablist" aria-label="Framework examples and package source" class="sg-doc-tablist">
+          <button type="button" role="tab" class="sg-doc-tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">HTML / Template</button><button type="button" role="tab" class="sg-doc-tab" id="tab-eleventy" aria-controls="panel-eleventy" aria-selected="false" tabindex="-1">11ty &amp; Node</button><button type="button" role="tab" class="sg-doc-tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1">Vue 3</button><button type="button" role="tab" class="sg-doc-tab" id="tab-svelte" aria-controls="panel-svelte" aria-selected="false" tabindex="-1">Svelte 5</button><button type="button" role="tab" class="sg-doc-tab" id="tab-preact" aria-controls="panel-preact" aria-selected="false" tabindex="-1">Preact</button><button type="button" role="tab" class="sg-doc-tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source (3)</button>
+        </div>
+        <div role="tabpanel" class="sg-doc-tabpanel" id="panel-html" aria-labelledby="tab-html"><div class="sg-doc-codebar"><span class="sg-doc-filename">HTML / Template usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-page-header-html">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-page-header-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/page-header.css&quot;&gt;
+
+&lt;div class=&quot;sg-page-hero&quot;&gt;
+  &lt;h1 class=&quot;sg-page-hero__title&quot;&gt;Travis County, Texas&lt;/h1&gt;
+  &lt;p class=&quot;sg-page-hero__lead&quot;&gt;Accessibility, security, botability, and usability audit summary for traviscountytx.gov.&lt;/p&gt;
+  &lt;ul class=&quot;sg-scan-details&quot;&gt;
+    &lt;li&gt;Managed by: &lt;a href=&quot;/org/travis-county/&quot;&gt;Travis County&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;Status: &lt;a href=&quot;/status/200/&quot;&gt;200&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;Last scan: &lt;span&gt;December 27, 2026&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-eleventy" aria-labelledby="tab-eleventy" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">11ty &amp; Node usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-page-header-eleventy">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-page-header-eleventy">// eleventy.config.js
+import { renderPageHeader, renderScanDetails } from &#39;@scangov/page-header&#39;;
+
+eleventyConfig.addShortcode(&#39;sgPageHeader&#39;, renderPageHeader);
+eleventyConfig.addShortcode(&#39;sgScanDetails&#39;, renderScanDetails);</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-page-header-vue">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-page-header-vue">&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/page-header/page-header.css&#39;;
+import { renderPageHeader } from &#39;@scangov/page-header&#39;;
+
+defineProps({ title: String, description: String, details: Object });
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-html=&quot;renderPageHeader({ title, description, details })&quot; /&gt;
+&lt;/template&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-page-header-svelte">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-page-header-svelte">&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import &#39;@scangov/page-header/page-header.css&#39;;
+  import { renderPageHeader } from &#39;@scangov/page-header&#39;;
+
+  let { title, description = &#39;&#39;, details = null } = $props();
+&lt;/script&gt;
+
+{@html renderPageHeader({ title, description, details })}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-preact" aria-labelledby="tab-preact" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-page-header-preact">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-page-header-preact">import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/page-header/page-header.css&#39;;
+import { renderPageHeader } from &#39;@scangov/page-header&#39;;
+
+export function Hero({ title, description, details }) {
+  return &lt;div dangerouslySetInnerHTML={{ __html: renderPageHeader({ title, description, details }) }} /&gt;;
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/page-header/index.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-page-header-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-page-header-0">// Zero-JS page hero band, scan metadata list, info-icon link, tag badges,
+// and resource link renderers for @scangov/page-header.
+// Unifies jumbotron-default.html, details.html, last-scan.html, info-icon.html,
+// post-badges.html, post-links.html, and who-list.html.
+
+function esc(value) {
+  return String(value ?? &#39;&#39;)
+    .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+    .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+    .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+    .replace(/&quot;/g, &#39;&amp;quot;&#39;)
+    .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+}
+
+const INFO_SVG = `&lt;svg class=&quot;sg-info-icon__svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot;/&gt;&lt;line x1=&quot;12&quot; y1=&quot;16&quot; x2=&quot;12&quot; y2=&quot;12&quot;/&gt;&lt;line x1=&quot;12&quot; y1=&quot;8&quot; x2=&quot;12.01&quot; y2=&quot;8&quot;/&gt;&lt;/svg&gt;`;
+
+/**
+ * Render an inline accessible info icon link (replaces info-icon.html).
+ */
+export function renderInfoIcon({
+  href = &#39;https://docs.scangov.org/scans/&#39;,
+  label = &#39;More about scan timing&#39;,
+} = {}) {
+  return `&lt;a class=&quot;sg-info-icon&quot; href=&quot;${esc(href)}&quot; aria-label=&quot;${esc(label)}&quot; title=&quot;${esc(label)}&quot;&gt;${INFO_SVG}&lt;/a&gt;`;
+}
+
+/**
+ * Render the monospace scan metadata list under a profile or pulse heading
+ * (replaces details.html and last-scan.html).
+ */
+export function renderScanDetails({
+  managedBy = &#39;&#39;,
+  managedByHref = &#39;&#39;,
+  status = &#39;&#39;,
+  statusHref = &#39;&#39;,
+  pagesText = &#39;&#39;,
+  upsellHref = &#39;&#39;,
+  upsellLabel = &#39;Get full site scan&#39;,
+  lastScan = &#39;&#39;,
+  infoHref = &#39;https://docs.scangov.org/scans/&#39;,
+  infoLabel = &#39;How often ScanGov scans this site&#39;,
+} = {}) {
+  const rows = [];
+  if (managedBy) {
+    const org = managedByHref ? `&lt;a href=&quot;${esc(managedByHref)}&quot;&gt;${esc(managedBy)}&lt;/a&gt;` : esc(managedBy);
+    rows.push(`&lt;li&gt;Managed by: ${org}&lt;/li&gt;`);
+  }
+  if (status) {
+    const st = statusHref ? `&lt;a href=&quot;${esc(statusHref)}&quot;&gt;${esc(status)}&lt;/a&gt;` : esc(status);
+    rows.push(`&lt;li&gt;Status: ${st}&lt;/li&gt;`);
+  }
+  if (pagesText) {
+    const up = upsellHref ? ` &amp;middot; &lt;a href=&quot;${esc(upsellHref)}&quot;&gt;${esc(upsellLabel)}&lt;/a&gt;` : &#39;&#39;;
+    rows.push(`&lt;li&gt;Pages: ${esc(pagesText)}${up}&lt;/li&gt;`);
+  }
+  if (lastScan) {
+    const info = infoHref ? ` ${renderInfoIcon({ href: infoHref, label: infoLabel })}` : &#39;&#39;;
+    rows.push(`&lt;li&gt;Last scan: &lt;span&gt;${esc(lastScan)}&lt;/span&gt;${info}&lt;/li&gt;`);
+  }
+  if (!rows.length) return &#39;&#39;;
+  return `&lt;ul class=&quot;sg-scan-details&quot;&gt;${rows.join(&#39;&#39;)}&lt;/ul&gt;`;
+}
+
+/**
+ * Render topic or standard badges above a title (replaces post-badges.html).
+ */
+export function renderTagBadges(tags = []) {
+  if (!tags.length) return &#39;&#39;;
+  const items = tags.map((tag) =&gt; {
+    const label = typeof tag === &#39;string&#39; ? tag : tag.label;
+    const href = typeof tag === &#39;object&#39; ? tag.href : &#39;&#39;;
+    return href
+      ? `&lt;a class=&quot;sg-tag-badge&quot; href=&quot;${esc(href)}&quot;&gt;${esc(label)}&lt;/a&gt;`
+      : `&lt;span class=&quot;sg-tag-badge&quot;&gt;${esc(label)}&lt;/span&gt;`;
+  }).join(&#39;&#39;);
+  return `&lt;div class=&quot;sg-tag-badges&quot;&gt;${items}&lt;/div&gt;`;
+}
+
+/**
+ * Render related reference links at the bottom of a guide or standard (replaces post-links.html &amp; who-list.html).
+ */
+export function renderResourceLinks(links = [], { heading = &#39;References and audiences&#39;, headingLevel = 2 } = {}) {
+  if (!links.length) return &#39;&#39;;
+  const h = Math.min(Math.max(Number(headingLevel) || 2, 2), 6);
+  const items = links.map((l) =&gt; (
+    `&lt;li&gt;&lt;a href=&quot;${esc(l.href)}&quot;&gt;${esc(l.label)}&lt;/a&gt;${l.note ? ` — &lt;span class=&quot;sg-resource-note&quot;&gt;${esc(l.note)}&lt;/span&gt;` : &#39;&#39;}&lt;/li&gt;`
+  )).join(&#39;&#39;);
+  return `&lt;div class=&quot;sg-resource-links&quot;&gt;`
+    + (heading ? `&lt;h${h} class=&quot;sg-resource-links__heading&quot;&gt;${esc(heading)}&lt;/h${h}&gt;` : &#39;&#39;)
+    + `&lt;ul class=&quot;sg-resource-links__list&quot;&gt;${items}&lt;/ul&gt;`
+    + `&lt;/div&gt;`;
+}
+
+/**
+ * Render the full ScanGov hero / jumbotron band (replaces jumbotron-default.html).
+ */
+export function renderPageHeader({
+  title = &#39;&#39;,
+  description = &#39;&#39;,
+  descriptionHtml = &#39;&#39;,
+  headingLevel = 1,
+  tags = [],
+  details = null,
+  breadcrumbHtml = &#39;&#39;,
+  extraHtml = &#39;&#39;,
+  noBorder = false,
+} = {}) {
+  const h = Math.min(Math.max(Number(headingLevel) || 1, 1), 6);
+  const lead = descriptionHtml
+    ? `&lt;p class=&quot;sg-page-hero__lead&quot;&gt;${descriptionHtml}&lt;/p&gt;`
+    : (description ? `&lt;p class=&quot;sg-page-hero__lead&quot;&gt;${esc(description)}&lt;/p&gt;` : &#39;&#39;);
+  const detailsHtml = details ? renderScanDetails(details) : &#39;&#39;;
+
+  return `&lt;div class=&quot;sg-page-hero${noBorder ? &#39; sg-page-hero--borderless&#39; : &#39;&#39;}&quot;&gt;`
+    + breadcrumbHtml
+    + renderTagBadges(tags)
+    + (title ? `&lt;h${h} class=&quot;sg-page-hero__title&quot;&gt;${esc(title)}&lt;/h${h}&gt;` : &#39;&#39;)
+    + lead
+    + detailsHtml
+    + extraHtml
+    + `&lt;/div&gt;`;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/page-header/page-header.css (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-page-header-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-page-header-1">/* @scangov/page-header — Spacious hero band, scan metadata list, info link, and tag badges */
+
+.sg-page-hero {
+  padding: 2rem 0 1.75rem;
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-page-hero--borderless {
+  border-bottom: 0;
+  padding-bottom: 0.5rem;
+}
+
+.sg-page-hero__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--sg-text);
+  text-wrap: balance;
+}
+
+.sg-page-hero__lead {
+  margin: 0;
+  max-width: 50rem;
+  font-weight: 300;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--sg-text);
+}
+
+.sg-tag-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.8rem;
+}
+
+.sg-tag-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--sg-radius-sm);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg-subtle);
+  color: var(--sg-text);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+a.sg-tag-badge:hover {
+  background: #fee685;
+  border-color: #fee685;
+  color: #13171f;
+}
+
+.sg-scan-details {
+  display: grid;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  font-family: var(--sg-font-mono);
+  font-size: 0.85rem;
+  color: var(--sg-text-muted);
+}
+
+.sg-scan-details a {
+  color: var(--sg-link);
+}
+
+.sg-info-icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.15em;
+  color: var(--sg-text-muted);
+  text-decoration: none;
+}
+
+.sg-info-icon:hover {
+  color: var(--sg-link);
+}
+
+.sg-info-icon__svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.sg-resource-links {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sg-border);
+}
+
+.sg-resource-links__heading {
+  margin: 0 0 0.65rem;
+  font-family: var(--sg-font-bold);
+  font-size: 1.15rem;
+}
+
+.sg-resource-links__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.sg-resource-note {
+  color: var(--sg-text-muted);
+  font-size: 0.9rem;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/page-header/page-header.njk (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-page-header-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-page-header-2">{# Copyable 11ty / Nunjucks template for @scangov/page-header #}
+&lt;div class=&quot;sg-page-hero{% if noBorder %} sg-page-hero--borderless{% endif %}&quot;&gt;
+  {% if title %}&lt;h1 class=&quot;sg-page-hero__title&quot;&gt;{{ title }}&lt;/h1&gt;{% endif %}
+  {% if description %}&lt;p class=&quot;sg-page-hero__lead&quot;&gt;{{ description }}&lt;/p&gt;{% endif %}
+  {% if lastScan %}
+    &lt;ul class=&quot;sg-scan-details&quot;&gt;
+      &lt;li&gt;Last scan: &lt;span&gt;{{ lastScan }}&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  {% endif %}
+&lt;/div&gt;
+</code></pre></div></div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Load tokens.css + page-header.css. Renders immediately on first paint with zero client scripts.</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Replaces jumbotron-default.html, details.html, last-scan.html, info-icon.html, post-badges.html, and post-links.html.</p></div></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/pr-183/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Page hero header and scan details"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Page hero header and scan details</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-page-hero, .sg-page-hero__title</code></th><td><code>--sg-text, --sg-font-bold, --sg-border</code></td><td>Full-width top title band with balanced headline wrapping and bottom hairline.</td></tr><tr><th scope="row"><code>.sg-page-hero__lead</code></th><td><code>--sg-text, --sg-font-sans</code></td><td>Light-weight 1.1875rem lead summary capped to readable measure.</td></tr><tr><th scope="row"><code>.sg-scan-details, .sg-info-icon</code></th><td><code>--sg-font-mono, --sg-text-muted, --sg-link</code></td><td>Monospace profile metadata for organization, status, scanned page count, and timestamp.</td></tr><tr><th scope="row"><code>.sg-tag-badge</code></th><td><code>--sg-bg-subtle, --sg-border-strong, --sg-text</code></td><td>Topic pills with WCAG 2.2 AA warm yellow hover accent (#13171f on #fee685).</td></tr></tbody></table></div></section>
+
+    <section class="sg-doc-section">
+      <h2 id="properties">Properties and options</h2>
+      <div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Properties and options for Page hero header and scan details">
+        <table class="sg-doc-table">
+          <caption class="sg-visually-hidden">Properties and options for Page hero header and scan details</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>title</code></th><td><code>string</code></td><td><code>&quot;&quot;</code></td><td>Sentence-case page heading.</td></tr><tr><th scope="row"><code>description</code></th><td><code>string</code></td><td><code>&quot;&quot;</code></td><td>Plain-language lead summary.</td></tr><tr><th scope="row"><code>details</code></th><td><code>ScanDetails</code></td><td><code>null</code></td><td>Optional object with managedBy, status, pagesText, and lastScan.</td></tr><tr><th scope="row"><code>tags</code></th><td><code>Array&lt;string | {label, href}&gt;</code></td><td><code>[]</code></td><td>Topic badges shown above the heading.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#interactive-preview">Interactive preview</a></li><li><a href="#verification-and-install">Verification, install, and upgrade</a></li><li><a href="#usage-and-source">Usage and source code</a></li><li><a href="#bootstrap-usage">Using with and without Bootstrap</a></li><li><a href="#token-inheritance">Classes and design token inheritance</a></li><li><a href="#properties">Properties and options</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-183/assets/catalog.js" defer></script>
+
+</body>
+</html>

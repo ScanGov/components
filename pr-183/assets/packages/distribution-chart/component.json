@@ -1,0 +1,43 @@
+{
+  "slug": "distribution-chart",
+  "title": "Histogram and KDE area distribution chart",
+  "category": "data-viz",
+  "delivery": "template-and-element",
+  "deliveryLabel": "Zero-JS HTML/SVG renderer + optional <sg-distribution-chart>",
+  "summary": "10-point score histogram columns and Silverman Gaussian kernel-density smoothed area curves with HTML axis labels, comparison markers, and a native <details> data table twin.",
+  "requiresClientJs": false,
+  "stylesheets": ["distribution-chart.css"],
+  "sourceFiles": ["index.js", "client.js", "distribution-chart.css"],
+  "classTokens": [
+    { "selector": ".sg-hist, .sg-col-fill", "tokens": "--sg-chart-series-1, --sg-chart-grid, --sg-text-muted", "notes": "10-column CSS grid sized in rem so column heights scale cleanly with browser text zoom." },
+    { "selector": ".sg-area-svg, .sg-area-line, .sg-area-fill", "tokens": "--sg-chart-series-1, --sg-chart-muted, --sg-chart-grid", "notes": "Text-free SVG density path so zoom and reflow never distort typography." },
+    { "selector": ".sg-marker-label, .sg-tick", "tokens": "--sg-bg, --sg-text, --sg-border, --sg-text-muted", "notes": "HTML average markers and 0 to 100 axis ticks positioned via --x custom properties." },
+    { "selector": ".sg-series-<indicator>", "tokens": "--sg-indicator-*", "notes": "Switches the histogram or area hue to accessibility, botability, security, usability, or readability." }
+  ],
+  "bootstrapUsage": {
+    "withoutBootstrap": "Load tokens.css + distribution-chart.css. Renders complete figures at build time with zero client libraries.",
+    "withBootstrap": "Matches scangov.css .sg-hist and .sg-area rules while replacing Bootstrap Accordion with native <details>."
+  },
+  "props": [
+    { "name": "id", "type": "string", "default": "required", "description": "Unique figure ID." },
+    { "name": "type", "type": "\"histogram\" | \"area\"", "default": "\"histogram\"", "description": "Selects discrete 10-point columns or smoothed Gaussian density curve." },
+    { "name": "title / subtitle", "type": "string", "default": "required", "description": "Figure heading and population denominator." },
+    { "name": "bins", "type": "Array<{from, to, count}>", "default": "computed", "description": "Pre-aggregated 10-point bins (or auto-computed from points)." },
+    { "name": "points", "type": "Array<number | {value}>", "default": "[]", "description": "Raw 0 to 100 scores used by area KDE and auto-binning." },
+    { "name": "markers", "type": "Array<{label, value}>", "default": "[]", "description": "Vertical average or benchmark reference lines on area curves." }
+  ],
+  "examples": {
+    "html": "<link rel=\"stylesheet\" href=\"/css/tokens.css\">\n<link rel=\"stylesheet\" href=\"/css/distribution-chart.css\">\n\n<!-- Rendered by renderDistributionChart(spec) with zero client JavaScript -->\n<figure class=\"sg-chart sg-chart--histogram\" id=\"county-score-hist\" aria-labelledby=\"county-score-hist-title\">\n  <figcaption>\n    <h3 class=\"sg-chart-title\" id=\"county-score-hist-title\">County accessibility score distribution</h3>\n  </figcaption>\n</figure>",
+    "eleventy": "// eleventy.config.js\nimport { renderDistributionChart } from '@scangov/distribution-chart';\n\neleventyConfig.addShortcode('sgDistributionChart', renderDistributionChart);",
+    "vue": "<script setup>\nimport '@scangov/tokens/tokens.css';\nimport '@scangov/distribution-chart/distribution-chart.css';\nimport '@scangov/distribution-chart/client';\n\ndefineProps({ spec: { type: Object, required: true } });\n</script>\n\n<template>\n  <sg-distribution-chart .spec=\"spec\" />\n</template>",
+    "svelte": "<script>\n  import '@scangov/tokens/tokens.css';\n  import '@scangov/distribution-chart/distribution-chart.css';\n  import '@scangov/distribution-chart/client';\n\n  let { spec } = $props();\n</script>\n\n<sg-distribution-chart {spec}></sg-distribution-chart>",
+    "preact": "import '@scangov/tokens/tokens.css';\nimport '@scangov/distribution-chart/distribution-chart.css';\nimport '@scangov/distribution-chart/client';\n\nexport function ScoreDistribution({ spec }) {\n  return <sg-distribution-chart spec={spec} />;\n}"
+  },
+  "screenReader": {
+    "validatedVersion": null,
+    "reviewedAt": null,
+    "reviewer": "",
+    "assistiveTech": "",
+    "notes": ""
+  }
+}
