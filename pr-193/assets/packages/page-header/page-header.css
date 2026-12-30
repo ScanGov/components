@@ -1,0 +1,112 @@
+/* @scangov/page-header — Spacious hero band, scan metadata list, info link, and tag badges */
+
+.sg-page-hero {
+  padding: 2rem 0 1.75rem;
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-page-hero--borderless {
+  border-bottom: 0;
+  padding-bottom: 0.5rem;
+}
+
+.sg-page-hero__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--sg-font-bold);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--sg-text);
+  text-wrap: balance;
+}
+
+.sg-page-hero__lead {
+  margin: 0;
+  max-width: 50rem;
+  font-weight: 300;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--sg-text);
+}
+
+.sg-tag-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.8rem;
+}
+
+.sg-tag-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--sg-radius-sm);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-bg-subtle);
+  color: var(--sg-text);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+a.sg-tag-badge:hover {
+  background: #fee685;
+  border-color: #fee685;
+  color: #13171f;
+}
+
+.sg-scan-details {
+  display: grid;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  font-family: var(--sg-font-mono);
+  font-size: 0.85rem;
+  color: var(--sg-text-muted);
+}
+
+.sg-scan-details a {
+  color: var(--sg-link);
+}
+
+.sg-info-icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.15em;
+  color: var(--sg-text-muted);
+  text-decoration: none;
+}
+
+.sg-info-icon:hover {
+  color: var(--sg-link);
+}
+
+.sg-info-icon__svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.sg-resource-links {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sg-border);
+}
+
+.sg-resource-links__heading {
+  margin: 0 0 0.65rem;
+  font-family: var(--sg-font-bold);
+  font-size: 1.15rem;
+}
+
+.sg-resource-links__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.sg-resource-note {
+  color: var(--sg-text-muted);
+  font-size: 0.9rem;
+}

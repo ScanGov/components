@@ -1,0 +1,24 @@
+{
+  "version": "0.1.1",
+  "sourceHash": "520d9cea6a54d431408785922b779465b53447aa4e233edb7d6dbbfeab7a2e05",
+  "status": "passed",
+  "target": "/harness/line-chart/",
+  "tool": "ramp-check",
+  "policy": "wcag-aaa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-30T01:00:39.019Z"
+}
