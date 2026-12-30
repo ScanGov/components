@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "sourceHash": "4cc977b7494fc98f209dfe52537ded6c700eeba3da3b9b9016a58232c6dc0752",
+  "version": "0.1.1",
+  "sourceHash": "520d9cea6a54d431408785922b779465b53447aa4e233edb7d6dbbfeab7a2e05",
   "status": "passed",
   "target": "/harness/line-chart/",
   "tool": "ramp-check",
@@ -20,5 +20,5 @@
   },
   "cellsChecked": 4,
   "findingsCount": 0,
-  "checkedAt": "2026-12-30T00:31:48.771Z"
+  "checkedAt": "2026-12-30T01:00:39.019Z"
 }

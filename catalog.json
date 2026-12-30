@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T00:50:57.271Z",
+  "generatedAt": "2026-12-30T01:08:42.117Z",
   "pathPrefix": "/components/",
   "components": [
     {
@@ -291,26 +291,26 @@
     {
       "slug": "line-chart",
       "name": "@scangov/line-chart",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "data-viz",
       "delivery": "template-and-element",
-      "sourceHash": "4cc977b7494fc98f209dfe52537ded6c700eeba3da3b9b9016a58232c6dc0752",
+      "sourceHash": "520d9cea6a54d431408785922b779465b53447aa4e233edb7d6dbbfeab7a2e05",
       "release": {
-        "tag": "line-chart-v0.1.0",
-        "tarballName": "scangov-line-chart-0.1.0.tgz",
-        "tarballUrl": "https://github.com/ScanGov/components/releases/download/line-chart-v0.1.0/scangov-line-chart-0.1.0.tgz",
-        "dependencyLine": "\"@scangov/line-chart\": \"https://github.com/ScanGov/components/releases/download/line-chart-v0.1.0/scangov-line-chart-0.1.0.tgz\"",
-        "upgradeCommand": "npm install @scangov/line-chart@https://github.com/ScanGov/components/releases/download/line-chart-v0.1.0/scangov-line-chart-0.1.0.tgz",
+        "tag": "line-chart-v0.1.1",
+        "tarballName": "scangov-line-chart-0.1.1.tgz",
+        "tarballUrl": "https://github.com/ScanGov/components/releases/download/line-chart-v0.1.1/scangov-line-chart-0.1.1.tgz",
+        "dependencyLine": "\"@scangov/line-chart\": \"https://github.com/ScanGov/components/releases/download/line-chart-v0.1.1/scangov-line-chart-0.1.1.tgz\"",
+        "upgradeCommand": "npm install @scangov/line-chart@https://github.com/ScanGov/components/releases/download/line-chart-v0.1.1/scangov-line-chart-0.1.1.tgz",
         "githubEditMetaUrl": "https://github.com/ScanGov/components/edit/main/packages/line-chart/component.json",
         "githubBlobMetaUrl": "https://github.com/ScanGov/components/blob/main/packages/line-chart/component.json"
       },
       "a11y": {
         "state": "passed",
-        "label": "Passes a11y + ramp-check (v0.1.0)"
+        "label": "Passes a11y + ramp-check (v0.1.1)"
       },
       "screenReader": {
         "state": "unreviewed",
-        "label": "Not screen reader reviewed (v0.1.0)",
+        "label": "Not screen reader reviewed (v0.1.1)",
         "validatedVersion": null
       }
     },
@@ -577,26 +577,26 @@
     {
       "slug": "tokens",
       "name": "@scangov/tokens",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "category": "foundations",
       "delivery": "stylesheet",
-      "sourceHash": "a17fd762bf6350a81bd93fb892f3b49d620d43eae9b562e40cc5387062a9e8cc",
+      "sourceHash": "b4bf40f41f131c4c170a630fa7c38fca86b90f53ef3a98a5aee7290e858f0459",
       "release": {
-        "tag": "tokens-v0.1.2",
-        "tarballName": "scangov-tokens-0.1.2.tgz",
-        "tarballUrl": "https://github.com/ScanGov/components/releases/download/tokens-v0.1.2/scangov-tokens-0.1.2.tgz",
-        "dependencyLine": "\"@scangov/tokens\": \"https://github.com/ScanGov/components/releases/download/tokens-v0.1.2/scangov-tokens-0.1.2.tgz\"",
-        "upgradeCommand": "npm install @scangov/tokens@https://github.com/ScanGov/components/releases/download/tokens-v0.1.2/scangov-tokens-0.1.2.tgz",
+        "tag": "tokens-v0.1.3",
+        "tarballName": "scangov-tokens-0.1.3.tgz",
+        "tarballUrl": "https://github.com/ScanGov/components/releases/download/tokens-v0.1.3/scangov-tokens-0.1.3.tgz",
+        "dependencyLine": "\"@scangov/tokens\": \"https://github.com/ScanGov/components/releases/download/tokens-v0.1.3/scangov-tokens-0.1.3.tgz\"",
+        "upgradeCommand": "npm install @scangov/tokens@https://github.com/ScanGov/components/releases/download/tokens-v0.1.3/scangov-tokens-0.1.3.tgz",
         "githubEditMetaUrl": "https://github.com/ScanGov/components/edit/main/packages/tokens/component.json",
         "githubBlobMetaUrl": "https://github.com/ScanGov/components/blob/main/packages/tokens/component.json"
       },
       "a11y": {
         "state": "passed",
-        "label": "Passes a11y + ramp-check (v0.1.2)"
+        "label": "Passes a11y + ramp-check (v0.1.3)"
       },
       "screenReader": {
         "state": "unreviewed",
-        "label": "Not screen reader reviewed (v0.1.2)",
+        "label": "Not screen reader reviewed (v0.1.3)",
         "validatedVersion": null
       }
     },

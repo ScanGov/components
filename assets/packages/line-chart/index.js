@@ -10,8 +10,8 @@ const CHEVRON_ICON = '<svg class="sg-chart-details__chevron" viewBox="0 0 20 20"
 
 const SVG_SIZE = 1000;
 const X_PAD = 0.035;
-const Y_TOP_PAD = 0.05;
-const Y_BOTTOM_PAD = 0.05;
+const Y_TOP_PAD = 0.04;
+const Y_BOTTOM_PAD = 0;
 
 const TONE_TOKENS = new Set([
   'overall',
@@ -57,8 +57,7 @@ function buildYTicks(min, max) {
   let step;
   if (span <= 10) step = 2;
   else if (span <= 25) step = 5;
-  else if (span <= 50) step = 10;
-  else if (span <= 100) step = 20;
+  else if (span <= 100) step = 10;
   else step = niceStep(span, 5);
 
   const ticks = [];
@@ -206,7 +205,9 @@ function pointValue(point, key) {
   const raw = point.values && typeof point.values === 'object' && key in point.values
     ? point.values[key]
     : point[key];
-  return Number.isFinite(raw) ? raw : null;
+  if (raw == null || raw === '') return null;
+  const num = typeof raw === 'number' ? raw : Number(raw);
+  return Number.isFinite(num) ? num : null;
 }
 
 function pointShortLabel(point) {
@@ -230,14 +231,22 @@ function pointTableLabel(point) {
   return point.label ? String(point.label) : pointShortLabel(point);
 }
 
-function pickXTickIndices(count, maxTicks = 7) {
+function pickXTickIndices(count, maxTicks = 12) {
   if (count <= 0) return [];
   if (count <= maxTicks) return Array.from({ length: count }, (_, i) => i);
-  const set = new Set();
-  for (let k = 0; k < maxTicks; k++) {
-    set.add(Math.round((k * (count - 1)) / (maxTicks - 1)));
+  const stride = Math.max(1, Math.ceil((count - 1) / (maxTicks - 1)));
+  const indices = [];
+  for (let i = 0; i < count; i += stride) {
+    indices.push(i);
   }
-  return [...set].sort((a, b) => a - b);
+  if (indices[indices.length - 1] !== count - 1) {
+    if (count - 1 - indices[indices.length - 1] < Math.ceil(stride / 2) && indices.length > 1) {
+      indices[indices.length - 1] = count - 1;
+    } else {
+      indices.push(count - 1);
+    }
+  }
+  return indices;
 }
 
 function splitSegments(coordsWithNulls) {
@@ -274,7 +283,7 @@ export function renderLineChart(spec) {
 
   const valueFormat = spec.valueFormat || 'percent';
   const tension = Number.isFinite(spec.tension) ? spec.tension : 0.2;
-  const maxXTicks = Number.isFinite(spec.maxXTicks) ? Math.max(2, spec.maxXTicks) : 7;
+  const maxXTicks = Number.isFinite(spec.maxXTicks) ? Math.max(2, spec.maxXTicks) : 12;
 
   // Gather values across all plotted series (plus optional yScaleValues for cross-chart consistency)
   const plottedValues = [];
@@ -297,15 +306,19 @@ export function renderLineChart(spec) {
   const xRatios = computeXRatios(points, spec.xScale || 'point');
   const xTickIndices = pickXTickIndices(points.length, maxXTicks);
 
-  // Horizontal & vertical SVG gridlines
+  // Horizontal & vertical SVG gridlines bounded cleanly between yMax and yMin
+  const gridTopY = (yScale.yRatio(yScale.max) * SVG_SIZE).toFixed(1);
+  const gridBottomY = (yScale.yRatio(yScale.min) * SVG_SIZE).toFixed(1);
+
   const hGridSvg = yScale.ticks.map((tick) => {
     const y = (yScale.yRatio(tick) * SVG_SIZE).toFixed(1);
     return `<line class="sg-line-grid" x1="0" y1="${y}" x2="${SVG_SIZE}" y2="${y}" vector-effect="non-scaling-stroke"/>`;
   }).join('');
 
-  const vGridSvg = xTickIndices.map((idx) => {
+  const vGridIndices = points.length <= 24 ? points.map((_, idx) => idx) : xTickIndices;
+  const vGridSvg = vGridIndices.map((idx) => {
     const x = (xRatios[idx] * SVG_SIZE).toFixed(1);
-    return `<line class="sg-line-grid sg-line-grid--x" x1="${x}" y1="0" x2="${x}" y2="${SVG_SIZE}" vector-effect="non-scaling-stroke"/>`;
+    return `<line class="sg-line-grid sg-line-grid--x" x1="${x}" y1="${gridTopY}" x2="${x}" y2="${gridBottomY}" vector-effect="non-scaling-stroke"/>`;
   }).join('');
 
   // Paint non-emphasized lines first and emphasized lines (e.g. Overall) last so primary trends sit cleanly on top
@@ -364,7 +377,14 @@ export function renderLineChart(spec) {
     }).join('');
 
   // X-axis HTML tick labels (supports data-localdate progressive timezone formatting)
-  const xTicksHtml = xTickIndices.map((idx, pos) => {
+  const mobileKeep = xTickIndices.length <= 4
+    ? new Set(xTickIndices)
+    : new Set([
+        xTickIndices[0],
+        xTickIndices[Math.floor(xTickIndices.length / 2)],
+        xTickIndices[xTickIndices.length - 1],
+      ]);
+  const xTicksHtml = xTickIndices.map((idx) => {
     const p = points[idx];
     const xr = xRatios[idx];
     const label = pointShortLabel(p);
@@ -373,9 +393,7 @@ export function renderLineChart(spec) {
       : idx === points.length - 1 && points.length > 1
         ? ' sg-line-xtick--last'
         : '';
-    const stepHideClass = xTickIndices.length > 4 && pos > 0 && pos < xTickIndices.length - 1 && pos % 2 === 1
-      ? ' sg-line-xtick--minor'
-      : '';
+    const stepHideClass = !mobileKeep.has(idx) ? ' sg-line-xtick--minor' : '';
     const inner = p.timestamp != null
       ? `<span data-localdate="${esc(p.timestamp)}">${esc(label)}</span>`
       : esc(label);
