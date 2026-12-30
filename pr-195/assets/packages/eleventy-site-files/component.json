@@ -1,0 +1,40 @@
+{
+  "slug": "eleventy-site-files",
+  "title": "11ty site files (sitemap, robots, security)",
+  "category": "eleventy",
+  "delivery": "eleventy",
+  "deliveryLabel": "11ty Nunjucks templates + render helpers",
+  "summary": "Shared Eleventy templates for /sitemap.xml, /robots.txt, /.well-known/security.txt, and /security.txt, kept in a dedicated 11ty section.",
+  "requiresClientJs": false,
+  "a11yApplicable": false,
+  "a11yNotApplicableReason": "Outputs machine-readable XML (/sitemap.xml) and plain text (/robots.txt, /security.txt) with no HTML user interface. Validated by check-sitemap-completeness.js instead of browser DOM checks.",
+  "stylesheets": [],
+  "sourceFiles": ["sitemap.njk", "robots.njk", "security.njk", "security-root.njk", "index.js"],
+  "classTokens": [
+    { "selector": "layout: false (non-HTML output)", "tokens": "No CSS classes or visual tokens", "notes": "Emits plain text (/robots.txt, /security.txt) and XML (/sitemap.xml) directly at build time." }
+  ],
+  "bootstrapUsage": {
+    "withoutBootstrap": "No CSS dependency — outputs machine-readable XML and plain-text endpoints.",
+    "withBootstrap": "Same output regardless of site CSS framework."
+  },
+  "props": [
+    { "name": "site.url", "type": "string", "default": "required", "description": "Canonical base address used in sitemap <loc>, robots Sitemap, and security.txt Canonical." },
+    { "name": "site[\"org-url\"]", "type": "string", "default": "required", "description": "Organization base address for Contact and Policy lines in security.txt." },
+    { "name": "site.securityExpires", "type": "timestamp string", "default": "required", "description": "Expiry timestamp for security.txt, such as 2028-01-01T00:00:00.000Z." },
+    { "name": "addAllPagesToCollections", "type": "boolean", "default": "false in 11ty", "description": "Set to true on paginated templates so every generated page enters collections.all and sitemap.xml." }
+  ],
+  "examples": {
+    "html": "# Output of robots.njk -> /robots.txt\nUser-agent: *\nAllow: /\n\nSitemap: https://scangov.org/sitemap.xml\n\n# Output of security.njk -> /.well-known/security.txt\nContact: https://scangov.com/contact\nExpires: 2028-01-01T00:00:00.000Z\nPreferred-Languages: en\nCanonical: https://scangov.org/.well-known/security.txt\nPolicy: https://scangov.com/security-policy",
+    "eleventy": "// Copy sitemap.njk, robots.njk, security.njk, and security-root.njk from the Source tab\n// into your site's content/ directory, or emit them from @scangov/eleventy-site-files:\nimport { renderRobotsTxt, renderSecurityTxt } from '@scangov/eleventy-site-files';",
+    "vue": "// Not a browser UI widget — for Nuxt or Vue server routes, emit plain text or XML:\nimport { renderRobotsTxt } from '@scangov/eleventy-site-files';\nexport default defineEventHandler(() => renderRobotsTxt({ url: 'https://scangov.com' }));",
+    "svelte": "// Not a browser UI widget — for SvelteKit +server.js endpoints:\nimport { renderRobotsTxt } from '@scangov/eleventy-site-files';\nexport function GET() {\n  return new Response(renderRobotsTxt({ url: 'https://scangov.com' }), {\n    headers: { 'content-type': 'text/plain; charset=utf-8' }\n  });\n}",
+    "preact": "// Not a browser UI widget — for Node or Architect HTTP routes:\nimport { renderRobotsTxt } from '@scangov/eleventy-site-files';\nexport async function handler() {\n  return { statusCode: 200, headers: { 'content-type': 'text/plain; charset=utf-8' }, body: renderRobotsTxt({ url: 'https://scangov.com' }) };\n}"
+  },
+  "screenReader": {
+    "validatedVersion": null,
+    "reviewedAt": null,
+    "reviewer": "",
+    "assistiveTech": "",
+    "notes": ""
+  }
+}
