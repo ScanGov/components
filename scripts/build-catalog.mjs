@@ -39,6 +39,7 @@ import {
   renderSiteFooter,
 } from '../packages/site-footer/index.js';
 import { renderDistributionChart } from '../packages/distribution-chart/index.js';
+import { renderLineChart } from '../packages/line-chart/index.js';
 import { renderPieChart } from '../packages/pie-chart/index.js';
 import { renderPassMeter, renderStripPlot } from '../packages/strip-plot/index.js';
 import { renderChoroplethMap } from '../packages/choropleth-map/index.js';
@@ -697,6 +698,56 @@ function buildFixtures() {
           markers: [
             { label: 'State avg', value: 84 },
             { label: 'U.S. avg', value: 79 },
+          ],
+        }),
+      },
+    ],
+    'line-chart': [
+      {
+        id: 'pulse-multi-series',
+        label: 'Multi-indicator score trend (Pulse)',
+        html: renderLineChart({
+          id: 'demo-pulse-trends',
+          headingLevel: 3,
+          title: 'Score trends over the past 3 months',
+          subtitle: 'Overall and five audit indicators across monthly and on-demand scans',
+          valueFormat: 'percent',
+          series: [
+            { key: 'o', label: 'Overall', color: 'overall', emphasis: true, href: '#trend-overall' },
+            { key: 'a', label: 'Accessibility', color: 'accessibility', href: '#trend-accessibility' },
+            { key: 'b', label: 'Botability', color: 'botability', href: '#trend-botability' },
+            { key: 's', label: 'Security', color: 'security', href: '#trend-security' },
+            { key: 'u', label: 'Usability', color: 'usability', href: '#trend-usability' },
+            { key: 'r', label: 'Readability', color: 'readability', href: '#trend-readability' },
+          ],
+          points: [
+            { label: '10/2/26', tableLabel: '2026-10-02', o: 84, a: 86, b: 92, s: 75, u: 83, r: null },
+            { label: '10/19/26', tableLabel: '2026-10-19', o: 88, a: 91, b: 92, s: 83, u: 86, r: 81 },
+            { label: '11/5/26', tableLabel: '2026-11-05', o: 91, a: 95, b: 100, s: 83, u: 88, r: 86 },
+            { label: '11/28/26', tableLabel: '2026-11-28', o: 94, a: 95, b: 100, s: 92, u: 91, r: 90 },
+            { label: '12/29/26', tableLabel: '2026-12-29', o: 96, a: 100, b: 100, s: 92, u: 95, r: 94 },
+          ],
+        }),
+      },
+      {
+        id: 'single-indicator-trend',
+        label: 'Single-indicator trend',
+        html: renderLineChart({
+          id: 'demo-a11y-trend',
+          headingLevel: 3,
+          title: 'Accessibility score over the past 3 months',
+          subtitle: 'Single-series indicator view (legend omitted automatically)',
+          valueFormat: 'percent',
+          yScaleValues: [75, 100],
+          series: [
+            { key: 'a', label: 'Accessibility', color: 'accessibility', href: '#trend-a11y-details' },
+          ],
+          points: [
+            { label: '10/2/26', tableLabel: '2026-10-02', a: 86 },
+            { label: '10/19/26', tableLabel: '2026-10-19', a: 91 },
+            { label: '11/5/26', tableLabel: '2026-11-05', a: 95 },
+            { label: '11/28/26', tableLabel: '2026-11-28', a: 95 },
+            { label: '12/29/26', tableLabel: '2026-12-29', a: 100 },
           ],
         }),
       },

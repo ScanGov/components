@@ -1,0 +1,36 @@
+{
+  "name": "@scangov/line-chart",
+  "version": "0.1.0",
+  "description": "Zero-JS single- and multi-series SVG/HTML trend line chart with keyboard tooltips, linked latest points, legend, native details data table twin, and optional custom element.",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./client.js",
+    "./enhance.js"
+  ],
+  "main": "./index.js",
+  "style": "./line-chart.css",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./enhance": "./enhance.js",
+    "./line-chart.css": "./line-chart.css"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "enhance.js",
+    "line-chart.css",
+    "component.json",
+    "verification.json"
+  ],
+  "peerDependencies": {
+    "@scangov/tokens": ">=0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ScanGov/components.git",
+    "directory": "packages/line-chart"
+  },
+  "license": "ISC"
+}

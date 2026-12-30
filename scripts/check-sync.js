@@ -9,7 +9,11 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
-const siblings = ['docs', 'scangov', 'standards', 'scangov-com', 'my.scangov.com', 'data'];
+// Repos that still consume raw files from components via `cp`. Repos migrated to
+// version-pinned `@scangov/*` release tarballs (such as my.scangov.com) skip raw
+// file drift checks below while remaining in the button/handler accessibility scan.
+const cpSiblings = ['docs', 'scangov', 'standards', 'scangov-com', 'data'];
+const siblings = [...cpSiblings, 'my.scangov.com'];
 
 // Files/siblings that are deliberately out of sync with components — verified
 // by hand, not drift. Keyed by relFile -> Set of sibling names to skip.
@@ -79,7 +83,7 @@ for (const tracked of trackedFiles) {
   const sourcePath = path.join(root, relFile);
   const sourceContent = readFileSync(sourcePath);
 
-  for (const sibling of siblings) {
+  for (const sibling of cpSiblings) {
     const siblingPath = path.join(root, '..', sibling, siblingRel);
     if (!existsSync(siblingPath)) continue; // sibling doesn't use this file — not a drift
     if (knownDrift[relFile]?.has(sibling)) continue; // verified intentional, see knownDrift above

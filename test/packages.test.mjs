@@ -37,6 +37,7 @@ import {
   renderSiteFooter,
 } from '../packages/site-footer/index.js';
 import { densityCurve, renderDistributionChart } from '../packages/distribution-chart/index.js';
+import { computeYScale, renderLineChart, smoothLinePath } from '../packages/line-chart/index.js';
 import { renderPieChart } from '../packages/pie-chart/index.js';
 import { renderPassMeter, renderStripPlot } from '../packages/strip-plot/index.js';
 import { renderChoroplethMap } from '../packages/choropleth-map/index.js';
@@ -53,6 +54,7 @@ const EXPECTED_PACKAGES = [
   'eleventy-site-files',
   'embed',
   'grade-card',
+  'line-chart',
   'messages',
   'nav-menu',
   'page-filter',
@@ -67,7 +69,7 @@ const EXPECTED_PACKAGES = [
   'tool-form',
 ];
 
-test('discovers all 23 component packages with valid metadata, token maps, and release URLs', () => {
+test('discovers all 24 component packages with valid metadata, token maps, and release URLs', () => {
   const pkgs = loadPackages();
   const slugs = pkgs.map((p) => p.slug);
   assert.deepEqual(slugs, EXPECTED_PACKAGES);
@@ -218,6 +220,35 @@ test('pre-renders all data-viz packages with native <details> data table twins a
     markers: [{ label: 'Avg', value: 80 }],
   });
   assert.match(areaHtml, /class="sg-area-svg"/);
+
+  const yScale = computeYScale([92, 100], { valueFormat: 'percent' });
+  assert.equal(yScale.min, 90);
+  assert.equal(yScale.max, 100);
+  assert.ok(yScale.yRatio(100) > 0 && yScale.yRatio(100) < 0.1, '100% leaves top clearance');
+  assert.match(smoothLinePath([[0, 100], [50, 60], [100, 60]], 0.2), /^M0\.0 100\.0 C/);
+
+  const lineHtml = renderLineChart({
+    id: 'unit-line',
+    title: 'Score trends over the past 3 months',
+    hideTitle: true,
+    series: [
+      { key: 'o', label: 'Overall', color: 'overall', emphasis: true, href: '/profile/example-gov/overview' },
+      { key: 'r', label: 'Readability', color: 'readability', href: '/profile/example-gov/details?attr=readability' },
+    ],
+    points: [
+      { timestamp: 1790985600000, o: 91, r: null },
+      { timestamp: 1793577600000, o: 95, r: 88 },
+      { timestamp: 1796169600000, o: 98, r: 94 },
+    ],
+  });
+  assert.match(lineHtml, /class="sg-chart sg-chart--line"/);
+  assert.match(lineHtml, /<figcaption class="sg-visually-hidden"/);
+  assert.match(lineHtml, /class="sg-line-dot sg-line-dot--link sg-line-tone--overall/);
+  assert.match(lineHtml, /data-href="\/profile\/example-gov\/overview"/);
+  assert.match(lineHtml, /data-localdate="1796169600000"/);
+  assert.match(lineHtml, /No score/);
+  assert.match(lineHtml, /<details class="sg-chart-details">/);
+  assert.doesNotMatch(lineHtml, /data-bs-toggle/);
 
   const pieHtml = renderPieChart({
     id: 'unit-pie',
