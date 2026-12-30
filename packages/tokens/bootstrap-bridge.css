@@ -996,7 +996,7 @@ dialog.popoverstyling .modal-body table {
 .tooltip[data-popper-placement^="right"] .tooltip-arrow::before { border-right-color: var(--bs-body-bg); }
 
 /* SVG & Font Awesome icon accents (dark mode accents, light mode body ink) */
-svg:not(.sg-msg-svg):not(.sg-action-svg):not(.sg-sort-icon):not(.sg-breadcrumb__icon):not(.sg-footer-icon):not(.sg-callout-svg):not(.sg-media-icon) {
+svg:where(:not(.sg-msg-svg, .sg-action-svg, .sg-sort-icon, .sg-breadcrumb__icon, .sg-footer-icon, .sg-callout-svg, .sg-media-icon, .sg-line-svg, .sg-area-svg, .sg-pie, .sg-map, .sg-chart-details__icon, .sg-chart-details__chevron)) {
   display: inline-block;
   height: 1em;
   width: 1em;

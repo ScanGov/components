@@ -1,6 +1,6 @@
 {
   "name": "@scangov/line-chart",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-JS single- and multi-series SVG/HTML trend line chart with keyboard tooltips, linked latest points, legend, native details data table twin, and optional custom element.",
   "type": "module",
   "sideEffects": [
@@ -24,9 +24,6 @@
     "component.json",
     "verification.json"
   ],
-  "peerDependencies": {
-    "@scangov/tokens": ">=0.1.0"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ScanGov/components.git",
