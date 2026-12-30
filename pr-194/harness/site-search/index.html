@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Site search box and JSON index search test fixture - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-194/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-194/assets/packages/site-search/site-search.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 1.5rem; background: var(--sg-bg); color: var(--sg-text); font-family: var(--sg-font-sans); line-height: 1.55; }
+    main { max-width: 64rem; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" tabindex="-1">
+    <h1>Site search box and JSON index search fixture</h1>
+    <section aria-labelledby="fixture-live-index" style="margin-bottom:2rem;"><h2 id="fixture-live-index">Instant client index search</h2><sg-search sync-url="off"><form class="sg-search-form" role="search" aria-label="Instant standards search" action="/search/" method="get"><label class="sg-visually-hidden" for="preview-search-q">Search</label><div class="sg-search-group"><input class="sg-search-input" id="preview-search-q" name="q" type="search" autocomplete="off" placeholder="Try contrast, sitemap, or security" value="contrast"><button type="submit" class="sg-search-submit">Go</button></div></form><script type="application/json" data-sg-search-pages>[{"title":"Color contrast standard","url":"#res-contrast","text":"Keep normal body text contrast at 4.5 to 1 or higher and large headings or graphical marks at 3 to 1 or higher across dark and light modes."},{"title":"XML sitemap standard","url":"#res-sitemap","text":"Publish an up-to-date sitemap.xml referenced from robots.txt so crawlers and public audit tools can discover every public service page."},{"title":"Reflow at 320 CSS pixels","url":"#res-reflow","text":"Pages reflow into a single column at 320px width without horizontal scrolling or clipped text contrast."}]</script><p class="sg-search-status" data-status role="status" aria-live="polite"></p><ol class="sg-search-results" data-results></ol></sg-search></section>
+<section aria-labelledby="fixture-form-only" style="margin-bottom:2rem;"><h2 id="fixture-form-only">Zero-JS GET search form</h2><form class="sg-search-form" role="search" aria-label="Directory GET search" action="#search-endpoint" method="get"><label class="sg-visually-hidden" for="preview-plain-q">Search</label><div class="sg-search-group"><input class="sg-search-input" id="preview-plain-q" name="q" type="search" autocomplete="off" placeholder="Search county or domain" value=""><button type="submit" class="sg-search-submit">Go</button></div></form></section>
+  </main>
+  <script type="module" src="/components/pr-194/assets/packages/site-search/client.js"></script>
+</body>
+</html>

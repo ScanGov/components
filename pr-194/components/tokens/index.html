@@ -1,0 +1,1758 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Design tokens (v0.1.3) - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-194/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-194/assets/catalog.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-194/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-194/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-194/">Components</a></li>
+          <li><a href="/components/pr-194/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-194/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-194/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-194/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-194/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <nav aria-label="Breadcrumb">
+      <ol class="sg-doc-breadcrumb">
+        <li><a href="/components/pr-194/">Components</a></li>
+        <li>Foundations</li>
+        <li aria-current="page">Design tokens</li>
+      </ol>
+    </nav>
+
+    <h1>Design tokens</h1>
+    <p class="sg-doc-lead">Shared color, surface, status, focus, and data visualization custom properties for dark and light themes, plus an optional Bootstrap variable bridge.</p>
+    <ul class="sg-doc-meta-list">
+      <li>Package: @scangov/tokens</li>
+      <li>Version: v0.1.3</li>
+      <li>Release tag: tokens-v0.1.3</li>
+      <li>Delivery: CSS custom properties + Bootstrap bridge + JS helpers</li>
+    </ul>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-194/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-194/components/tokens/" aria-current="page"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.3</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-194/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.2</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.2</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.2</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/nav-menu/"><span>Site header and sidenav</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.2</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.2</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-194/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/choropleth-map/"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/line-chart/"><span>Single- and multi-series trend line chart</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-194/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.2</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-194/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-194/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="interactive-preview">Interactive preview</h2>
+      <div class="sg-doc-stage">
+        <div class="sg-doc-toolbar">
+          
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview surface theme">
+            <span class="sg-doc-toolgroup__label">Surface</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="inherit" aria-pressed="true">Match page</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview width">
+            <span class="sg-doc-toolgroup__label">Width</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="full" aria-pressed="true">Full</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="768" aria-pressed="false">768px</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="320" aria-pressed="false">320px</button>
+          </div>
+        </div>
+        <div class="sg-doc-canvas-outer">
+          <div class="sg-doc-canvas-inner">
+            <div class="sg-doc-fixture" data-fixture-panel="swatches"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0.75rem;"><div style="padding:0.75rem 1rem;border-radius:var(--sg-radius);background:var(--sg-status-success-bg);color:var(--sg-status-success-fg);border:1px solid var(--sg-border);"><div style="font-weight:700;">Success (A)</div><div style="font-family:var(--sg-font-mono);font-size:0.875rem;margin-top:0.25rem;">A · 96%</div></div><div style="padding:0.75rem 1rem;border-radius:var(--sg-radius);background:var(--sg-status-warning-bg);color:var(--sg-status-warning-fg);border:1px solid var(--sg-border);"><div style="font-weight:700;">Warning (B to C)</div><div style="font-family:var(--sg-font-mono);font-size:0.875rem;margin-top:0.25rem;">B · 82%</div></div><div style="padding:0.75rem 1rem;border-radius:var(--sg-radius);background:var(--sg-status-danger-bg);color:var(--sg-status-danger-fg);border:1px solid var(--sg-border);"><div style="font-weight:700;">Danger (D to F)</div><div style="font-family:var(--sg-font-mono);font-size:0.875rem;margin-top:0.25rem;">F · 42%</div></div><div style="padding:0.75rem 1rem;border-radius:var(--sg-radius);background:var(--sg-status-inaccessible-bg);color:var(--sg-status-inaccessible-fg);border:1px solid var(--sg-border);"><div style="font-weight:700;">Inaccessible</div><div style="font-family:var(--sg-font-mono);font-size:0.875rem;margin-top:0.25rem;">No response</div></div><div style="padding:0.75rem 1rem;border-radius:var(--sg-radius);background:var(--sg-bg-subtle);color:var(--sg-text);border:1px solid var(--sg-border);"><div style="font-weight:700;">Chart series 1</div><div style="height:1rem;margin:0.45rem 0;border-radius:0.25rem;background:var(--sg-chart-series-1);" aria-hidden="true"></div><div style="font-family:var(--sg-font-mono);font-size:0.8125rem;color:var(--sg-text-muted);">Graphical bar mark (>= 3:1)</div></div><div style="padding:0.75rem 1rem;border-radius:var(--sg-radius);background:var(--sg-bg-subtle);color:var(--sg-text);border:1px solid var(--sg-border);"><div style="font-weight:700;">Chart comparison</div><div style="height:1rem;margin:0.45rem 0;border-radius:0.25rem;background:var(--sg-chart-muted);" aria-hidden="true"></div><div style="font-family:var(--sg-font-mono);font-size:0.8125rem;color:var(--sg-text-muted);">Benchmark mark (>= 3:1)</div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="verification-and-install">Verification, install, and upgrade</h2>
+      <div class="sg-doc-verify-grid">
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
+          <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.3)</span></div>
+          <p class="sg-doc-panel__detail">wcag-aaa across 4 matrix states (2026-12-30).</p>
+        </div>
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Manual screen reader review (v0.1.3)</p>
+          <div><span class="sg-badge sg-badge--warning">Not screen reader reviewed (v0.1.3)</span></div>
+          <p class="sg-doc-panel__detail">Set &quot;validatedVersion&quot;: &quot;0.1.3&quot; in component.json after testing with a screen reader.</p>
+          
+          <p class="sg-doc-panel__detail">Set <code>"validatedVersion": "0.1.3"</code> in <a href="https://github.com/ScanGov/components/edit/main/packages/tokens/component.json">packages/tokens/component.json on GitHub</a> (<a href="/components/pr-194/guides/screen-reader-reviews/">review guide</a>).</p>
+        </div>
+      </div>
+
+      <div class="sg-doc-install-card">
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Add to package.json (GitHub Release tarball)</div>
+            <code id="install-dep-tokens">&quot;@scangov/tokens&quot;: &quot;https://github.com/ScanGov/components/releases/download/tokens-v0.1.3/scangov-tokens-0.1.3.tgz&quot;</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="install-dep-tokens">Copy dependency</button>
+        </div>
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Install or upgrade to v0.1.3 via CLI</div>
+            <code id="upgrade-cmd-tokens">npm install @scangov/tokens@https://github.com/ScanGov/components/releases/download/tokens-v0.1.3/scangov-tokens-0.1.3.tgz</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="upgrade-cmd-tokens">Copy command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="usage-and-source">Usage and source code</h2>
+      <div class="sg-doc-tabs">
+        <div role="tablist" aria-label="Framework examples and package source" class="sg-doc-tablist">
+          <button type="button" role="tab" class="sg-doc-tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">HTML / Template</button><button type="button" role="tab" class="sg-doc-tab" id="tab-eleventy" aria-controls="panel-eleventy" aria-selected="false" tabindex="-1">11ty &amp; Node</button><button type="button" role="tab" class="sg-doc-tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1">Vue 3</button><button type="button" role="tab" class="sg-doc-tab" id="tab-svelte" aria-controls="panel-svelte" aria-selected="false" tabindex="-1">Svelte 5</button><button type="button" role="tab" class="sg-doc-tab" id="tab-preact" aria-controls="panel-preact" aria-selected="false" tabindex="-1">Preact</button><button type="button" role="tab" class="sg-doc-tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source (4)</button>
+        </div>
+        <div role="tabpanel" class="sg-doc-tabpanel" id="panel-html" aria-labelledby="tab-html"><div class="sg-doc-codebar"><span class="sg-doc-filename">HTML / Template usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-tokens-html">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-tokens-html">&lt;!-- Without Bootstrap --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+
+&lt;!-- With Bootstrap 5 + scangov.css (optional variable bridge) --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/bootstrap.min.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/scangov.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/bootstrap-bridge.css&quot;&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-eleventy" aria-labelledby="tab-eleventy" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">11ty &amp; Node usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-tokens-eleventy">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-tokens-eleventy">// eleventy.config.js
+import { statusFromGrade } from &#39;@scangov/tokens&#39;;
+
+export default function (eleventyConfig) {
+  eleventyConfig.addFilter(&#39;sgStatus&#39;, statusFromGrade);
+  eleventyConfig.addPassthroughCopy({
+    &#39;node_modules/@scangov/tokens/tokens.css&#39;: &#39;css/tokens.css&#39;,
+    &#39;node_modules/@scangov/tokens/bootstrap-bridge.css&#39;: &#39;css/bootstrap-bridge.css&#39;
+  });
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-tokens-vue">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-tokens-vue">&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import { statusFromGrade } from &#39;@scangov/tokens&#39;;
+
+const score = 94;
+const status = statusFromGrade(score);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;span :data-status=&quot;status&quot;&gt;Score: {{ score }}&lt;/span&gt;
+&lt;/template&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-tokens-svelte">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-tokens-svelte">&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import { statusFromGrade } from &#39;@scangov/tokens&#39;;
+
+  let { score = 94 } = $props();
+  const status = $derived(statusFromGrade(score));
+&lt;/script&gt;
+
+&lt;span data-status={status}&gt;Score: {score}&lt;/span&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-preact" aria-labelledby="tab-preact" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-tokens-preact">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-tokens-preact">import &#39;@scangov/tokens/tokens.css&#39;;
+import { statusFromGrade } from &#39;@scangov/tokens&#39;;
+
+export function ScoreBadge({ score = 94 }) {
+  return &lt;span data-status={statusFromGrade(score)}&gt;Score: {score}&lt;/span&gt;;
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/tokens/tokens.css (v0.1.3)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-tokens-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-tokens-0">/* @scangov/tokens — Standalone CSS custom properties for ScanGov components.
+   Dark theme is the default; light theme activates on [data-sg-theme=&quot;light&quot;]
+   or [data-bs-theme=&quot;light&quot;] so existing Bootstrap sites and standalone sites
+   stay synchronized without extra configuration. */
+
+:root,
+[data-sg-theme=&quot;dark&quot;],
+[data-bs-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+
+  /* Surfaces and ink */
+  --sg-bg: #1a1b2e;
+  --sg-bg-subtle: #13141f;
+  --sg-surface-raised: #202238;
+  --sg-text: #ffffff;
+  --sg-text-muted: #b8bcc6;
+  --sg-code-color: #ee9fc6;
+  --sg-border: rgba(255, 255, 255, 0.10);
+  --sg-border-strong: rgba(255, 255, 255, 0.22);
+  --sg-control-border: #9ca3ab;
+  --sg-timeline: #e6e6e6;
+
+  /* Brand and interactive */
+  --sg-primary: #4fb8f0;
+  --sg-primary-text: #13171f;
+  --sg-link: #4fb8f0;
+  --sg-focus-ring: #4fb8f0;
+
+  /* Typography */
+  --sg-font-sans: &quot;Public Sans&quot;, &quot;Public Sans Regular&quot;, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;
+  --sg-font-bold: &quot;Public Sans&quot;, &quot;Public Sans Bold&quot;, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;
+  --sg-font-mono: &quot;JetBrains Mono&quot;, &quot;JetBrains Mono Regular&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radius and elevation */
+  --sg-radius-sm: 0.25rem;
+  --sg-radius: 0.375rem;
+  --sg-radius-lg: 0.5rem;
+  --sg-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.25);
+  --sg-shadow-sm: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.16);
+  --sg-shadow-md: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.5);
+  --sg-shadow-hover: 0 0.25rem 0.5rem rgba(0, 0, 0, 1);
+
+  /* Status fills and foregrounds: 7:1 or better (WCAG AAA 1.4.6) */
+  --sg-status-success-bg: #98ba2e;
+  --sg-status-success-fg: #13171f;
+  --sg-status-warning-bg: #face00;
+  --sg-status-warning-fg: #000000;
+  --sg-status-danger-bg: #ff8595;
+  --sg-status-danger-fg: #13171f;
+  --sg-status-inaccessible-bg: #a0a8b2;
+  --sg-status-inaccessible-fg: #13171f;
+  --sg-status-info-bg: #2672de;
+  --sg-status-info-fg: #ffffff;
+  --sg-status-info-border: #0dcaf0;
+  --sg-success-text: #98ba2e;
+  --sg-warning-text: #face00;
+
+  /* Data visualization tokens (WCAG 2.2 AA 1.4.11 &gt;= 3:1 against --sg-bg) */
+  --sg-chart-series-1: #3987e5;
+  --sg-chart-muted: #8a93a3;
+  --sg-chart-grid: var(--sg-border);
+  --sg-chart-track: rgba(255, 255, 255, 0.10);
+  --sg-indicator-accessibility: #3987e5;
+  --sg-indicator-botability: #199e70;
+  --sg-indicator-security: #d95926;
+  --sg-indicator-usability: #b565d1;
+  --sg-indicator-readability: #e63b7a;
+  --sg-trend-accessibility: #a8f2ff;
+  --sg-trend-botability: #e7f434;
+  --sg-trend-security: #ff8d7b;
+  --sg-trend-usability: #d5bfff;
+  --sg-trend-readability: #ffb3d1;
+
+  /* Icon accents (dark mode; light mode resets decorative icons to body ink) */
+  --sg-icon-pink: #ffb4cf;
+  --sg-icon-rose: #f8b9c5;
+  --sg-icon-coral: #ff8d7b;
+  --sg-icon-red: #e41d3d;
+  --sg-icon-orange: #ffbc78;
+  --sg-icon-amber: #ffbe2e;
+  --sg-icon-yellow: #face00;
+  --sg-icon-butter: #ffe396;
+  --sg-icon-lime: #e7f434;
+  --sg-icon-green: #c5ee93;
+  --sg-icon-green-strong: #21c834;
+  --sg-icon-mint: #a8f5d5;
+  --sg-icon-teal: #7efbe1;
+  --sg-icon-cyan: #a8f2ff;
+  --sg-icon-ice: #c3ebfa;
+  --sg-icon-sky: #a1d3ff;
+  --sg-icon-periwinkle: #96abee;
+  --sg-icon-purple: #d5bfff;
+  --sg-icon-gray: #e4e4e4;
+}
+
+[data-sg-theme=&quot;light&quot;],
+[data-bs-theme=&quot;light&quot;] {
+  color-scheme: light;
+
+  --sg-bg: #ffffff;
+  --sg-bg-subtle: #f4f6f9;
+  --sg-surface-raised: #ffffff;
+  --sg-text: #13171f;
+  --sg-text-muted: #424b5c;
+  --sg-code-color: #9c1c5a;
+  --sg-border: #d5dce8;
+  --sg-border-strong: #94a3b8;
+  --sg-control-border: #6b7280;
+  --sg-timeline: #8a93a3;
+
+  --sg-primary: #1e42ad;
+  --sg-primary-text: #ffffff;
+  --sg-link: #1e42ad;
+  --sg-focus-ring: #1e42ad;
+
+  --sg-shadow: 0.25rem 0.25rem 0 0 rgba(0, 0, 0, 0.20);
+  --sg-shadow-sm: 0.0625rem 0.0625rem 0 0 rgba(0, 0, 0, 0.12);
+  --sg-shadow-md: 0.25rem 0.25rem 0 0 rgba(0, 0, 0, 0.15);
+  --sg-shadow-hover: 0.25rem 0.25rem 0 0 rgba(0, 0, 0, 1);
+
+  --sg-status-success-bg: #165e2a;
+  --sg-status-success-fg: #ffffff;
+  --sg-status-warning-bg: #684c00;
+  --sg-status-warning-fg: #ffffff;
+  --sg-status-danger-bg: #a8102a;
+  --sg-status-danger-fg: #ffffff;
+  --sg-status-inaccessible-bg: #4b5563;
+  --sg-status-inaccessible-fg: #ffffff;
+  --sg-status-info-bg: #58b4ff;
+  --sg-status-info-fg: #13171f;
+  --sg-status-info-border: #58b4ff;
+  --sg-success-text: #4f7a14;
+  --sg-warning-text: #8a6d00;
+
+  --sg-chart-series-1: #1c5cab;
+  --sg-chart-muted: #6b7280;
+  --sg-chart-grid: var(--sg-border);
+  --sg-chart-track: rgba(19, 23, 31, 0.08);
+  --sg-indicator-accessibility: #2a78d6;
+  --sg-indicator-botability: #199e70;
+  --sg-indicator-security: #eb6834;
+  --sg-indicator-usability: #4a3aa7;
+  --sg-indicator-readability: #c2185b;
+  --sg-trend-accessibility: #1a6fa0;
+  --sg-trend-botability: #8a6500;
+  --sg-trend-security: #c0392b;
+  --sg-trend-usability: #6b3fa0;
+  --sg-trend-readability: #c2185b;
+}
+
+/* Shared screen-reader-only utility */
+.sg-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.sg-skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  border-radius: var(--sg-radius);
+  background: var(--sg-primary);
+  color: var(--sg-primary-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sg-skip-link:not(:focus):not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+*:focus-visible {
+  outline: 3px solid var(--sg-focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+*:focus:not(:focus-visible),
+main[tabindex=&quot;-1&quot;]:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/tokens/bootstrap-bridge.css (v0.1.3)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-tokens-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-tokens-1">/* @scangov/tokens/bootstrap-bridge.css
+   Theme and accessible base bridge for ScanGov properties that load Bootstrap 5
+   (my.scangov.com, scangov.com, standards, docs, data) WITHOUT copying the
+   monolithic legacy scangov.css stylesheet.
+
+   Load order:
+     1. bootstrap.min.css
+     2. @scangov/tokens/tokens.css
+     3. @scangov/tokens/bootstrap-bridge.css
+     4. Individual @scangov/* component stylesheets
+
+   Excludes all chart, choropleth map, histogram, Plyr audio, Lunr search,
+   glossary, and marketing-only blocks so apps only pay for tokens and Bootstrap
+   base controls they actually render. */
+
+:root,
+[data-bs-theme=&quot;dark&quot;],
+[data-sg-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+  --bs-primary: var(--sg-primary, #4fb8f0);
+  --bs-primary-rgb: 79, 184, 240;
+  --bs-primary-text: var(--sg-primary-text, #13171f);
+  --bs-body-color: var(--sg-text, #ffffff);
+  --bs-body-color-rgb: 255, 255, 255;
+  --bs-body-bg: var(--sg-bg, #1a1b2e);
+  --bs-body-bg-rgb: 26, 27, 46;
+  --bs-body-secondary-bg: var(--sg-bg-subtle, #13141f);
+  --bs-link-color: var(--sg-link, #4fb8f0);
+  --bs-link-color-rgb: 79, 184, 240;
+  --bs-link-hover-color: var(--bs-link-color);
+  --bs-link-hover-color-rgb: 79, 184, 240;
+  --bs-link-hover-decoration: none;
+  --bs-code-color: var(--sg-code-color, #ee9fc6);
+  --bs-highlight-bg: rgba(var(--bs-link-color-rgb), 0.25);
+  --bs-highlight-color: var(--bs-body-color);
+  --bs-selection-bg: rgba(var(--bs-link-color-rgb), 0.25);
+  --bs-selection-color: var(--bs-body-color);
+  --bs-nav-link-color: var(--bs-body-color);
+  --bs-nav-link-hover-color: var(--bs-link-color);
+  --bs-border-color: rgba(255, 255, 255, 0.07);
+  --bs-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  --bs-shadow-sm: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.06);
+  --bs-card-shadow: var(--bs-shadow);
+  --bs-box-shadow: var(--bs-shadow);
+  --bs-box-shadow-md: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.5);
+  --bs-box-shadow-md-sm: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.3);
+  --bs-box-shadow-hover: 0 0.25rem 0.5rem rgba(0, 0, 0, 1);
+  --bs-secondary: var(--bs-body-color);
+  --bs-text-secondary: var(--bs-secondary);
+  --bs-badge-bg: var(--bs-primary);
+  --bs-badge-font-weight: 300;
+  --bs-border-radius-sm: 0.25rem;
+  --bs-text-bg-primary: #face00;
+  --bs-info-text-emphasis: var(--bs-body-color);
+  --bs-info-bg-subtle: var(--bs-body-secondary-bg);
+  --bs-info-border-subtle: var(--bs-border-color);
+  --bs-primary-bg-subtle: #0a1929;
+  --bs-primary-border-subtle: #1d4ed8;
+  --bs-primary-text-emphasis: #93c5fd;
+  --bs-text-muted: var(--bs-body-color);
+  --bs-secondary-color: var(--sg-text-muted, #b8bcc6);
+  --bs-secondary-color-rgb: 184, 188, 198;
+  --bs-tertiary-color: var(--sg-text-muted, #b8bcc6);
+  --bs-tertiary-color-rgb: 184, 188, 198;
+  --bs-font-monospace: &quot;JetBrains Mono Regular&quot;, ui-monospace, monospace;
+  --bs-font-light: &quot;Public Sans Light&quot;, sans-serif;
+  --bs-font-bold: &quot;Public Sans Bold&quot;, sans-serif;
+  --bs-font-regular: &quot;Public Sans Regular&quot;, sans-serif;
+  --bs-font-sans-serif: &quot;Public Sans Regular&quot;, sans-serif;
+  --bs-emphasis-color: var(--bs-body-color);
+  --bs-form-control-color: var(--bs-body-color);
+  --bs-form-control-bg: var(--bs-body-bg);
+  --bs-form-control-border-color: var(--bs-border-color);
+  --bs-form-control-focus-border-color: var(--bs-primary);
+  --bs-form-control-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+  --bs-form-control-focus-color: var(--bs-body-color);
+  --bs-card-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+  --bs-success: var(--sg-status-success-bg, #98ba2e);
+  --bs-success-rgb: 152, 186, 46;
+  --bs-bg-success: var(--bs-success);
+  --bs-bg-success-rgb: 152, 186, 46;
+  --bs-border-success: var(--bs-success);
+  --bs-text-success: var(--sg-status-success-fg, #13171f);
+  --bs-form-valid-color: var(--bs-success);
+  --bs-form-valid-border-color: var(--bs-success);
+  --bs-warning: var(--sg-status-warning-bg, #face00);
+  --bs-warning-rgb: 250, 206, 0;
+  --bs-text-warning: var(--sg-status-warning-fg, #000000);
+  --bs-bg-warning: var(--bs-warning);
+  --bs-bg-warning-rgb: 250, 206, 0;
+  --bs-border-warning: var(--bs-warning);
+  --bs-danger: var(--sg-status-danger-bg, #ff8595);
+  --bs-danger-rgb: 255, 133, 149;
+  --bs-text-danger: var(--sg-status-danger-fg, #13171f);
+  --bs-bg-danger: var(--bs-danger);
+  --bs-bg-danger-rgb: 255, 133, 149;
+  --bs-border-danger: var(--bs-danger);
+  --bs-form-invalid-color: var(--bs-danger);
+  --bs-form-invalid-border-color: var(--bs-danger);
+  --sg-inaccessible-bg: var(--sg-status-inaccessible-bg, #a0a8b2);
+  --sg-inaccessible-bg-rgb: 160, 168, 178;
+  --sg-on-inaccessible: var(--sg-status-inaccessible-fg, #13171f);
+  --sg-info-bg: var(--sg-status-info-bg, #2672de);
+  --sg-info-border: var(--sg-status-info-border, #0dcaf0);
+  --sg-on-info: var(--sg-status-info-fg, #ffffff);
+  --sg-nav-pills-hover-border: #1a2130;
+  --sg-tint-light: rgba(255, 255, 255, 0.15);
+  --sg-tint-light-border: rgba(255, 255, 255, 0.2);
+  --sg-tint-dark: rgba(0, 0, 0, 0.12);
+}
+
+[data-bs-theme=&quot;light&quot;],
+[data-sg-theme=&quot;light&quot;] {
+  color-scheme: light;
+  --bs-primary: var(--sg-primary, #1e42ad);
+  --bs-primary-rgb: 30, 66, 173;
+  --bs-primary-text: var(--sg-primary-text, #ffffff);
+  --bs-body-color: var(--sg-text, #13171f);
+  --bs-body-color-rgb: 19, 23, 31;
+  --bs-body-bg: var(--sg-bg, #ffffff);
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-secondary-bg: var(--sg-bg-subtle, #f4f6f9);
+  --bs-link-color: var(--sg-link, #1e42ad);
+  --bs-link-color-rgb: 30, 66, 173;
+  --bs-link-hover-color: var(--bs-link-color);
+  --bs-link-hover-color-rgb: 30, 66, 173;
+  --bs-link-hover-decoration: none;
+  --bs-code-color: var(--sg-code-color, #9c1c5a);
+  --bs-highlight-bg: rgba(var(--bs-link-color-rgb), 0.25);
+  --bs-highlight-color: var(--bs-body-color);
+  --bs-selection-bg: rgba(var(--bs-link-color-rgb), 0.25);
+  --bs-selection-color: var(--bs-body-color);
+  --bs-nav-link-color: var(--bs-body-color);
+  --bs-nav-link-hover-color: var(--bs-link-color);
+  --bs-border-color: var(--sg-border, #d5dce8);
+  --bs-shadow: 0.25rem 0.25rem 0 0 rgba(0, 0, 0, 0.20);
+  --bs-shadow-sm: 0.0625rem 0.0625rem 0 0 rgba(0, 0, 0, 0.12);
+  --bs-card-shadow: var(--bs-shadow);
+  --bs-box-shadow: var(--bs-shadow);
+  --bs-box-shadow-md: 0.25rem 0.25rem 0 0 rgba(0, 0, 0, 0.15);
+  --bs-box-shadow-md-sm: 0.125rem 0.125rem 0 0 rgba(0, 0, 0, 0.09);
+  --bs-box-shadow-hover: 0.25rem 0.25rem 0 0 rgba(0, 0, 0, 1);
+  --bs-secondary: var(--bs-body-color);
+  --bs-text-secondary: var(--bs-secondary);
+  --bs-badge-bg: var(--bs-primary);
+  --bs-badge-font-weight: 300;
+  --bs-text-bg-primary: #1e42ad;
+  --bs-info-text-emphasis: var(--bs-body-color);
+  --bs-info-bg-subtle: var(--bs-body-secondary-bg);
+  --bs-info-border-subtle: var(--bs-border-color);
+  --bs-primary-bg-subtle: #dbeafe;
+  --bs-primary-border-subtle: #3b82f6;
+  --bs-primary-text-emphasis: #1e3a8a;
+  --bs-text-muted: var(--sg-text-muted, #424b5c);
+  --bs-secondary-color: var(--sg-text-muted, #424b5c);
+  --bs-secondary-color-rgb: 66, 75, 92;
+  --bs-tertiary-color: var(--sg-text-muted, #424b5c);
+  --bs-tertiary-color-rgb: 66, 75, 92;
+  --bs-emphasis-color: var(--bs-body-color);
+  --bs-form-control-color: var(--bs-body-color);
+  --bs-form-control-bg: var(--bs-body-bg);
+  --bs-form-control-border-color: var(--bs-border-color);
+  --bs-form-control-focus-border-color: var(--bs-primary);
+  --bs-form-control-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+  --bs-form-control-focus-color: var(--bs-body-color);
+  --bs-card-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+  --bs-success: var(--sg-status-success-bg, #165e2a);
+  --bs-success-rgb: 22, 94, 42;
+  --bs-bg-success: var(--bs-success);
+  --bs-bg-success-rgb: 22, 94, 42;
+  --bs-border-success: var(--bs-success);
+  --bs-text-success: var(--sg-status-success-fg, #ffffff);
+  --bs-form-valid-color: var(--bs-success);
+  --bs-form-valid-border-color: var(--bs-success);
+  --bs-warning: var(--sg-status-warning-bg, #684c00);
+  --bs-warning-rgb: 104, 76, 0;
+  --bs-bg-warning: var(--bs-warning);
+  --bs-bg-warning-rgb: 104, 76, 0;
+  --bs-border-warning: var(--bs-warning);
+  --bs-text-warning: var(--sg-status-warning-fg, #ffffff);
+  --bs-danger: var(--sg-status-danger-bg, #a8102a);
+  --bs-danger-rgb: 168, 16, 42;
+  --bs-text-danger: var(--sg-status-danger-fg, #ffffff);
+  --bs-bg-danger: var(--bs-danger);
+  --bs-bg-danger-rgb: 168, 16, 42;
+  --bs-border-danger: var(--bs-danger);
+  --bs-form-invalid-color: var(--bs-danger);
+  --bs-form-invalid-border-color: var(--bs-danger);
+  --sg-inaccessible-bg: var(--sg-status-inaccessible-bg, #4b5563);
+  --sg-inaccessible-bg-rgb: 75, 85, 99;
+  --sg-on-inaccessible: var(--sg-status-inaccessible-fg, #ffffff);
+  --bs-success-bg-subtle: #c5ee93;
+  --bs-danger-bg-subtle: #f5c2cb;
+  --sg-info-bg: var(--sg-status-info-bg, #58b4ff);
+  --sg-info-border: var(--sg-status-info-border, #58b4ff);
+  --sg-on-info: var(--sg-status-info-fg, #13171f);
+  --sg-nav-pills-hover-border: #b0bac8;
+}
+
+/* Status utilities (WCAG AAA 7:1 contrast in both themes) */
+.text-bg-success {
+  color: var(--bs-text-success) !important;
+  background-color: rgba(var(--bs-success-rgb), var(--bs-bg-opacity, 1)) !important;
+}
+
+.text-bg-warning {
+  color: var(--bs-text-warning) !important;
+  background-color: rgba(var(--bs-warning-rgb), var(--bs-bg-opacity, 1)) !important;
+}
+
+.text-bg-danger {
+  color: var(--bs-text-danger) !important;
+  background-color: rgba(var(--bs-danger-rgb), var(--bs-bg-opacity, 1)) !important;
+}
+
+.text-bg-inaccessible,
+.text-bg-secondary {
+  color: var(--sg-on-inaccessible) !important;
+  background-color: rgba(var(--sg-inaccessible-bg-rgb), var(--bs-bg-opacity, 1)) !important;
+}
+
+.text-bg-primary {
+  background-color: var(--bs-text-bg-primary) !important;
+  color: var(--bs-body-bg) !important;
+}
+
+[data-bs-theme=&quot;dark&quot;] .text-bg-info {
+  color: var(--sg-on-info) !important;
+  background-color: var(--sg-info-bg) !important;
+}
+
+[data-bs-theme=&quot;light&quot;] .text-bg-info {
+  color: var(--sg-on-info) !important;
+  background-color: var(--sg-info-bg) !important;
+}
+
+[data-bs-theme=&quot;light&quot;] .text-success {
+  color: var(--sg-success-text) !important;
+}
+
+[data-bs-theme=&quot;light&quot;] .text-warning {
+  color: var(--sg-warning-text) !important;
+}
+
+[data-bs-theme=&quot;light&quot;] .bg-secondary-subtle {
+  color: var(--bs-body-color) !important;
+  background-color: var(--bs-body-bg) !important;
+}
+
+.text-secondary {
+  color: var(--bs-secondary-color) !important;
+}
+
+.text-muted {
+  color: var(--bs-body-color) !important;
+}
+
+:is(.text-bg-success, .text-bg-warning, .text-bg-danger, .text-bg-inaccessible, .text-bg-primary) .btn-close {
+  filter: none;
+  opacity: 1;
+}
+
+[data-bs-theme=&quot;light&quot;] :is(.text-bg-success, .text-bg-warning, .text-bg-danger, .text-bg-inaccessible, .text-bg-primary) .btn-close {
+  filter: var(--bs-btn-close-white-filter);
+}
+
+/* Base layout &amp; typography */
+html {
+  scroll-padding-bottom: 5rem;
+}
+
+body {
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  font-family: var(--bs-font-sans-serif);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+main :is(p, li, dd, blockquote, figcaption):not(table *) {
+  max-width: 80ch;
+}
+
+#main-content &gt; .container {
+  margin-top: 1.5rem;
+}
+
+strong {
+  font-family: var(--bs-font-bold);
+}
+
+.navbar-brand,
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4 {
+  font-family: var(--bs-font-bold);
+  letter-spacing: -0.01rem;
+}
+
+.display-4, .display-5, .display-6 {
+  text-wrap: balance;
+}
+
+blockquote {
+  padding: 1rem 1rem 0.5rem 1rem;
+  margin: 1rem 0;
+  border-left: 0.25rem solid var(--bs-border-color);
+  font-size: 1.25rem;
+}
+
+blockquote .lead {
+  margin: 2rem 0;
+}
+
+.lead {
+  font-family: var(--bs-font-regular);
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--bs-body-color);
+}
+
+::selection {
+  background-color: var(--bs-selection-bg);
+  color: var(--bs-selection-color);
+}
+
+a:hover {
+  text-decoration: var(--bs-link-hover-decoration);
+  color: var(--bs-link-hover-color);
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-link-color);
+  border: 1px solid var(--bs-border-color);
+  border-top: 0;
+}
+
+/* Focus &amp; AAA target sizes */
+.accordion-button:focus-visible,
+.nav-link:focus-visible {
+  outline: 3px solid var(--bs-link-color);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+:where(a:not(.card):not(.card *):not(.sg-grade-card):not(.sg-grade-card *):not(.stretched-link), button:not(.card *):not(.sg-grade-card *)) {
+  min-height: 24px;
+  min-width: 24px;
+}
+
+.btn,
+.btn-close,
+.navbar-toggler,
+.page-link {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.navbar-brand,
+.form-control,
+.form-select,
+.accordion-button,
+.dropdown-item {
+  min-height: 44px;
+}
+
+.dropdown-menu {
+  --bs-dropdown-item-padding-y: 0.625rem;
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-toggle::after {
+  display: none;
+}
+
+.dropdown-toggle svg {
+  color: var(--bs-btn-color);
+}
+
+.dropdown-toggle:hover svg,
+.dropdown-toggle:focus svg {
+  color: var(--bs-btn-hover-color);
+}
+
+.nav-link {
+  min-width: 44px;
+  justify-content: center;
+  text-align: center;
+  font-family: &quot;Public Sans Regular&quot;, sans-serif;
+}
+
+.nav-link.p-0,
+.table td &gt; a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.nav-link.p-0 {
+  display: flex;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.form-check .form-check-input {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.form-check-label {
+  padding-block: 0.625rem;
+}
+
+input[type=&quot;radio&quot;],
+.form-check-input {
+  border-color: var(--sg-control-border);
+  border-width: 2px;
+}
+
+td ul &gt; li + li,
+td ol &gt; li + li {
+  margin-top: 0.375rem;
+}
+
+/* Navbar */
+#logo {
+  max-width: 35px;
+  width: 100%;
+  height: 100%;
+}
+
+.navbar {
+  --bs-navbar-padding-y: 0.25rem;
+  --bs-navbar-padding-x: 0;
+  --bs-nav-link-padding-y: 0.5rem;
+  --bs-nav-link-padding-x: 1rem;
+  --bs-nav-link-font-size: 1.1em;
+}
+
+.navbar .navbar-brand,
+.navbar .navbar-brand:focus {
+  font-family: var(--bs-font-bold);
+  color: var(--bs-body-color);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-right: 0;
+}
+
+.navbar .navbar-brand &gt; svg {
+  fill: var(--bs-body-color);
+}
+
+.navbar .navbar-brand:hover {
+  color: var(--bs-link-color);
+}
+
+.navbar .navbar-brand:hover &gt; svg {
+  fill: var(--bs-link-color);
+}
+
+.navbar-brand-container {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-toggler-icon {
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme=&quot;light&quot;] .navbar-toggler-icon {
+  --bs-navbar-toggler-icon-bg: url(&quot;data:image/svg+xml,%3csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 30 30&#39;%3e%3cpath stroke=&#39;rgba%2819, 23, 31, 1%29&#39; stroke-linecap=&#39;round&#39; stroke-miterlimit=&#39;10&#39; stroke-width=&#39;2&#39; d=&#39;M4 7h22M4 15h22M4 23h22&#39;/%3e%3c/svg%3e&quot;);
+}
+
+[data-bs-theme=&quot;dark&quot;] .navbar-toggler-icon {
+  --bs-navbar-toggler-icon-bg: url(&quot;data:image/svg+xml,%3csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 30 30&#39;%3e%3cpath stroke=&#39;rgba%28255, 255, 255, 1%29&#39; stroke-linecap=&#39;round&#39; stroke-miterlimit=&#39;10&#39; stroke-width=&#39;2&#39; d=&#39;M4 7h22M4 15h22M4 23h22&#39;/%3e%3c/svg%3e&quot;);
+}
+
+.navbar-nav,
+.navbar-nav .nav-link:not(.active) {
+  color: var(--bs-body-color);
+  font-family: &quot;Public Sans Regular&quot;, sans-serif;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.navbar-nav .nav-link.active {
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+  color: var(--bs-link-color);
+  text-decoration: none;
+}
+
+.navbar-nav .nav-link:not(.active):hover {
+  color: var(--bs-link-color);
+}
+
+:root body footer img,
+:root body ul.navbar-nav img,
+[data-bs-theme=&quot;dark&quot;] body footer img,
+[data-bs-theme=&quot;dark&quot;] body ul.navbar-nav img {
+  filter: invert(1);
+}
+
+[data-bs-theme=&quot;light&quot;] body footer img,
+[data-bs-theme=&quot;light&quot;] body ul.navbar-nav img {
+  filter: none;
+}
+
+/* Buttons */
+.btn {
+  --bs-btn-padding-x: 0.875rem;
+  --bs-btn-padding-y: 0.5rem;
+  --bs-btn-border-width: 1px;
+  --bs-btn-border-radius: var(--bs-border-radius);
+  --bs-btn-font-family: var(--bs-font-sans-serif);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-style: solid;
+  border-width: 1px;
+  box-shadow: var(--bs-shadow);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-sm {
+  --bs-btn-padding-x: 0.6rem;
+  --bs-btn-padding-y: 0.3rem;
+  box-shadow: var(--bs-shadow-sm);
+}
+
+.btn:hover,
+.btn:focus-visible,
+.btn:active {
+  box-shadow: var(--bs-box-shadow-md);
+}
+
+.btn-sm:hover,
+.btn-sm:focus-visible,
+.btn-sm:active {
+  box-shadow: var(--bs-box-shadow-md-sm);
+}
+
+.btn + .btn:not(.d-flex &gt; *):not(.d-grid &gt; *),
+.btn + .dropdown:not(.d-flex &gt; *):not(.d-grid &gt; *),
+.dropdown + .btn:not(.d-flex &gt; *):not(.d-grid &gt; *) {
+  margin-left: 0.5rem;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--bs-link-color);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--bs-primary-text);
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-color: var(--bs-primary-text);
+  --bs-btn-hover-bg: var(--bs-primary);
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-active-color: var(--bs-primary-text);
+  --bs-btn-active-bg: var(--bs-primary);
+  --bs-btn-active-border-color: var(--bs-primary);
+  --bs-btn-disabled-color: var(--bs-primary-text);
+  --bs-btn-disabled-bg: var(--bs-primary);
+  --bs-btn-disabled-border-color: var(--bs-primary);
+}
+
+.btn-primary:focus-visible {
+  outline-color: var(--bs-body-color);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.btn-primary:active {
+  filter: brightness(1.3);
+}
+
+[data-bs-theme=&quot;light&quot;] .btn-primary:hover,
+[data-bs-theme=&quot;light&quot;] .btn-primary:focus-visible,
+[data-bs-theme=&quot;light&quot;] .btn-primary:active {
+  filter: brightness(0.85);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-bg: var(--bs-body-bg);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--bs-body-bg);
+  --bs-btn-hover-bg: var(--bs-body-color);
+  --bs-btn-hover-border-color: var(--bs-body-color);
+  --bs-btn-active-color: var(--bs-body-bg);
+  --bs-btn-active-bg: var(--bs-body-color);
+  --bs-btn-active-border-color: var(--bs-body-color);
+  --bs-btn-disabled-color: var(--bs-body-color);
+  --bs-btn-disabled-bg: var(--bs-body-bg);
+  --bs-btn-disabled-border-color: var(--bs-border-color);
+}
+
+.btn-danger {
+  --bs-btn-color: var(--bs-text-danger);
+  --bs-btn-bg: var(--bs-danger);
+  --bs-btn-border-color: var(--bs-danger);
+  --bs-btn-hover-color: var(--bs-text-danger);
+  --bs-btn-hover-bg: var(--bs-danger);
+  --bs-btn-hover-border-color: var(--bs-danger);
+  --bs-btn-active-color: var(--bs-text-danger);
+  --bs-btn-active-bg: var(--bs-danger);
+  --bs-btn-active-border-color: var(--bs-danger);
+  --bs-btn-disabled-color: var(--bs-text-danger);
+  --bs-btn-disabled-bg: var(--bs-danger);
+  --bs-btn-disabled-border-color: var(--bs-danger);
+  --bs-btn-focus-shadow-rgb: var(--bs-danger-rgb);
+}
+
+[data-bs-theme] .btn.btn :is(i, svg) {
+  color: inherit;
+  fill: currentColor;
+}
+
+.btn[download] {
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.btn-check:checked + .btn,
+.btn.active:not(.nav-link),
+.btn.show,
+.btn:first-child:active,
+:not(.btn-check) + .btn:active {
+  color: var(--bs-btn-active-color);
+  background-color: var(--bs-btn-active-bg);
+  border-color: var(--bs-btn-active-border-color);
+}
+
+.input-group &gt; .btn:not(:first-child) {
+  border-top-right-radius: var(--bs-border-radius-lg);
+  border-bottom-right-radius: var(--bs-border-radius-lg);
+}
+
+/* Nav pills, filter tabs, and leftnav list-group */
+a.list-group-item {
+  color: var(--bs-body-color);
+  font-family: &quot;Public Sans Regular&quot;, sans-serif;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+a.list-group-item:hover {
+  color: var(--bs-link-color);
+  background-color: var(--bs-body-secondary-bg);
+}
+
+.list-group-item.list-group-item-action {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--bs-primary);
+  --bs-nav-link-hover-border-color: var(--sg-nav-pills-hover-border);
+}
+
+.nav-pills .nav-link {
+  border: 1px solid var(--bs-border-color);
+  font-family: &quot;Public Sans Regular&quot;, sans-serif;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  box-shadow: var(--bs-shadow);
+  padding-top: 0.6875rem;
+  padding-bottom: 0.6875rem;
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.nav-pills .nav-link svg {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+}
+
+.nav-pills .nav-link:not(.active):hover {
+  filter: brightness(1.3);
+  box-shadow: var(--bs-box-shadow-hover);
+}
+
+[data-bs-theme=&quot;light&quot;] .nav-pills .nav-link:not(.active):hover {
+  filter: brightness(0.97);
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .nav-link.active:focus {
+  background-color: var(--bs-primary);
+  color: var(--bs-primary-text);
+  border-color: var(--bs-primary);
+  box-shadow: var(--bs-shadow);
+}
+
+.nav-pills .nav-link.active:hover {
+  background-color: var(--bs-primary);
+  color: var(--bs-primary-text);
+  border-color: var(--bs-primary);
+  filter: brightness(1.3);
+  box-shadow: var(--bs-box-shadow-hover);
+}
+
+.list-group-item.active,
+.list-group-item.active:focus,
+.list-group-item.active:hover {
+  background-color: var(--bs-primary);
+  color: var(--bs-primary-text);
+  border-color: var(--bs-primary);
+}
+
+.filter {
+  margin-bottom: 1rem;
+}
+
+.filter .nav-link i,
+.filter .nav-link svg {
+  margin-right: 0.5rem;
+}
+
+.nav-tabs.filter {
+  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+.nav-tabs.filter .nav-link {
+  border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0;
+  border: 1px solid var(--bs-border-color);
+  border-bottom: 0;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  padding-top: 0.6875rem;
+  padding-bottom: 0.6875rem;
+  margin-bottom: 0;
+}
+
+.nav-tabs.filter .nav-link:not(.active):hover,
+.nav-tabs.filter .nav-link.active,
+.nav-tabs.filter .nav-link.active:focus {
+  background-color: var(--bs-primary);
+  color: var(--bs-primary-text);
+  border-color: var(--bs-primary);
+}
+
+.nav-tabs.filter .nav-link:not(.active):hover :is(i, svg, [class*=&quot;fa-&quot;]),
+.nav-tabs.filter .nav-link.active :is(i, svg),
+.nav-pills .nav-link.active :is(i, svg),
+.list-group-item.active :is(i, svg) {
+  color: var(--bs-primary-text);
+}
+
+[data-bs-theme=&quot;light&quot;] .nav-pills .nav-link.active,
+[data-bs-theme=&quot;light&quot;] .nav-pills .nav-link.active:focus,
+[data-bs-theme=&quot;light&quot;] .list-group-item.active,
+[data-bs-theme=&quot;light&quot;] .list-group-item.active:focus,
+[data-bs-theme=&quot;light&quot;] .nav-tabs.filter .nav-link.active,
+[data-bs-theme=&quot;light&quot;] .nav-tabs.filter .nav-link.active:focus {
+  background-color: var(--bs-body-color);
+  border-color: var(--bs-body-color);
+  color: var(--bs-primary-text);
+}
+
+/* Badges, alerts, cards, forms, tables, modals, and tooltips */
+.badge {
+  font-family: &quot;Public Sans Regular&quot;, sans-serif;
+  padding: 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 300;
+  border-radius: var(--bs-border-radius-sm);
+}
+
+.alert :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.alert code {
+  color: inherit;
+}
+
+.card {
+  border: 1px solid var(--bs-border-color);
+  width: 100%;
+}
+
+.card:focus,
+.card:focus-within {
+  box-shadow: var(--bs-card-focus-box-shadow);
+}
+
+a.card {
+  text-decoration: none;
+}
+
+.card a:not(.btn):not(.stretched-link) {
+  text-decoration: none;
+}
+
+.card a:not(.btn):not(.stretched-link):hover {
+  text-decoration: underline;
+}
+
+.card-footer {
+  color: inherit;
+  font-family: var(--bs-font-monospace);
+  text-align: start;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-label .fa-asterisk {
+  margin-left: 0.25rem;
+}
+
+.form-control {
+  color: var(--bs-body-color);
+  border: 1px solid var(--bs-border-color);
+  box-shadow: var(--bs-shadow);
+}
+
+.form-control:hover {
+  filter: brightness(1.05);
+  box-shadow: var(--bs-box-shadow-md);
+}
+
+.form-control:focus {
+  border-color: var(--bs-primary);
+  box-shadow: var(--bs-form-control-focus-box-shadow);
+  filter: none;
+}
+
+::placeholder {
+  color: var(--bs-secondary-color);
+  opacity: 1;
+}
+
+td form button[type=&quot;submit&quot;],
+td form input[type=&quot;submit&quot;] {
+  margin-bottom: 0;
+}
+
+input[type=&quot;submit&quot;] {
+  min-width: 80px;
+}
+
+.progress {
+  height: 6px;
+}
+
+.table-responsive {
+  position: relative;
+}
+
+.table td a {
+  overflow-wrap: anywhere;
+}
+
+.table:not(.table-sm) {
+  font-size: 0.95rem;
+}
+
+.table:not(.table-sm) &gt; :not(caption) &gt; * {
+  border-width: var(--bs-border-width) 0;
+}
+
+.table:not(.table-sm) &gt; :not(caption) &gt; * &gt; * {
+  border-width: 0 var(--bs-border-width);
+}
+
+.table:not(.table-sm) &gt; tbody &gt; tr:hover &gt; * {
+  --bs-table-color-state: var(--bs-table-hover-color);
+  --bs-table-bg-state: var(--bs-table-hover-bg);
+}
+
+thead th {
+  font-family: var(--bs-font-monospace);
+}
+
+th a {
+  color: var(--bs-link-color);
+  text-decoration: none;
+}
+
+th a:hover {
+  color: var(--bs-link-hover-color);
+  text-decoration: underline;
+}
+
+iframe {
+  border: 1px solid var(--bs-border-color);
+}
+
+/* Native &lt;dialog&gt; modal surface (.popoverstyling) and tooltips */
+.popoverstyling {
+  width: min(700px, 95vw);
+  max-width: 700px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  margin: auto;
+  --bs-modal-padding: 1rem;
+  --bs-modal-bg: var(--bs-body-bg);
+  --bs-modal-color: var(--bs-body-color);
+  --bs-modal-border-color: var(--bs-border-color);
+  --bs-modal-border-width: var(--bs-border-width);
+  --bs-modal-border-radius: var(--bs-border-radius-lg);
+  --bs-modal-inner-border-radius: calc(var(--bs-border-radius-lg) - var(--bs-border-width));
+  --bs-modal-header-padding-x: 1rem;
+  --bs-modal-header-padding-y: 1rem;
+  --bs-modal-header-padding: 1rem 1rem;
+  --bs-modal-header-border-color: var(--bs-border-color);
+  --bs-modal-header-border-width: var(--bs-border-width);
+  --bs-modal-title-line-height: 1.5;
+  --bs-modal-footer-gap: 0.5rem;
+  --bs-modal-footer-border-color: var(--bs-border-color);
+  --bs-modal-footer-border-width: var(--bs-border-width);
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog.popoverstyling .modal-content {
+  max-height: 85vh;
+  overflow: hidden;
+}
+
+dialog.popoverstyling .modal-body {
+  overflow-y: auto;
+}
+
+dialog.popoverstyling .modal-header .modal-title {
+  font-size: 1rem;
+  font-family: var(--bs-font-sans-serif);
+  margin-bottom: 0;
+}
+
+dialog.popoverstyling .modal-body :is(h3, h4) {
+  margin-top: 1.75rem;
+}
+
+dialog.popoverstyling .modal-body &gt; h3:first-child {
+  margin-top: 0;
+}
+
+dialog.popoverstyling .modal-body table {
+  width: 100%;
+}
+
+.tooltip.show {
+  --bs-tooltip-opacity: 1;
+}
+
+.tooltip .tooltip-inner {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  border: 1px solid var(--bs-border-color);
+}
+
+.tooltip[data-popper-placement^=&quot;top&quot;] .tooltip-arrow::before { border-top-color: var(--bs-body-bg); }
+.tooltip[data-popper-placement^=&quot;bottom&quot;] .tooltip-arrow::before { border-bottom-color: var(--bs-body-bg); }
+.tooltip[data-popper-placement^=&quot;left&quot;] .tooltip-arrow::before { border-left-color: var(--bs-body-bg); }
+.tooltip[data-popper-placement^=&quot;right&quot;] .tooltip-arrow::before { border-right-color: var(--bs-body-bg); }
+
+/* SVG &amp; Font Awesome icon accents (dark mode accents, light mode body ink) */
+svg:where(:not(.sg-msg-svg, .sg-action-svg, .sg-sort-icon, .sg-breadcrumb__icon, .sg-footer-icon, .sg-callout-svg, .sg-media-icon, .sg-line-svg, .sg-area-svg, .sg-pie, .sg-map, .sg-chart-details__icon, .sg-chart-details__chevron)) {
+  display: inline-block;
+  height: 1em;
+  width: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+  margin: 0 0.3rem;
+  flex-shrink: 0;
+}
+
+table td svg {
+  margin: 0;
+}
+
+svg.fa-solid,
+svg.fa-regular,
+svg.fa-brands {
+  fill: currentColor;
+}
+
+svg.fa-circle-check {
+  fill: var(--bs-success);
+}
+
+.fa-bluesky, .fa-bullhorn, .fa-code, .fa-github, .fa-discord, .fa-user-group { color: var(--sg-icon-periwinkle); }
+.fa-mastodon, .fa-comment, .fa-comments, .fa-filter, .fa-hand-pointer, .fa-photo-film, .fa-spray-can-sparkles { color: var(--sg-icon-purple); }
+.fa-book-open, .fa-book-open-reader, .fa-house, .fa-share-nodes, .fa-timeline { color: var(--sg-icon-pink); }
+.fa-box-archive, .fa-bug, .fa-file-pdf, .fa-map, .fa-share-from-square, .fa-triangle-exclamation, .fa-window-maximize { color: var(--sg-icon-rose); }
+.fa-heart, .fa-lock, .fa-shield-halved, .fa-youtube { color: var(--sg-icon-coral); }
+.fa-circle-down, .fa-link-slash { color: var(--sg-icon-red); }
+.fa-circle-up { color: var(--sg-icon-green-strong); }
+.fa-bars-progress, .fa-bell-concierge, .fa-chart-simple, .fa-circle-dot, .fa-concierge-bell, .fa-gauge, .fa-gauge-high, .fa-gauge-simple, .fa-life-ring, .fa-sitemap, .fa-star-half-stroke, .fa-user-shield { color: var(--sg-icon-orange); }
+.fa-certificate { color: var(--sg-icon-amber); }
+.fa-asterisk, .fa-bolt, .fa-dove, .fa-face-grin-hearts, .fa-face-smile, .fa-hand, .fa-hand-point-right, .fa-hands, .fa-hands-clapping, .fa-scale-balanced, .fa-star { color: var(--sg-icon-yellow); }
+.fa-crown, .fa-key, .fa-magnifying-glass, .fa-message, .fa-scroll { color: var(--sg-icon-butter); }
+.fa-check, .fa-highlighter, .fa-robot { color: var(--sg-icon-lime); }
+.fa-arrows-rotate, .fa-building, .fa-circle-info, .fa-compact-disc, .fa-rotate { color: var(--sg-icon-green); }
+.fa-circle-check, .fa-check-circle, .fa-circle-plus, .fa-toggle-on, .fa-user-plus, .fa-arrow-right-to-bracket, .fa-right-from-bracket { color: var(--bs-success); }
+.fa-database, .fa-graduation-cap, .fa-ranking-star { color: var(--sg-icon-mint); }
+.fa-bell, .fa-circle-play, .fa-copy, .fa-diagram-project, .fa-eye, .fa-link, .fa-rotate-left, .fa-table, .fa-up-right-from-square { color: var(--sg-icon-teal); }
+.fa-calendar, .fa-file, .fa-file-code, .fa-file-csv, .fa-file-lines, .fa-markdown, .fa-universal-access { color: var(--sg-icon-cyan); }
+.fa-arrow-right, .fa-arrow-right-arrow-left, .fa-arrow-right-long, .fa-circle-nodes, .fa-circle-question, .fa-download, .fa-envelope, .fa-linkedin, .fa-linkedin-in, .fa-paper-plane, .fa-satellite-dish, .fa-square, .fa-square-check, .fa-truck-ramp-box { color: var(--sg-icon-ice); }
+.fa-gears, .fa-landmark, .fa-newspaper { color: var(--sg-icon-sky); }
+.fa-circle-notch, .fa-x-twitter { color: var(--sg-icon-gray); }
+
+a .fa-up-right-from-square {
+  margin-left: 0.3em;
+}
+
+a .fa-circle-question,
+a:hover .fa-circle-question,
+a .fa-circle-info,
+a:hover .fa-circle-info {
+  color: inherit;
+}
+
+td a :is(.fa-circle-question, .fa-circle-info),
+td a:hover :is(.fa-circle-question, .fa-circle-info) {
+  color: var(--bs-body-color);
+}
+
+.js-sidenav {
+  top: 1rem;
+}
+
+.js-sidenav a:hover {
+  color: var(--bs-link-color) !important;
+}
+
+.js-sidenav a .fa-circle-question,
+.js-sidenav a:hover .fa-circle-question {
+  color: var(--sg-icon-ice);
+}
+
+.js-sidenav a .fa-circle-info,
+.js-sidenav a:hover .fa-circle-info {
+  color: var(--sg-icon-green);
+}
+
+[data-bs-theme=&quot;light&quot;] .fa-solid:not([class*=&quot;text-&quot;]),
+[data-bs-theme=&quot;light&quot;] .fa-regular:not([class*=&quot;text-&quot;]),
+[data-bs-theme=&quot;light&quot;] .fa-brands:not([class*=&quot;text-&quot;]) {
+  color: inherit;
+}
+
+[data-bs-theme=&quot;light&quot;] a:not(.btn):not(.active) :is(.fa-solid, .fa-regular, .fa-brands):not([class*=&quot;text-&quot;]) {
+  color: var(--bs-body-color);
+  fill: var(--bs-body-color);
+}
+
+/* Status cards in light mode carry white text on dark status fills (or dark ink on info),
+   so nested links and icons must inherit the card foreground rather than body ink. */
+[data-bs-theme=&quot;light&quot;] :is(.sg-grade-card--success, .sg-grade-card--warning, .sg-grade-card--danger, .sg-grade-card--inaccessible, .sg-grade-card--info, .card.text-bg-success, .card.text-bg-warning, .card.text-bg-danger, .card.text-bg-inaccessible, .card.text-bg-primary) a:not(.btn):not(.active) :is(.fa-solid, .fa-regular, .fa-brands):not([class*=&quot;text-&quot;]),
+[data-bs-theme=&quot;light&quot;] :is(.sg-grade-card--success, .sg-grade-card--warning, .sg-grade-card--danger, .sg-grade-card--inaccessible, .sg-grade-card--info, .card.text-bg-success, .card.text-bg-warning, .card.text-bg-danger, .card.text-bg-inaccessible, .card.text-bg-primary) :is(.fa-solid, .fa-regular, .fa-brands):not([class*=&quot;text-&quot;]) {
+  color: inherit;
+  fill: currentColor;
+}
+
+[data-bs-theme=&quot;light&quot;] .fa-solid.fa-heart {
+  color: var(--sg-icon-red);
+}
+
+[data-bs-theme=&quot;light&quot;] .fa-circle-check:not([class*=&quot;text-&quot;]) {
+  color: var(--sg-success-text);
+  fill: var(--sg-success-text);
+}
+
+[data-bs-theme=&quot;light&quot;] .text-neutral-icon {
+  color: var(--bs-body-color);
+  fill: var(--bs-body-color);
+}
+
+td a :is(i, svg):not([class*=&quot;text-&quot;]),
+td a:hover :is(i, svg):not([class*=&quot;text-&quot;]) {
+  color: var(--bs-body-color);
+  fill: var(--bs-body-color);
+}
+
+/* Docs &amp; print */
+#post h2 {
+  margin-top: 2.5rem;
+}
+
+#post h3 {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition: filter 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .nav-pills .nav-link {
+    transition: filter 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .nav-tabs.filter .nav-link {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card,
+  .form-control {
+    transition: filter 0.25s ease, box-shadow 0.25s ease;
+  }
+}
+
+@media print {
+  [data-actions],
+  .actions,
+  .sg-actions-wrap,
+  .sg-cta-band,
+  .sg-toast-region,
+  .toast-container {
+    display: none !important;
+  }
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/tokens/tokens-data.js (v0.1.3)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-tokens-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-tokens-2">// Complete structured registry of ScanGov design system tokens (--sg-*),
+// including dark values, light values, Bootstrap (--bs-*) equivalents, and usage rules.
+
+export const TOKEN_GROUPS = [
+  {
+    id: &#39;surfaces-and-text&#39;,
+    title: &#39;Surfaces, text, and borders&#39;,
+    description: &#39;Base canvas, elevated cards, muted supporting copy, and structural hairlines.&#39;,
+    tokens: [
+      { name: &#39;--sg-bg&#39;, dark: &#39;#1a1b2e&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--bs-body-bg&#39;, kind: &#39;surface&#39;, usage: &#39;Primary page background.&#39; },
+      { name: &#39;--sg-bg-subtle&#39;, dark: &#39;#13141f&#39;, light: &#39;#f4f6f9&#39;, bootstrap: &#39;--bs-body-secondary-bg&#39;, kind: &#39;surface&#39;, usage: &#39;Recessed panels, sidebars, code toolbars, and closed data-table summaries.&#39; },
+      { name: &#39;--sg-surface-raised&#39;, dark: &#39;#202238&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;(card surface)&#39;, kind: &#39;surface&#39;, usage: &#39;Neutral cards, table headers, and elevated toolbars.&#39; },
+      { name: &#39;--sg-text&#39;, dark: &#39;#ffffff&#39;, light: &#39;#13171f&#39;, bootstrap: &#39;--bs-body-color&#39;, kind: &#39;text&#39;, usage: &#39;Primary body and heading text (&gt;= 15:1 contrast on --sg-bg).&#39; },
+      { name: &#39;--sg-text-muted&#39;, dark: &#39;#b8bcc6&#39;, light: &#39;#424b5c&#39;, bootstrap: &#39;--bs-secondary-color&#39;, kind: &#39;text&#39;, usage: &#39;Subtitles, axis ticks, timestamps, and caveats (&gt;= 7:1 contrast on --sg-bg and --sg-bg-subtle).&#39; },
+      { name: &#39;--sg-code-color&#39;, dark: &#39;#ee9fc6&#39;, light: &#39;#9c1c5a&#39;, bootstrap: &#39;--bs-code-color&#39;, kind: &#39;text&#39;, usage: &#39;Inline code ink (&gt;= 7:1 contrast on page and card surfaces).&#39; },
+      { name: &#39;--sg-border&#39;, dark: &#39;rgba(255, 255, 255, 0.10)&#39;, light: &#39;#d5dce8&#39;, bootstrap: &#39;--bs-border-color&#39;, kind: &#39;border&#39;, usage: &#39;Card borders, table cells, and chart grid baselines.&#39; },
+      { name: &#39;--sg-border-strong&#39;, dark: &#39;rgba(255, 255, 255, 0.22)&#39;, light: &#39;#94a3b8&#39;, bootstrap: &#39;(form border)&#39;, kind: &#39;border&#39;, usage: &#39;Form inputs, badges, and interactive frame boundaries.&#39; },
+      { name: &#39;--sg-control-border&#39;, dark: &#39;#9ca3ab&#39;, light: &#39;#6b7280&#39;, bootstrap: &#39;--sg-control-border&#39;, kind: &#39;border&#39;, usage: &#39;Checkbox and radio button borders (&gt;= 3:1 non-text contrast).&#39; },
+    ],
+  },
+  {
+    id: &#39;brand-and-focus&#39;,
+    title: &#39;Brand, links, and keyboard focus&#39;,
+    description: &#39;Interactive accent colors and visible keyboard focus outlines.&#39;,
+    tokens: [
+      { name: &#39;--sg-primary&#39;, dark: &#39;#4fb8f0&#39;, light: &#39;#1e42ad&#39;, bootstrap: &#39;--bs-primary&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-primary-text&#39;, usage: &#39;Primary buttons, active navigation items, and selected tabs.&#39; },
+      { name: &#39;--sg-primary-text&#39;, dark: &#39;#13171f&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--bs-primary-text&#39;, kind: &#39;text&#39;, usage: &#39;Text and icons placed on --sg-primary fills (9.4:1 dark, 8.61:1 light).&#39; },
+      { name: &#39;--sg-link&#39;, dark: &#39;#4fb8f0&#39;, light: &#39;#1e42ad&#39;, bootstrap: &#39;--bs-link-color&#39;, kind: &#39;text&#39;, usage: &#39;Underlined hyperlinks and outline buttons.&#39; },
+      { name: &#39;--sg-focus-ring&#39;, dark: &#39;#4fb8f0&#39;, light: &#39;#1e42ad&#39;, bootstrap: &#39;--bs-link-color&#39;, kind: &#39;mark&#39;, usage: &#39;3px solid :focus-visible outline with 2px offset (WCAG 2.4.7, 2.4.11 and AAA 2.4.13).&#39; },
+    ],
+  },
+  {
+    id: &#39;status-colors&#39;,
+    title: &#39;Status and grade pairs&#39;,
+    description: &#39;Paired background and foreground tokens for A to F grades and task callouts. Always pair status color with a visible letter grade or text label.&#39;,
+    tokens: [
+      { name: &#39;--sg-status-success-bg&#39;, dark: &#39;#98ba2e&#39;, light: &#39;#165e2a&#39;, bootstrap: &#39;--bs-success&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-success-fg&#39;, usage: &#39;Grade A (90 to 100) fill. Paired with #13171f ink in dark (8.03:1) and #ffffff in light (7.87:1).&#39; },
+      { name: &#39;--sg-status-success-fg&#39;, dark: &#39;#13171f&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--bs-text-success&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-success-bg.&#39; },
+      { name: &#39;--sg-status-warning-bg&#39;, dark: &#39;#face00&#39;, light: &#39;#684c00&#39;, bootstrap: &#39;--bs-warning&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-warning-fg&#39;, usage: &#39;Grade B or C (70 to 89) fill. Paired with #000000 ink in dark (15.18:1) and #ffffff in light (8.01:1).&#39; },
+      { name: &#39;--sg-status-warning-fg&#39;, dark: &#39;#000000&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--bs-text-warning&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-warning-bg.&#39; },
+      { name: &#39;--sg-status-danger-bg&#39;, dark: &#39;#ff8595&#39;, light: &#39;#a8102a&#39;, bootstrap: &#39;--bs-danger&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-danger-fg&#39;, usage: &#39;Grade D or F (below 70) fill. Paired with #13171f ink in dark (7.73:1) and #ffffff in light (7.57:1); never lighten a white-text fill on hover.&#39; },
+      { name: &#39;--sg-status-danger-fg&#39;, dark: &#39;#13171f&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--bs-text-danger&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-danger-bg.&#39; },
+      { name: &#39;--sg-status-inaccessible-bg&#39;, dark: &#39;#a0a8b2&#39;, light: &#39;#4b5563&#39;, bootstrap: &#39;--sg-inaccessible-bg&#39;, kind: &#39;pair&#39;, fgToken: &#39;--sg-status-inaccessible-fg&#39;, usage: &#39;Unreachable or unscanned sites (7.47:1 with #13171f dark, 7.56:1 with #ffffff light).&#39; },
+      { name: &#39;--sg-status-inaccessible-fg&#39;, dark: &#39;#13171f&#39;, light: &#39;#ffffff&#39;, bootstrap: &#39;--sg-on-inaccessible&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-inaccessible-bg.&#39; },
+      { name: &#39;--sg-status-info-bg&#39;, dark: &#39;#2672de&#39;, light: &#39;#58b4ff&#39;, bootstrap: &#39;--sg-info-bg&#39;, kind: &#39;mark&#39;, usage: &#39;Tasks card and informational status fill.&#39; },
+      { name: &#39;--sg-status-info-fg&#39;, dark: &#39;#ffffff&#39;, light: &#39;#13171f&#39;, bootstrap: &#39;--sg-on-info&#39;, kind: &#39;text&#39;, usage: &#39;Foreground ink on --sg-status-info-bg.&#39; },
+    ],
+  },
+  {
+    id: &#39;data-viz&#39;,
+    title: &#39;Data visualization and indicator ramps&#39;,
+    description: &#39;Graphical mark fills validated for &gt;= 3:1 non-text contrast (WCAG 1.4.11) in both themes. Marks carry color; labels stay in --sg-text.&#39;,
+    tokens: [
+      { name: &#39;--sg-chart-series-1&#39;, dark: &#39;#3987e5&#39;, light: &#39;#1c5cab&#39;, bootstrap: &#39;--sg-chart-series-1&#39;, kind: &#39;mark&#39;, usage: &#39;Default bar, column, and area series fill (distinct from link blue so non-linked bars do not look clickable).&#39; },
+      { name: &#39;--sg-chart-muted&#39;, dark: &#39;#8a93a3&#39;, light: &#39;#6b7280&#39;, bootstrap: &#39;--sg-chart-muted&#39;, kind: &#39;mark&#39;, usage: &#39;Benchmark tick lines and de-emphasized comparison bars.&#39; },
+      { name: &#39;--sg-chart-track&#39;, dark: &#39;rgba(255, 255, 255, 0.10)&#39;, light: &#39;rgba(19, 23, 31, 0.08)&#39;, bootstrap: &#39;--sg-chart-track&#39;, kind: &#39;mark&#39;, usage: &#39;Unfilled meter tracks and unscanned map polygons.&#39; },
+      { name: &#39;--sg-chart-grid&#39;, dark: &#39;var(--sg-border)&#39;, light: &#39;var(--sg-border)&#39;, bootstrap: &#39;--sg-chart-grid&#39;, kind: &#39;border&#39;, usage: &#39;Zero-axis baseline and grid rules.&#39; },
+      { name: &#39;--sg-indicator-accessibility&#39;, dark: &#39;#3987e5&#39;, light: &#39;#2a78d6&#39;, bootstrap: &#39;--sg-indicator-accessibility&#39;, kind: &#39;mark&#39;, usage: &#39;Accessibility single-series hue (.sg-series-accessibility).&#39; },
+      { name: &#39;--sg-indicator-botability&#39;, dark: &#39;#199e70&#39;, light: &#39;#199e70&#39;, bootstrap: &#39;--sg-indicator-botability&#39;, kind: &#39;mark&#39;, usage: &#39;Botability single-series hue (.sg-series-botability).&#39; },
+      { name: &#39;--sg-indicator-security&#39;, dark: &#39;#d95926&#39;, light: &#39;#eb6834&#39;, bootstrap: &#39;--sg-indicator-security&#39;, kind: &#39;mark&#39;, usage: &#39;Security single-series hue (.sg-series-security).&#39; },
+      { name: &#39;--sg-indicator-usability&#39;, dark: &#39;#b565d1&#39;, light: &#39;#4a3aa7&#39;, bootstrap: &#39;--sg-indicator-usability&#39;, kind: &#39;mark&#39;, usage: &#39;Usability single-series hue (.sg-series-usability).&#39; },
+      { name: &#39;--sg-indicator-readability&#39;, dark: &#39;#e63b7a&#39;, light: &#39;#c2185b&#39;, bootstrap: &#39;--sg-indicator-readability&#39;, kind: &#39;mark&#39;, usage: &#39;Readability single-series hue (.sg-series-readability); place last in side-by-side topic grids.&#39; },
+      { name: &#39;--sg-trend-accessibility&#39;, dark: &#39;#a8f2ff&#39;, light: &#39;#1a6fa0&#39;, bootstrap: &#39;--sg-trend-accessibility&#39;, kind: &#39;mark&#39;, usage: &#39;Accessibility trend line in multi-series score history charts.&#39; },
+      { name: &#39;--sg-trend-botability&#39;, dark: &#39;#e7f434&#39;, light: &#39;#8a6500&#39;, bootstrap: &#39;--sg-trend-botability&#39;, kind: &#39;mark&#39;, usage: &#39;Botability trend line in multi-series score history charts.&#39; },
+      { name: &#39;--sg-trend-security&#39;, dark: &#39;#ff8d7b&#39;, light: &#39;#c0392b&#39;, bootstrap: &#39;--sg-trend-security&#39;, kind: &#39;mark&#39;, usage: &#39;Security trend line in multi-series score history charts.&#39; },
+      { name: &#39;--sg-trend-usability&#39;, dark: &#39;#d5bfff&#39;, light: &#39;#6b3fa0&#39;, bootstrap: &#39;--sg-trend-usability&#39;, kind: &#39;mark&#39;, usage: &#39;Usability trend line in multi-series score history charts.&#39; },
+      { name: &#39;--sg-trend-readability&#39;, dark: &#39;#ffb3d1&#39;, light: &#39;#c2185b&#39;, bootstrap: &#39;--sg-trend-readability&#39;, kind: &#39;mark&#39;, usage: &#39;Readability trend line in multi-series score history charts.&#39; },
+    ],
+  },
+  {
+    id: &#39;typography-and-layout&#39;,
+    title: &#39;Typography, radius, and shadows&#39;,
+    description: &#39;Font stacks, corner radii, and theme-aware elevation tokens.&#39;,
+    tokens: [
+      { name: &#39;--sg-font-sans&#39;, dark: &#39;&quot;Public Sans Regular&quot;, system-ui, sans-serif&#39;, light: &#39;same&#39;, bootstrap: &#39;--bs-font-sans-serif&#39;, kind: &#39;meta&#39;, usage: &#39;Body copy and controls.&#39; },
+      { name: &#39;--sg-font-bold&#39;, dark: &#39;&quot;Public Sans Bold&quot;, system-ui, sans-serif&#39;, light: &#39;same&#39;, bootstrap: &#39;--bs-font-bold&#39;, kind: &#39;meta&#39;, usage: &#39;Headings and large grade values.&#39; },
+      { name: &#39;--sg-font-mono&#39;, dark: &#39;&quot;JetBrains Mono Regular&quot;, ui-monospace, monospace&#39;, light: &#39;same&#39;, bootstrap: &#39;--bs-font-monospace&#39;, kind: &#39;meta&#39;, usage: &#39;Code snippets, hashes, and version tags.&#39; },
+      { name: &#39;--sg-radius-sm&#39;, dark: &#39;0.25rem&#39;, light: &#39;0.25rem&#39;, bootstrap: &#39;--bs-border-radius-sm&#39;, kind: &#39;meta&#39;, usage: &#39;Badges, tabs, and chart bar caps.&#39; },
+      { name: &#39;--sg-radius&#39;, dark: &#39;0.375rem&#39;, light: &#39;0.375rem&#39;, bootstrap: &#39;--bs-border-radius&#39;, kind: &#39;meta&#39;, usage: &#39;Cards, buttons, and inputs.&#39; },
+      { name: &#39;--sg-radius-lg&#39;, dark: &#39;0.5rem&#39;, light: &#39;0.5rem&#39;, bootstrap: &#39;--bs-border-radius-lg&#39;, kind: &#39;meta&#39;, usage: &#39;Preview stages and tab containers.&#39; },
+      { name: &#39;--sg-shadow-sm&#39;, dark: &#39;0 0.0625rem 0.125rem rgba(0,0,0,0.16)&#39;, light: &#39;0.0625rem 0.0625rem 0 0 rgba(0,0,0,0.12)&#39;, bootstrap: &#39;--bs-shadow-sm&#39;, kind: &#39;meta&#39;, usage: &#39;Compact toolbar buttons.&#39; },
+      { name: &#39;--sg-shadow&#39;, dark: &#39;0 0.25rem 0.5rem rgba(0,0,0,0.25)&#39;, light: &#39;0.25rem 0.25rem 0 0 rgba(0,0,0,0.20)&#39;, bootstrap: &#39;--bs-shadow&#39;, kind: &#39;meta&#39;, usage: &#39;Standard and grade cards.&#39; },
+      { name: &#39;--sg-shadow-hover&#39;, dark: &#39;0 0.25rem 0.5rem rgba(0,0,0,1)&#39;, light: &#39;0.25rem 0.25rem 0 0 rgba(0,0,0,1)&#39;, bootstrap: &#39;--bs-box-shadow-hover&#39;, kind: &#39;meta&#39;, usage: &#39;Interactive link card hover elevation.&#39; },
+    ],
+  },
+];
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/tokens/index.js (v0.1.3)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-tokens-3">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-tokens-3">// Programmatic helpers for ScanGov status and data visualization tokens.
+export { TOKEN_GROUPS } from &#39;./tokens-data.js&#39;;
+
+export const STATUS_TOKENS = Object.freeze({
+  success: { label: &#39;Grade A&#39;, cssModifier: &#39;success&#39; },
+  warning: { label: &#39;Grade B or C&#39;, cssModifier: &#39;warning&#39; },
+  danger: { label: &#39;Grade D or F&#39;, cssModifier: &#39;danger&#39; },
+  inaccessible: { label: &#39;Not graded&#39;, cssModifier: &#39;inaccessible&#39; },
+});
+
+export const INDICATOR_TOKENS = Object.freeze([
+  &#39;accessibility&#39;,
+  &#39;botability&#39;,
+  &#39;security&#39;,
+  &#39;usability&#39;,
+  &#39;readability&#39;,
+]);
+
+/**
+ * Map a numeric score (0..100) or letter grade (A..F) to a ScanGov status token.
+ */
+export function statusFromGrade(gradeOrScore) {
+  if (typeof gradeOrScore === &#39;number&#39; &amp;&amp; Number.isFinite(gradeOrScore)) {
+    if (gradeOrScore &gt;= 90) return &#39;success&#39;;
+    if (gradeOrScore &gt;= 70) return &#39;warning&#39;;
+    if (gradeOrScore &gt;= 0) return &#39;danger&#39;;
+    return &#39;inaccessible&#39;;
+  }
+  const letter = String(gradeOrScore ?? &#39;&#39;).trim().toUpperCase();
+  if (letter === &#39;A&#39;) return &#39;success&#39;;
+  if (letter === &#39;B&#39; || letter === &#39;C&#39;) return &#39;warning&#39;;
+  if (letter === &#39;D&#39; || letter === &#39;F&#39;) return &#39;danger&#39;;
+  return &#39;inaccessible&#39;;
+}
+
+export function renderTokenSwatches() {
+  const statusSwatches = [
+    { name: &#39;Success (A)&#39;, token: &#39;--sg-status-success-bg&#39;, fg: &#39;--sg-status-success-fg&#39;, sample: &#39;A · 96%&#39; },
+    { name: &#39;Warning (B to C)&#39;, token: &#39;--sg-status-warning-bg&#39;, fg: &#39;--sg-status-warning-fg&#39;, sample: &#39;B · 82%&#39; },
+    { name: &#39;Danger (D to F)&#39;, token: &#39;--sg-status-danger-bg&#39;, fg: &#39;--sg-status-danger-fg&#39;, sample: &#39;F · 42%&#39; },
+    { name: &#39;Inaccessible&#39;, token: &#39;--sg-status-inaccessible-bg&#39;, fg: &#39;--sg-status-inaccessible-fg&#39;, sample: &#39;No response&#39; },
+  ];
+  const chartMarks = [
+    { name: &#39;Chart series 1&#39;, token: &#39;--sg-chart-series-1&#39;, sample: &#39;Graphical bar mark (&gt;= 3:1)&#39; },
+    { name: &#39;Chart comparison&#39;, token: &#39;--sg-chart-muted&#39;, sample: &#39;Benchmark mark (&gt;= 3:1)&#39; },
+  ];
+
+  const statusHtml = statusSwatches.map((s) =&gt; (
+    `&lt;div style=&quot;padding:0.75rem 1rem;border-radius:var(--sg-radius);background:var(${s.token});color:var(${s.fg});border:1px solid var(--sg-border);&quot;&gt;`
+    + `&lt;div style=&quot;font-weight:700;&quot;&gt;${s.name}&lt;/div&gt;`
+    + `&lt;div style=&quot;font-family:var(--sg-font-mono);font-size:0.875rem;margin-top:0.25rem;&quot;&gt;${s.sample}&lt;/div&gt;`
+    + `&lt;/div&gt;`
+  )).join(&#39;&#39;);
+
+  const chartHtml = chartMarks.map((m) =&gt; (
+    `&lt;div style=&quot;padding:0.75rem 1rem;border-radius:var(--sg-radius);background:var(--sg-bg-subtle);color:var(--sg-text);border:1px solid var(--sg-border);&quot;&gt;`
+    + `&lt;div style=&quot;font-weight:700;&quot;&gt;${m.name}&lt;/div&gt;`
+    + `&lt;div style=&quot;height:1rem;margin:0.45rem 0;border-radius:0.25rem;background:var(${m.token});&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;`
+    + `&lt;div style=&quot;font-family:var(--sg-font-mono);font-size:0.8125rem;color:var(--sg-text-muted);&quot;&gt;${m.sample}&lt;/div&gt;`
+    + `&lt;/div&gt;`
+  )).join(&#39;&#39;);
+
+  return `&lt;div style=&quot;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0.75rem;&quot;&gt;${statusHtml}${chartHtml}&lt;/div&gt;`;
+}
+</code></pre></div></div>
+      </div>
+    </section>
+
+    
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/pr-194/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for Design tokens"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for Design tokens</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>:root, [data-sg-theme=&quot;dark&quot;], [data-bs-theme=&quot;dark&quot;]</code></th><td><code>--sg-bg, --sg-text, --sg-primary, --sg-status-*, --sg-chart-*</code></td><td>Default dark palette; activates automatically with or without Bootstrap.</td></tr><tr><th scope="row"><code>[data-sg-theme=&quot;light&quot;], [data-bs-theme=&quot;light&quot;]</code></th><td><code>--sg-bg, --sg-text, --sg-primary, --sg-status-*, --sg-chart-*</code></td><td>Light palette; stays in sync with Bootstrap&#39;s data-bs-theme attribute.</td></tr><tr><th scope="row"><code>.sg-visually-hidden</code></th><td><code>(layout clip utility)</code></td><td>Hides supplementary labels visually while keeping them available to screen readers.</td></tr><tr><th scope="row"><code>.sg-skip-link</code></th><td><code>--sg-primary, --sg-primary-text, --sg-radius</code></td><td>Off-screen until focused with Tab; jumps straight to #main-content.</td></tr></tbody></table></div></section>
+
+    <section class="sg-doc-section">
+      <h2 id="properties">Properties and options</h2>
+      <div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Properties and options for Design tokens">
+        <table class="sg-doc-table">
+          <caption class="sg-visually-hidden">Properties and options for Design tokens</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>data-sg-theme</code></th><td><code>&quot;dark&quot; | &quot;light&quot;</code></td><td><code>&quot;dark&quot;</code></td><td>Sets the active color palette on &lt;html&gt; or any scoped preview container.</td></tr><tr><th scope="row"><code>bootstrap-bridge.css</code></th><td><code>optional stylesheet</code></td><td><code>not loaded</code></td><td>Maps existing --bs-* page variables onto --sg-* tokens on Bootstrap 5 properties.</td></tr><tr><th scope="row"><code>statusFromGrade(input)</code></th><td><code>number | string</code></td><td><code>—</code></td><td>Maps a 0 to 100 score or letter grade to success, warning, danger, or inaccessible.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#interactive-preview">Interactive preview</a></li><li><a href="#verification-and-install">Verification, install, and upgrade</a></li><li><a href="#usage-and-source">Usage and source code</a></li><li><a href="#token-inheritance">Classes and design token inheritance</a></li><li><a href="#properties">Properties and options</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-194/assets/catalog.js" defer></script>
+
+</body>
+</html>

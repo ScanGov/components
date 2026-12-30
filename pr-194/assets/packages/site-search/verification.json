@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "sourceHash": "4a12e306a550b608767d282f6aee1ff342399957d74fc7357f208d1ed1569658",
+  "status": "passed",
+  "target": "/harness/site-search/",
+  "tool": "ramp-check",
+  "policy": "wcag-aaa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-29T23:14:23.684Z"
+}

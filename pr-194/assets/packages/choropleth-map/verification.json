@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "sourceHash": "f7f2d575e21af308b197c6aec7e5462450697ae10fc6681c7e2d63026618f58e",
+  "status": "passed",
+  "target": "/harness/choropleth-map/",
+  "tool": "ramp-check",
+  "policy": "wcag-aaa",
+  "matrix": {
+    "colorScheme": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      "mobile",
+      "desktop"
+    ],
+    "reducedMotion": [
+      "reduce"
+    ]
+  },
+  "cellsChecked": 4,
+  "findingsCount": 0,
+  "checkedAt": "2026-12-29T23:14:23.684Z"
+}
