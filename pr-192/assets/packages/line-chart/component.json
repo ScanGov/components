@@ -1,0 +1,44 @@
+{
+  "slug": "line-chart",
+  "title": "Single- and multi-series trend line chart",
+  "category": "data-viz",
+  "delivery": "template-and-element",
+  "deliveryLabel": "Zero-JS SVG/HTML renderer + optional <sg-line-chart>",
+  "summary": "Monotone cubic SVG trend lines paired with unstretched HTML point markers, hover and focus tooltips, linked latest points, swatch legend, and a native <details> data table twin.",
+  "requiresClientJs": false,
+  "stylesheets": ["line-chart.css"],
+  "sourceFiles": ["index.js", "client.js", "enhance.js", "line-chart.css"],
+  "classTokens": [
+    { "selector": ".sg-chart--line, .sg-chart-title", "tokens": "--sg-text, --sg-font-bold, --sg-link", "notes": "Figure container with container queries that thin minor x-axis ticks on narrow viewports." },
+    { "selector": ".sg-line-canvas, .sg-line-grid", "tokens": "--sg-chart-grid, --sg-text-muted", "notes": "2x2 plot grid keeping SVG stroke vertices and HTML dot percentages pixel-locked at any width." },
+    { "selector": ".sg-line-tone--<indicator>", "tokens": "--sg-link, --sg-trend-accessibility | -botability | -security | -usability | -readability", "notes": "Live theme-switching series colors for Overall and each indicator without client getComputedStyle." },
+    { "selector": ".sg-line-dot, .sg-line-dot--link", "tokens": "--sg-bg, --sg-focus-ring", "notes": "Circular HTML point markers with edge-aware [data-tip] tooltips and clickable latest points (paired with full-size keyboard links in the legend and data table)." },
+    { "selector": ".sg-chart-details, .sg-chart-table", "tokens": "--sg-bg-subtle, --sg-surface-raised, --sg-border", "notes": "Newest-first native <details> data table twin built from the same points and series spec." }
+  ],
+  "bootstrapUsage": {
+    "withoutBootstrap": "Load tokens.css + line-chart.css. Renders complete SVG/HTML figures, tooltips, links, and <details> data tables with zero client libraries.",
+    "withBootstrap": "Works inside any Bootstrap container or column without Chart.js or bootstrap.bundle.min.js; responds live to [data-bs-theme] light and dark changes."
+  },
+  "props": [
+    { "name": "id", "type": "string", "default": "required", "description": "Unique figure identifier." },
+    { "name": "title / subtitle", "type": "string", "default": "required", "description": "Accessible figure heading and optional subtitle (set hideTitle: true when a section heading already precedes the figure)." },
+    { "name": "series", "type": "Array<{key, label, color?, emphasis?, href?}>", "default": "[]", "description": "Plotted trend lines; setting href links the latest point, legend item, and data table column heading." },
+    { "name": "points", "type": "Array<{label?, timestamp?, [seriesKey]: number | null}>", "default": "[]", "description": "Chronological snapshots (gaps in a series split the line cleanly and show No score in the table)." },
+    { "name": "valueFormat", "type": "\"percent\" | \"score\" | \"count\"", "default": "\"percent\"", "description": "Formats point tooltips and data table cells consistently." },
+    { "name": "yMin / yMax / yScaleValues", "type": "number | Array<number>", "default": "auto", "description": "Dynamic y-axis floor rounded down to 10s (with top/bottom headroom so 100% points never clip)." }
+  ],
+  "examples": {
+    "html": "<!-- Output of renderLineChart(spec) — zero client JavaScript or Chart.js required -->\n<link rel=\"stylesheet\" href=\"/css/tokens.css\">\n<link rel=\"stylesheet\" href=\"/css/line-chart.css\">\n\n<figure class=\"sg-chart sg-chart--line\" id=\"pulse-score-chart\" aria-labelledby=\"pulse-score-chart-title\">\n  <figcaption>\n    <h3 class=\"sg-chart-title\" id=\"pulse-score-chart-title\">Score trends over the past 3 months</h3>\n  </figcaption>\n  <!-- SVG lines, circular HTML points, legend, and <details> data table render from one spec -->\n</figure>",
+    "eleventy": "// eleventy.config.js\nimport { renderLineChart } from '@scangov/line-chart';\n\neleventyConfig.addShortcode('sgLineChart', renderLineChart);\n\n// Template usage (100% static HTML at build time, 0 bytes client JS):\n// {% sgLineChart pulseTrendSpec %}",
+    "vue": "<script setup>\nimport '@scangov/tokens/tokens.css';\nimport '@scangov/line-chart/line-chart.css';\nimport '@scangov/line-chart/client';\n\ndefineProps({\n  spec: { type: Object, required: true }\n});\n</script>\n\n<template>\n  <sg-line-chart .spec=\"spec\" />\n</template>",
+    "svelte": "<script>\n  import '@scangov/tokens/tokens.css';\n  import '@scangov/line-chart/line-chart.css';\n  import '@scangov/line-chart/client';\n\n  let { spec } = $props();\n</script>\n\n<sg-line-chart {spec}></sg-line-chart>",
+    "preact": "import '@scangov/tokens/tokens.css';\nimport '@scangov/line-chart/line-chart.css';\nimport '@scangov/line-chart/client';\n\nexport function ScoreTrendChart({ spec }) {\n  return <sg-line-chart spec={spec} />;\n}"
+  },
+  "screenReader": {
+    "validatedVersion": null,
+    "reviewedAt": null,
+    "reviewer": "",
+    "assistiveTech": "",
+    "notes": ""
+  }
+}

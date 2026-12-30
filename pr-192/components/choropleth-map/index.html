@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sg-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>SVG choropleth and dot map (v0.1.0) - ScanGov Components</title>
+  <link rel="stylesheet" href="/components/pr-192/assets/tokens.css">
+  <link rel="stylesheet" href="/components/pr-192/assets/catalog.css">
+  <link rel="stylesheet" href="/components/pr-192/assets/packages/choropleth-map/choropleth-map.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-doc-theme');
+        var desired = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-sg-theme', desired);
+        document.documentElement.setAttribute('data-bs-theme', desired);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="sg-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="sg-doc-sitesbar" aria-label="ScanGov sites">
+      <div class="sg-doc-sitesbar__inner">
+        <ul class="sg-doc-sitetabs">
+          <li><a href="https://scangov.com">ScanGov</a></li>
+          <li><a href="https://standards.scangov.org">Standards</a></li>
+          <li><a href="https://scangov.org">Project</a></li>
+          <li><a href="https://docs.scangov.org">Docs</a></li>
+          <li><a href="https://data.scangov.org">Data</a></li>
+          <li><a href="/components/pr-192/" class="is-current">Components</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="sg-doc-topnav" aria-label="Component library">
+      <div class="sg-doc-topnav__inner">
+        <a class="sg-doc-brand" href="/components/pr-192/">
+          <svg class="sg-doc-logo" viewBox="0 0 1500 1500" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill="currentColor"/>
+  <path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill="currentColor"/>
+  <path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill="currentColor"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill="currentColor"/>
+  <path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill="currentColor"/>
+</svg>
+          <span>ScanGov Components</span>
+        </a>
+        <ul class="sg-doc-navlinks">
+          <li><a href="/components/pr-192/">Components</a></li>
+          <li><a href="/components/pr-192/tokens/">Design tokens</a></li>
+          <li><a href="/components/pr-192/guides/install-and-upgrade/">Install &amp; upgrade</a></li>
+          <li><a href="/components/pr-192/guides/bootstrap/">Bootstrap</a></li>
+          <li><a href="/components/pr-192/guides/frameworks/">Frameworks</a></li>
+          <li><a href="/components/pr-192/guides/screen-reader-reviews/">Screen reader</a></li>
+          <li><button type="button" class="sg-btn sg-btn--sm" data-doc-theme-toggle>Light theme</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="sg-doc-body">
+    <div class="sg-doc-hero">
+      <div class="sg-doc-container">
+        <nav aria-label="Breadcrumb">
+      <ol class="sg-doc-breadcrumb">
+        <li><a href="/components/pr-192/">Components</a></li>
+        <li>Data visualization</li>
+        <li aria-current="page">SVG choropleth and dot map</li>
+      </ol>
+    </nav>
+
+    <h1>SVG choropleth and dot map</h1>
+    <p class="sg-doc-lead">Pre-projected county and state SVG maps supporting categorical grade fills, 45-degree partial-scan hatch patterns, sequential oklab color ramps, city dot overlays, and a keyboard-friendly &lt;details&gt; data table twin.</p>
+    <ul class="sg-doc-meta-list">
+      <li>Package: @scangov/choropleth-map</li>
+      <li>Version: v0.1.0</li>
+      <li>Release tag: choropleth-map-v0.1.0</li>
+      <li>Delivery: Zero-JS inline SVG renderer + optional &lt;sg-choropleth-map&gt;</li>
+    </ul>
+
+    
+      </div>
+    </div>
+
+    <div class="sg-doc-container">
+      <div class="sg-doc-grid-layout">
+        <nav aria-label="Documentation and components" class="sg-doc-sidebar">
+          <div class="sg-doc-side-group"><p class="sg-doc-side-heading">Documentation</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-192/"><span>Available components</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/tokens/"><span>Design system tokens</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/guides/install-and-upgrade/"><span>Install and upgrade</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/guides/bootstrap/"><span>With and without Bootstrap</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/guides/frameworks/"><span>Vue, Svelte, Preact, Node</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/guides/screen-reader-reviews/"><span>Screen reader validation</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Foundations</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-192/components/tokens/"><span>Design tokens</span><span class="sg-doc-side-ver">v0.1.2</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">UI components</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-192/components/action-buttons/"><span>Document and page action buttons</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/breadcrumbs/"><span>Breadcrumbs and profile trail</span><span class="sg-doc-side-ver">v0.1.2</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/calendar/"><span>Event calendar</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/embed/"><span>Privacy-safe embeds, audio, and figures</span><span class="sg-doc-side-ver">v0.1.2</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/grade-card/"><span>Grade and stat card</span><span class="sg-doc-side-ver">v0.1.2</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/messages/"><span>Message catalog, alerts, dialogs, and field errors</span><span class="sg-doc-side-ver">v0.1.1</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/nav-menu/"><span>Site header and sidenav</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/page-filter/"><span>Page list and section filter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/pagination/"><span>Windowed pagination and filter pills</span><span class="sg-doc-side-ver">v0.1.2</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/site-search/"><span>Site search box and JSON index search</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/sortable-table/"><span>Sortable data table and WCAG cell</span><span class="sg-doc-side-ver">v0.1.2</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/tool-form/"><span>Single-field scanner and tool form</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Data visualization</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-192/components/bar-chart/"><span>Bar, benchmark, and stacked bar chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/choropleth-map/" aria-current="page"><span>SVG choropleth and dot map</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/distribution-chart/"><span>Histogram and KDE area distribution chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/line-chart/"><span>Single- and multi-series trend line chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/pie-chart/"><span>Part-to-whole pie chart</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/strip-plot/"><span>Score strip plot and pass-count meter</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">Document templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-192/components/document-head/"><span>Document head and skip link</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/page-header/"><span>Page hero header and scan details</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/site-footer/"><span>Site footer, CTA band, callouts, and 404 block</span><span class="sg-doc-side-ver">v0.1.2</span></a></li></ul></div><div class="sg-doc-side-group"><p class="sg-doc-side-heading">11ty site templates</p><ul class="sg-doc-side-list"><li><a class="sg-doc-side-link" href="/components/pr-192/components/eleventy-layouts/"><span>11ty documentation, 404, and Schema.org templates</span><span class="sg-doc-side-ver">v0.1.0</span></a></li><li><a class="sg-doc-side-link" href="/components/pr-192/components/eleventy-site-files/"><span>11ty site files (sitemap, robots, security)</span><span class="sg-doc-side-ver">v0.1.0</span></a></li></ul></div>
+        </nav>
+        <div class="sg-doc-main">
+          <section class="sg-doc-section">
+      <h2 id="interactive-preview">Interactive preview</h2>
+      <div class="sg-doc-stage">
+        <div class="sg-doc-toolbar">
+          <div class="sg-doc-toolgroup" role="group" aria-label="Example variant"><span class="sg-doc-toolgroup__label">Example</span><button type="button" class="sg-btn sg-btn--sm" data-fixture-btn="grade-map" aria-pressed="true">Categorical grade map with partial hatch</button><button type="button" class="sg-btn sg-btn--sm" data-fixture-btn="sequential-map" aria-pressed="false">Sequential oklab score ramp</button></div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview surface theme">
+            <span class="sg-doc-toolgroup__label">Surface</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="inherit" aria-pressed="true">Match page</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="sg-doc-toolgroup" role="group" aria-label="Preview width">
+            <span class="sg-doc-toolgroup__label">Width</span>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="full" aria-pressed="true">Full</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="768" aria-pressed="false">768px</button>
+            <button type="button" class="sg-btn sg-btn--sm" data-preview-width="320" aria-pressed="false">320px</button>
+          </div>
+        </div>
+        <div class="sg-doc-canvas-outer">
+          <div class="sg-doc-canvas-inner">
+            <div class="sg-doc-fixture" data-fixture-panel="grade-map"><figure class="sg-chart sg-chart--map" id="demo-county-grade-map" aria-labelledby="demo-county-grade-map-title"><figcaption><h3 class="sg-chart-title" id="demo-county-grade-map-title">Regional county audit grades</h3><p class="sg-chart-sub">Six sample counties showing Grade A, B-C, D-F, and partial scan hatching</p></figcaption><svg class="sg-map" viewBox="0 0 360 210" role="img" aria-labelledby="demo-county-grade-map-title" aria-describedby="demo-county-grade-map-map-summary" focusable="false"><defs><pattern id="demo-county-grade-map-hatch" class="sg-map-hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs><path class="sg-map-county" d="M12 14 H124 V105 H12 Z" style="fill:var(--sg-status-success-bg)" data-href="#county-nw"><title>Northridge County: 95 (Grade A)</title></path><path class="sg-map-county" d="M124 14 H236 V105 H124 Z" style="fill:var(--sg-status-warning-bg)" data-href="#county-nc"><title>Clearwater County: 84 (Grade B)</title></path><path class="sg-map-county sg-map-county--partial" d="M236 14 H348 V105 H236 Z" style="fill:url(#demo-county-grade-map-hatch)" data-href="#county-ne"><title>Pinehurst County: Not fully scanned</title></path><path class="sg-map-county" d="M12 105 H124 V196 H12 Z" style="fill:var(--sg-status-success-bg)" data-href="#county-sw"><title>Redwood County: 91 (Grade A)</title></path><path class="sg-map-county" d="M124 105 H236 V196 H124 Z" style="fill:var(--sg-status-warning-bg)" data-href="#county-sc"><title>Mesquite County: 76 (Grade C)</title></path><path class="sg-map-county" d="M236 105 H348 V196 H236 Z" style="fill:var(--sg-status-danger-bg)" data-href="#county-se"><title>Bayview County: 58 (Grade F)</title></path><path class="sg-map-outline" d="M12 14 H348 V196 H12 Z"/><circle class="sg-map-dot" cx="68" cy="58" r="5.5" style="fill:var(--sg-status-success-bg)"><title>Northridge Seat: 97</title></circle><circle class="sg-map-dot" cx="180" cy="150" r="5.5" style="fill:var(--sg-status-warning-bg)"><title>Mesquite Seat: 78</title></circle></svg><span class="sg-visually-hidden" id="demo-county-grade-map-map-summary">Map of 6 regions. Open the data table below the map to browse and follow links for every region.</span><ul class="sg-legend"><li><span class="sg-swatch sg-fill-success" aria-hidden="true"></span>Grade A</li><li><span class="sg-swatch sg-fill-warning" aria-hidden="true"></span>Grade B to C</li><li><span class="sg-swatch sg-fill-danger" aria-hidden="true"></span>Grade D to F</li><li><span class="sg-swatch sg-swatch--hatch" aria-hidden="true"></span>Not fully scanned</li></ul><details class="sg-chart-details"><summary><svg class="sg-chart-details__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 4A1.5 1.5 0 0 1 4 2.5h12A1.5 1.5 0 0 1 17.5 4v12a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 16V4ZM4 4v3h12V4H4Zm0 4.5v3h5.25v-3H4Zm6.75 0v3H16v-3h-5.25ZM4 13v3h5.25v-3H4Zm6.75 0v3H16v-3h-5.25Z"/></svg><span>Data table</span><svg class="sg-chart-details__chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z"/></svg></summary><div class="sg-chart-table-wrap" tabindex="0" role="region" aria-label="Regional county audit grades data table"><table class="sg-chart-table"><caption class="sg-visually-hidden">Regional county audit grades</caption><thead><tr><th scope="col">Region</th><th scope="col">Score</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row"><a href="#county-nw">Northridge County</a></th><td class="sg-num">95</td><td>Grade A</td></tr><tr><th scope="row"><a href="#county-nc">Clearwater County</a></th><td class="sg-num">84</td><td>Grade B</td></tr><tr><th scope="row"><a href="#county-ne">Pinehurst County</a></th><td class="sg-num">—</td><td>Not fully scanned</td></tr><tr><th scope="row"><a href="#county-sw">Redwood County</a></th><td class="sg-num">91</td><td>Grade A</td></tr><tr><th scope="row"><a href="#county-sc">Mesquite County</a></th><td class="sg-num">76</td><td>Grade C</td></tr><tr><th scope="row"><a href="#county-se">Bayview County</a></th><td class="sg-num">58</td><td>Grade F</td></tr></tbody></table></div></details></figure></div><div class="sg-doc-fixture" data-fixture-panel="sequential-map" hidden><figure class="sg-chart sg-chart--map" id="demo-county-seq-map" aria-labelledby="demo-county-seq-map-title"><figcaption><h3 class="sg-chart-title" id="demo-county-seq-map-title">Average accessibility score by district</h3><p class="sg-chart-sub">Continuous oklab blue ramp from 55 to 96</p></figcaption><svg class="sg-map" viewBox="0 0 360 210" role="img" aria-labelledby="demo-county-seq-map-title" aria-describedby="demo-county-seq-map-map-summary" focusable="false"><defs><pattern id="demo-county-seq-map-hatch" class="sg-map-hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs><path class="sg-map-county" d="M12 14 H124 V105 H12 Z" style="fill:color-mix(in oklab, var(--sg-chart-series-1) 100%, var(--sg-bg))" data-href="#dist-1"><title>District 1: 96</title></path><path class="sg-map-county" d="M124 14 H236 V105 H124 Z" style="fill:color-mix(in oklab, var(--sg-chart-series-1) 78%, var(--sg-bg))" data-href="#dist-2"><title>District 2: 84</title></path><path class="sg-map-county" d="M236 14 H348 V105 H236 Z" style="fill:color-mix(in oklab, var(--sg-chart-series-1) 54%, var(--sg-bg))" data-href="#dist-3"><title>District 3: 71</title></path><path class="sg-map-county" d="M12 105 H124 V196 H12 Z" style="fill:color-mix(in oklab, var(--sg-chart-series-1) 89%, var(--sg-bg))" data-href="#dist-4"><title>District 4: 90</title></path><path class="sg-map-county" d="M124 105 H236 V196 H124 Z" style="fill:color-mix(in oklab, var(--sg-chart-series-1) 67%, var(--sg-bg))" data-href="#dist-5"><title>District 5: 78</title></path><path class="sg-map-county" d="M236 105 H348 V196 H236 Z" style="fill:color-mix(in oklab, var(--sg-chart-series-1) 25%, var(--sg-bg))" data-href="#dist-6"><title>District 6: 55</title></path></svg><span class="sg-visually-hidden" id="demo-county-seq-map-map-summary">Map of 6 regions. Open the data table below the map to browse and follow links for every region.</span><div class="sg-legend"><span class="sg-ramp-label">55</span><span class="sg-ramp" aria-hidden="true"></span><span class="sg-ramp-label">96</span></div><details class="sg-chart-details"><summary><svg class="sg-chart-details__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 4A1.5 1.5 0 0 1 4 2.5h12A1.5 1.5 0 0 1 17.5 4v12a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 16V4ZM4 4v3h12V4H4Zm0 4.5v3h5.25v-3H4Zm6.75 0v3H16v-3h-5.25ZM4 13v3h5.25v-3H4Zm6.75 0v3H16v-3h-5.25Z"/></svg><span>Data table</span><svg class="sg-chart-details__chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z"/></svg></summary><div class="sg-chart-table-wrap" tabindex="0" role="region" aria-label="Average accessibility score by district data table"><table class="sg-chart-table"><caption class="sg-visually-hidden">Average accessibility score by district</caption><thead><tr><th scope="col">Region</th><th scope="col">Score</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row"><a href="#dist-1">District 1</a></th><td class="sg-num">96</td><td>Scanned</td></tr><tr><th scope="row"><a href="#dist-2">District 2</a></th><td class="sg-num">84</td><td>Scanned</td></tr><tr><th scope="row"><a href="#dist-3">District 3</a></th><td class="sg-num">71</td><td>Scanned</td></tr><tr><th scope="row"><a href="#dist-4">District 4</a></th><td class="sg-num">90</td><td>Scanned</td></tr><tr><th scope="row"><a href="#dist-5">District 5</a></th><td class="sg-num">78</td><td>Scanned</td></tr><tr><th scope="row"><a href="#dist-6">District 6</a></th><td class="sg-num">55</td><td>Scanned</td></tr></tbody></table></div></details></figure></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="verification-and-install">Verification, install, and upgrade</h2>
+      <div class="sg-doc-verify-grid">
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Automated accessibility + ramp-check</p>
+          <div><span class="sg-badge sg-badge--success">Passes a11y + ramp-check (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">wcag-aaa across 4 matrix states (2026-12-29).</p>
+        </div>
+        <div class="sg-doc-panel">
+          <p class="sg-doc-panel__label">Manual screen reader review (v0.1.0)</p>
+          <div><span class="sg-badge sg-badge--warning">Not screen reader reviewed (v0.1.0)</span></div>
+          <p class="sg-doc-panel__detail">Set &quot;validatedVersion&quot;: &quot;0.1.0&quot; in component.json after testing with a screen reader.</p>
+          
+          <p class="sg-doc-panel__detail">Set <code>"validatedVersion": "0.1.0"</code> in <a href="https://github.com/ScanGov/components/edit/main/packages/choropleth-map/component.json">packages/choropleth-map/component.json on GitHub</a> (<a href="/components/pr-192/guides/screen-reader-reviews/">review guide</a>).</p>
+        </div>
+      </div>
+
+      <div class="sg-doc-install-card">
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Add to package.json (GitHub Release tarball)</div>
+            <code id="install-dep-choropleth-map">&quot;@scangov/choropleth-map&quot;: &quot;https://github.com/ScanGov/components/releases/download/choropleth-map-v0.1.0/scangov-choropleth-map-0.1.0.tgz&quot;</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="install-dep-choropleth-map">Copy dependency</button>
+        </div>
+        <div class="sg-doc-install-row">
+          <div>
+            <div class="sg-doc-panel__label">Install or upgrade to v0.1.0 via CLI</div>
+            <code id="upgrade-cmd-choropleth-map">npm install @scangov/choropleth-map@https://github.com/ScanGov/components/releases/download/choropleth-map-v0.1.0/scangov-choropleth-map-0.1.0.tgz</code>
+          </div>
+          <button type="button" class="sg-btn sg-btn--sm" data-copy-target="upgrade-cmd-choropleth-map">Copy command</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section">
+      <h2 id="usage-and-source">Usage and source code</h2>
+      <div class="sg-doc-tabs">
+        <div role="tablist" aria-label="Framework examples and package source" class="sg-doc-tablist">
+          <button type="button" role="tab" class="sg-doc-tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">HTML / Template</button><button type="button" role="tab" class="sg-doc-tab" id="tab-eleventy" aria-controls="panel-eleventy" aria-selected="false" tabindex="-1">11ty &amp; Node</button><button type="button" role="tab" class="sg-doc-tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1">Vue 3</button><button type="button" role="tab" class="sg-doc-tab" id="tab-svelte" aria-controls="panel-svelte" aria-selected="false" tabindex="-1">Svelte 5</button><button type="button" role="tab" class="sg-doc-tab" id="tab-preact" aria-controls="panel-preact" aria-selected="false" tabindex="-1">Preact</button><button type="button" role="tab" class="sg-doc-tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source (3)</button>
+        </div>
+        <div role="tabpanel" class="sg-doc-tabpanel" id="panel-html" aria-labelledby="tab-html"><div class="sg-doc-codebar"><span class="sg-doc-filename">HTML / Template usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-choropleth-map-html">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-choropleth-map-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/choropleth-map.css&quot;&gt;
+
+&lt;figure class=&quot;sg-chart sg-chart--map&quot; id=&quot;state-grades&quot; aria-labelledby=&quot;state-grades-title&quot;&gt;
+  &lt;figcaption&gt;&lt;h3 class=&quot;sg-chart-title&quot; id=&quot;state-grades-title&quot;&gt;County grades by region&lt;/h3&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-eleventy" aria-labelledby="tab-eleventy" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">11ty &amp; Node usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-choropleth-map-eleventy">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-choropleth-map-eleventy">// eleventy.config.js
+import { renderChoroplethMap } from &#39;@scangov/choropleth-map&#39;;
+
+eleventyConfig.addShortcode(&#39;sgChoroplethMap&#39;, renderChoroplethMap);</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Vue 3 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-choropleth-map-vue">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-choropleth-map-vue">&lt;script setup&gt;
+import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/choropleth-map/choropleth-map.css&#39;;
+import &#39;@scangov/choropleth-map/client&#39;;
+
+defineProps({ spec: { type: Object, required: true } });
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;sg-choropleth-map .spec=&quot;spec&quot; /&gt;
+&lt;/template&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Svelte 5 usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-choropleth-map-svelte">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-choropleth-map-svelte">&lt;script&gt;
+  import &#39;@scangov/tokens/tokens.css&#39;;
+  import &#39;@scangov/choropleth-map/choropleth-map.css&#39;;
+  import &#39;@scangov/choropleth-map/client&#39;;
+
+  let { spec } = $props();
+&lt;/script&gt;
+
+&lt;sg-choropleth-map {spec}&gt;&lt;/sg-choropleth-map&gt;</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-preact" aria-labelledby="tab-preact" hidden><div class="sg-doc-codebar"><span class="sg-doc-filename">Preact usage</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="usage-code-choropleth-map-preact">Copy snippet</button></div><pre class="sg-doc-code" tabindex="0"><code id="usage-code-choropleth-map-preact">import &#39;@scangov/tokens/tokens.css&#39;;
+import &#39;@scangov/choropleth-map/choropleth-map.css&#39;;
+import &#39;@scangov/choropleth-map/client&#39;;
+
+export function RegionMap({ spec }) {
+  return &lt;sg-choropleth-map spec={spec} /&gt;;
+}</code></pre></div><div role="tabpanel" class="sg-doc-tabpanel" id="panel-source" aria-labelledby="tab-source" hidden><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/choropleth-map/index.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-choropleth-map-0">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-choropleth-map-0">// Zero-JS inline SVG choropleth and dot map renderer for @scangov/choropleth-map.
+// Accepts pre-projected SVG paths (counties, states, districts) and renders:
+// - scale: &quot;grade&quot; — categorical status fills + 45-degree diagonal hatch for partial/unscanned regions
+// - scale: &quot;sequential&quot; — oklab light-to-dark color ramp with .sg-ramp legend
+// - optional dots: [{ label, cx, cy, value, status, href }] overlay
+// Avoids trapping keyboard focus across hundreds of polygon paths by pairing the
+// role=&quot;img&quot; SVG with a linked native &lt;details&gt; data table twin.
+
+const TABLE_ICON = &#39;&lt;svg class=&quot;sg-chart-details__icon&quot; viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M2.5 4A1.5 1.5 0 0 1 4 2.5h12A1.5 1.5 0 0 1 17.5 4v12a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 16V4ZM4 4v3h12V4H4Zm0 4.5v3h5.25v-3H4Zm6.75 0v3H16v-3h-5.25ZM4 13v3h5.25v-3H4Zm6.75 0v3H16v-3h-5.25Z&quot;/&gt;&lt;/svg&gt;&#39;;
+const CHEVRON_ICON = &#39;&lt;svg class=&quot;sg-chart-details__chevron&quot; viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z&quot;/&gt;&lt;/svg&gt;&#39;;
+
+const STATUS_FILL = {
+  success: &#39;var(--sg-status-success-bg)&#39;,
+  warning: &#39;var(--sg-status-warning-bg)&#39;,
+  danger: &#39;var(--sg-status-danger-bg)&#39;,
+  inaccessible: &#39;var(--sg-status-inaccessible-bg)&#39;,
+  none: &#39;var(--sg-chart-track)&#39;,
+};
+
+function esc(value) {
+  return String(value ?? &#39;&#39;)
+    .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+    .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+    .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+    .replace(/&quot;/g, &#39;&amp;quot;&#39;)
+    .replace(/&#39;/g, &#39;&amp;#39;&#39;);
+}
+
+function clampHeading(level) {
+  const n = Number.parseInt(level, 10);
+  return Number.isFinite(n) ? Math.min(Math.max(n, 2), 5) : 3;
+}
+
+function statusFromRegion(region) {
+  if (region.status &amp;&amp; STATUS_FILL[region.status]) return region.status;
+  const g = String(region.grade || &#39;&#39;).toUpperCase();
+  if (g === &#39;A&#39;) return &#39;success&#39;;
+  if (g === &#39;B&#39; || g === &#39;C&#39;) return &#39;warning&#39;;
+  if (g === &#39;D&#39; || g === &#39;F&#39;) return &#39;danger&#39;;
+  if (Number.isFinite(region.value)) {
+    if (region.value &gt;= 90) return &#39;success&#39;;
+    if (region.value &gt;= 70) return &#39;warning&#39;;
+    return &#39;danger&#39;;
+  }
+  return &#39;none&#39;;
+}
+
+function sequentialFill(value, min, max) {
+  if (!Number.isFinite(value)) return &#39;var(--sg-chart-track)&#39;;
+  const span = Math.max(max - min, 1);
+  const t = Math.min(Math.max((value - min) / span, 0), 1);
+  const pct = Math.round(25 + t * 75);
+  return `color-mix(in oklab, var(--sg-chart-series-1) ${pct}%, var(--sg-bg))`;
+}
+
+/**
+ * Render a zero-JS inline SVG choropleth / dot map figure + &lt;details&gt; data table twin.
+ */
+export function renderChoroplethMap(spec) {
+  if (!spec || !spec.id || !spec.title) {
+    throw new Error(&#39;choropleth-map: spec.id and spec.title are required&#39;);
+  }
+  const scale = spec.scale === &#39;sequential&#39; ? &#39;sequential&#39; : &#39;grade&#39;;
+  const h = clampHeading(spec.headingLevel);
+  const titleId = `${spec.id}-title`;
+  const summaryId = `${spec.id}-map-summary`;
+  const hatchId = `${spec.id}-hatch`;
+  const viewBox = spec.viewBox || &#39;0 0 360 220&#39;;
+  const regions = spec.regions || [];
+  const dots = spec.dots || [];
+
+  const values = regions.map((r) =&gt; r.value).filter(Number.isFinite);
+  const minVal = Number.isFinite(spec.min) ? spec.min : (values.length ? Math.min(...values) : 0);
+  const maxVal = Number.isFinite(spec.max) ? spec.max : (values.length ? Math.max(...values) : 100);
+
+  const regionPaths = regions.map((region) =&gt; {
+    let fill;
+    let extraClass = &#39;&#39;;
+    if (region.partial) {
+      fill = `url(#${esc(hatchId)})`;
+      extraClass = &#39; sg-map-county--partial&#39;;
+    } else if (scale === &#39;sequential&#39;) {
+      fill = sequentialFill(region.value, minVal, maxVal);
+    } else {
+      const tone = statusFromRegion(region);
+      fill = STATUS_FILL[tone] || STATUS_FILL.none;
+    }
+    const detail = Number.isFinite(region.value)
+      ? `${region.name}: ${Math.round(region.value)}${region.grade ? ` (Grade ${region.grade})` : &#39;&#39;}`
+      : `${region.name}: ${region.partial ? &#39;Not fully scanned&#39; : &#39;Not listed&#39;}`;
+    const hrefAttr = region.href ? ` data-href=&quot;${esc(region.href)}&quot;` : &#39;&#39;;
+    return `&lt;path class=&quot;sg-map-county${extraClass}&quot; d=&quot;${esc(region.d)}&quot; style=&quot;fill:${fill}&quot;${hrefAttr}&gt;&lt;title&gt;${esc(detail)}&lt;/title&gt;&lt;/path&gt;`;
+  }).join(&#39;&#39;);
+
+  const dotShapes = dots.map((dot) =&gt; {
+    const tone = statusFromRegion(dot);
+    const fill = STATUS_FILL[tone] || &#39;var(--sg-chart-series-1)&#39;;
+    const detail = `${dot.label}: ${Number.isFinite(dot.value) ? Math.round(dot.value) : &#39;&#39;}`;
+    const hrefAttr = dot.href ? ` data-href=&quot;${esc(dot.href)}&quot;` : &#39;&#39;;
+    return `&lt;circle class=&quot;sg-map-dot&quot; cx=&quot;${Number(dot.cx)}&quot; cy=&quot;${Number(dot.cy)}&quot; r=&quot;${Number(dot.r || 5.5)}&quot; style=&quot;fill:${fill}&quot;${hrefAttr}&gt;&lt;title&gt;${esc(detail)}&lt;/title&gt;&lt;/circle&gt;`;
+  }).join(&#39;&#39;);
+
+  const outlinePath = spec.outline
+    ? `&lt;path class=&quot;sg-map-outline&quot; d=&quot;${esc(spec.outline)}&quot;/&gt;`
+    : &#39;&#39;;
+
+  const legendHtml = scale === &#39;sequential&#39;
+    ? `&lt;div class=&quot;sg-legend&quot;&gt;`
+      + `&lt;span class=&quot;sg-ramp-label&quot;&gt;${Math.round(minVal)}&lt;/span&gt;`
+      + `&lt;span class=&quot;sg-ramp&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;`
+      + `&lt;span class=&quot;sg-ramp-label&quot;&gt;${Math.round(maxVal)}&lt;/span&gt;`
+      + `&lt;/div&gt;`
+    : `&lt;ul class=&quot;sg-legend&quot;&gt;`
+      + `&lt;li&gt;&lt;span class=&quot;sg-swatch sg-fill-success&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Grade A&lt;/li&gt;`
+      + `&lt;li&gt;&lt;span class=&quot;sg-swatch sg-fill-warning&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Grade B to C&lt;/li&gt;`
+      + `&lt;li&gt;&lt;span class=&quot;sg-swatch sg-fill-danger&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Grade D to F&lt;/li&gt;`
+      + (regions.some((r) =&gt; r.partial)
+        ? `&lt;li&gt;&lt;span class=&quot;sg-swatch sg-swatch--hatch&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Not fully scanned&lt;/li&gt;`
+        : &#39;&#39;)
+      + `&lt;/ul&gt;`;
+
+  const tableRows = regions.map((r) =&gt; {
+    const name = r.href ? `&lt;a href=&quot;${esc(r.href)}&quot;&gt;${esc(r.name)}&lt;/a&gt;` : esc(r.name);
+    const val = Number.isFinite(r.value) ? String(Math.round(r.value)) : &#39;—&#39;;
+    const statusLabel = r.partial
+      ? &#39;Not fully scanned&#39;
+      : (r.grade ? `Grade ${esc(r.grade)}` : (Number.isFinite(r.value) ? &#39;Scanned&#39; : &#39;No data&#39;));
+    return `&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;${name}&lt;/th&gt;&lt;td class=&quot;sg-num&quot;&gt;${val}&lt;/td&gt;&lt;td&gt;${statusLabel}&lt;/td&gt;&lt;/tr&gt;`;
+  }).join(&#39;&#39;);
+
+  const srSummary = spec.srSummary
+    || `Map of ${regions.length} regions. Open the data table below the map to browse and follow links for every region.`;
+
+  return `&lt;figure class=&quot;sg-chart sg-chart--map&quot; id=&quot;${esc(spec.id)}&quot; aria-labelledby=&quot;${esc(titleId)}&quot;&gt;`
+    + `&lt;figcaption&gt;&lt;h${h} class=&quot;sg-chart-title&quot; id=&quot;${esc(titleId)}&quot;&gt;${esc(spec.title)}&lt;/h${h}&gt;`
+    + (spec.subtitle ? `&lt;p class=&quot;sg-chart-sub&quot;&gt;${esc(spec.subtitle)}&lt;/p&gt;` : &#39;&#39;)
+    + `&lt;/figcaption&gt;`
+    + `&lt;svg class=&quot;sg-map${spec.national ? &#39; sg-map--national&#39; : &#39;&#39;}&quot; viewBox=&quot;${esc(viewBox)}&quot; role=&quot;img&quot; aria-labelledby=&quot;${esc(titleId)}&quot; aria-describedby=&quot;${esc(summaryId)}&quot; focusable=&quot;false&quot;&gt;`
+    + `&lt;defs&gt;&lt;pattern id=&quot;${esc(hatchId)}&quot; class=&quot;sg-map-hatch&quot; width=&quot;6&quot; height=&quot;6&quot; patternTransform=&quot;rotate(45)&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;line x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;6&quot;/&gt;&lt;/pattern&gt;&lt;/defs&gt;`
+    + regionPaths
+    + outlinePath
+    + dotShapes
+    + `&lt;/svg&gt;`
+    + `&lt;span class=&quot;sg-visually-hidden&quot; id=&quot;${esc(summaryId)}&quot;&gt;${esc(srSummary)}&lt;/span&gt;`
+    + legendHtml
+    + `&lt;details class=&quot;sg-chart-details&quot;&gt;`
+    + `&lt;summary&gt;${TABLE_ICON}&lt;span&gt;${esc(spec.tableSummary || &#39;Data table&#39;)}&lt;/span&gt;${CHEVRON_ICON}&lt;/summary&gt;`
+    + `&lt;div class=&quot;sg-chart-table-wrap&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;${esc(`${spec.title} data table`)}&quot;&gt;`
+    + `&lt;table class=&quot;sg-chart-table&quot;&gt;&lt;caption class=&quot;sg-visually-hidden&quot;&gt;${esc(spec.title)}&lt;/caption&gt;`
+    + `&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;${esc(spec.regionHeader || &#39;Region&#39;)}&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;${esc(spec.valueHeader || &#39;Score&#39;)}&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;`
+    + `&lt;tbody&gt;${tableRows}&lt;/tbody&gt;&lt;/table&gt;`
+    + `&lt;/div&gt;&lt;/details&gt;`
+    + `&lt;/figure&gt;`;
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/choropleth-map/client.js (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-choropleth-map-1">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-choropleth-map-1">// Optional &lt;sg-choropleth-map&gt; custom element for client frameworks and pointer click navigation.
+
+import { renderChoroplethMap } from &#39;./index.js&#39;;
+
+export class SgChoroplethMapElement extends HTMLElement {
+  #spec = null;
+
+  get spec() {
+    return this.#spec;
+  }
+
+  set spec(value) {
+    this.#spec = value;
+    if (this.isConnected) this.#draw();
+  }
+
+  connectedCallback() {
+    if (!this.dataset.sgMapBound) {
+      this.dataset.sgMapBound = &#39;true&#39;;
+      this.addEventListener(&#39;click&#39;, (event) =&gt; {
+        const shape = event.target.closest?.(&#39;[data-href]&#39;);
+        if (!shape) return;
+        const href = shape.getAttribute(&#39;data-href&#39;);
+        const cancelled = !this.dispatchEvent(new CustomEvent(&#39;sg-region-select&#39;, {
+          bubbles: true,
+          cancelable: true,
+          detail: { href },
+        }));
+        if (!cancelled &amp;&amp; href) location.href = href;
+      });
+    }
+
+    if (this.#spec) {
+      this.#draw();
+      return;
+    }
+    const inline = this.getAttribute(&#39;spec&#39;);
+    if (inline &amp;&amp; !this.querySelector(&#39;figure.sg-chart&#39;)) {
+      try {
+        this.#spec = JSON.parse(inline);
+        this.#draw();
+      } catch {}
+    }
+  }
+
+  #draw() {
+    if (!this.#spec) return;
+    this.innerHTML = renderChoroplethMap(this.#spec);
+  }
+}
+
+if (typeof customElements !== &#39;undefined&#39; &amp;&amp; !customElements.get(&#39;sg-choropleth-map&#39;)) {
+  customElements.define(&#39;sg-choropleth-map&#39;, SgChoroplethMapElement);
+}
+</code></pre></div><div class="sg-doc-source-block"><div class="sg-doc-codebar"><span class="sg-doc-filename">packages/choropleth-map/choropleth-map.css (v0.1.0)</span><button type="button" class="sg-btn sg-btn--sm" data-copy-target="src-code-choropleth-map-2">Copy file</button></div><pre class="sg-doc-code" tabindex="0"><code id="src-code-choropleth-map-2">/* @scangov/choropleth-map — County/state SVG choropleth &amp; dot maps, hatch patterns, and oklab ramps */
+
+sg-choropleth-map {
+  display: block;
+}
+
+.sg-chart {
+  margin: 1.5rem 0;
+  container-type: inline-size;
+  color: var(--sg-text);
+}
+
+.sg-chart figcaption {
+  margin-bottom: 0.85rem;
+}
+
+.sg-chart-title {
+  font-family: var(--sg-font-bold);
+  font-size: 1.125rem;
+  line-height: 1.3;
+  margin: 0 0 0.25rem;
+}
+
+.sg-chart-sub {
+  color: var(--sg-text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.sg-fill-success { background-color: var(--sg-status-success-bg); }
+.sg-fill-warning { background-color: var(--sg-status-warning-bg); }
+.sg-fill-danger { background-color: var(--sg-status-danger-bg); }
+
+.sg-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 28rem;
+  margin: 0;
+  overflow: visible;
+}
+
+.sg-map--national {
+  max-height: 38rem;
+}
+
+.sg-map-county {
+  stroke: var(--sg-bg);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  transition: filter 0.18s ease;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+
+.sg-map-county[data-href] {
+  cursor: pointer;
+}
+
+.sg-map-county:hover {
+  filter: brightness(1.18);
+  stroke: var(--sg-text);
+}
+
+.sg-map-county--partial {
+  stroke: var(--sg-status-inaccessible-bg);
+}
+
+.sg-map-hatch line {
+  stroke: var(--sg-status-inaccessible-bg);
+  stroke-width: 1.5;
+}
+
+.sg-map-outline {
+  fill: none;
+  stroke: var(--sg-text);
+  stroke-opacity: 0.38;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.sg-map-dot {
+  stroke: var(--sg-bg);
+  stroke-width: 1.5;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+
+.sg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.25rem;
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.sg-swatch {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 2px;
+  border: 1px solid var(--sg-border-strong);
+  margin-right: 0.4rem;
+  vertical-align: -0.1em;
+  print-color-adjust: exact;
+}
+
+.sg-swatch--hatch {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--sg-status-inaccessible-bg) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.sg-ramp {
+  display: inline-block;
+  width: 8rem;
+  height: 0.85rem;
+  border-radius: 2px;
+  border: 1px solid var(--sg-border-strong);
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--sg-chart-series-1) 25%, var(--sg-bg)),
+    var(--sg-chart-series-1)
+  );
+  print-color-adjust: exact;
+}
+
+.sg-ramp-label {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  color: var(--sg-text-muted);
+}
+
+/* Native &lt;details&gt; data table twin */
+.sg-chart-details {
+  margin-top: 0.95rem;
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius);
+  background: var(--sg-bg-subtle);
+}
+
+.sg-chart-details &gt; summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sg-chart-details &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.sg-chart-details__icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  flex: none;
+}
+
+.sg-chart-details__chevron {
+  margin-left: auto;
+  width: 0.875em;
+  height: 0.875em;
+  fill: currentColor;
+  transition: transform 0.15s ease;
+}
+
+.sg-chart-details[open] .sg-chart-details__chevron {
+  transform: rotate(180deg);
+}
+
+.sg-chart-table-wrap {
+  overflow-x: auto;
+  padding: 0.75rem 0.875rem;
+  border-top: 1px solid var(--sg-border);
+}
+
+.sg-chart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.sg-chart-table th,
+.sg-chart-table td {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--sg-border);
+  text-align: start;
+}
+
+.sg-chart-table th[scope=&quot;col&quot;] {
+  background: var(--sg-surface-raised);
+  font-weight: 700;
+}
+
+.sg-chart-table td.sg-num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .sg-map-county,
+  .sg-map-dot {
+    stroke: CanvasText;
+  }
+}
+</code></pre></div></div>
+      </div>
+    </section>
+
+    <section class="sg-doc-section"><h2 id="bootstrap-usage">Using with and without Bootstrap</h2><div class="sg-doc-verify-grid"><div class="sg-doc-panel"><p class="sg-doc-panel__label">Without Bootstrap (standalone)</p><p class="sg-doc-panel__detail">Load tokens.css + choropleth-map.css. Optional client.js enables pointer click navigation on [data-href] polygons.</p></div><div class="sg-doc-panel"><p class="sg-doc-panel__label">With Bootstrap 5 and scangov.css</p><p class="sg-doc-panel__detail">Matches scangov.css .sg-map, .sg-map-county, .sg-swatch--hatch, and .sg-ramp classes.</p></div></div></section>
+    <section class="sg-doc-section"><h2 id="token-inheritance">Classes and design token inheritance</h2><p class="sg-doc-note">See the <a href="/components/pr-192/tokens/">design tokens reference</a> for every dark and light token value.</p><div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Classes and token inheritance for SVG choropleth and dot map"><table class="sg-doc-table"><caption class="sg-visually-hidden">CSS classes and inherited design system tokens for SVG choropleth and dot map</caption><thead><tr><th scope="col">Class or selector</th><th scope="col">Inherited tokens</th><th scope="col">Behavior and overrides</th></tr></thead><tbody><tr><th scope="row"><code>.sg-map, .sg-map-county</code></th><td><code>--sg-bg, --sg-text, --sg-status-*-bg, --sg-chart-track</code></td><td>Hairline-stroked polygons with role=&quot;img&quot; so keyboard users are never trapped in hundreds of SVG tab stops.</td></tr><tr><th scope="row"><code>.sg-map-hatch, .sg-swatch--hatch</code></th><td><code>--sg-status-inaccessible-bg</code></td><td>45-degree diagonal hatch pattern distinguishing partial scans without relying on color alone.</td></tr><tr><th scope="row"><code>.sg-ramp, .sg-ramp-label</code></th><td><code>--sg-chart-series-1, --sg-bg, --sg-text-muted</code></td><td>Sequential oklab color ramp for average-score state maps.</td></tr><tr><th scope="row"><code>.sg-chart-details, .sg-chart-table</code></th><td><code>--sg-bg-subtle, --sg-surface-raised, --sg-border</code></td><td>Full keyboard and screen-reader table listing every region and profile link.</td></tr></tbody></table></div></section>
+
+    <section class="sg-doc-section">
+      <h2 id="properties">Properties and options</h2>
+      <div class="sg-doc-table-wrap" tabindex="0" role="region" aria-label="Properties and options for SVG choropleth and dot map">
+        <table class="sg-doc-table">
+          <caption class="sg-visually-hidden">Properties and options for SVG choropleth and dot map</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>id / title</code></th><td><code>string</code></td><td><code>required</code></td><td>Figure ID and accessible heading.</td></tr><tr><th scope="row"><code>viewBox</code></th><td><code>string</code></td><td><code>&quot;0 0 360 220&quot;</code></td><td>Pre-projected SVG coordinate box.</td></tr><tr><th scope="row"><code>scale</code></th><td><code>&quot;grade&quot; | &quot;sequential&quot;</code></td><td><code>&quot;grade&quot;</code></td><td>Categorical grade tokens or continuous oklab score ramp.</td></tr><tr><th scope="row"><code>regions</code></th><td><code>Array&lt;{id, name, d, value?, grade?, partial?, href?}&gt;</code></td><td><code>[]</code></td><td>SVG path data and audit values per region.</td></tr><tr><th scope="row"><code>dots</code></th><td><code>Array&lt;{label, cx, cy, value?, status?, href?}&gt;</code></td><td><code>[]</code></td><td>Optional city or campus point markers overlaid on the map.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+        <div class="sg-doc-toc-col"><nav class="sg-doc-toc" aria-label="On this page"><p class="sg-doc-toc__heading">On this page</p><ul><li><a href="#interactive-preview">Interactive preview</a></li><li><a href="#verification-and-install">Verification, install, and upgrade</a></li><li><a href="#usage-and-source">Usage and source code</a></li><li><a href="#bootstrap-usage">Using with and without Bootstrap</a></li><li><a href="#token-inheritance">Classes and design token inheritance</a></li><li><a href="#properties">Properties and options</a></li></ul></nav></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-doc-footer">
+    <div class="sg-doc-container sg-doc-footer__inner">
+      <span>ScanGov component library</span>
+      <ul class="sg-doc-footer__links">
+        <li><a href="https://github.com/ScanGov/components">GitHub repository</a></li>
+        <li><a href="https://scangov.com">scangov.com</a></li>
+        <li><a href="https://standards.scangov.org">standards.scangov.org</a></li>
+        <li><a href="https://scangov.org">scangov.org</a></li>
+        <li><a href="https://docs.scangov.org">docs.scangov.org</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <p id="sg-doc-live-status" class="sg-visually-hidden" role="status" aria-live="polite"></p>
+  <script src="/components/pr-192/assets/catalog.js" defer></script>
+  <script type="module" src="/components/pr-192/assets/packages/choropleth-map/client.js"></script>
+</body>
+</html>
