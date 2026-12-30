@@ -1,0 +1,10 @@
+{# Copyable 11ty / Nunjucks template for @scangov/page-header #}
+<div class="sg-page-hero{% if noBorder %} sg-page-hero--borderless{% endif %}">
+  {% if title %}<h1 class="sg-page-hero__title">{{ title }}</h1>{% endif %}
+  {% if description %}<p class="sg-page-hero__lead">{{ description }}</p>{% endif %}
+  {% if lastScan %}
+    <ul class="sg-scan-details">
+      <li>Last scan: <span>{{ lastScan }}</span></li>
+    </ul>
+  {% endif %}
+</div>
