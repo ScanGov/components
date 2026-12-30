@@ -17,6 +17,11 @@
                         ("csv" has a label too; the site registers it with
                         window.sgActions.register)
     actionsWrapperClass default "mb-4 pb-4 border-bottom"
+    actionsIdPrefix     put before the menu ids, for a page that already has
+                        a copy-menu or download-menu (the scangov.org domain
+                        pages, whose header has actions.html)
+    actionsSharedStatus true when the page already has #action-status
+                        (actions.html), so the bar does not add a second one
 
   A format that does not apply is left out by the script. A menu with one
   format becomes a single button, and a menu with none is removed.
@@ -36,20 +41,20 @@
       <i class="fa-solid fa-link" aria-hidden="true"></i><i class="fa-solid fa-check d-none" aria-hidden="true"></i>
     </button>
     <div class="dropdown" data-menu="copy">
-      <button type="button" id="copy-menu" class="btn btn-outline-primary btn-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Copy" title="Copy">
+      <button type="button" id="{{ actionsIdPrefix }}copy-menu" class="btn btn-outline-primary btn-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Copy" title="Copy">
         <i class="fa-solid fa-copy" aria-hidden="true"></i><i class="fa-solid fa-check d-none" aria-hidden="true"></i>
       </button>
-      <ul class="dropdown-menu" aria-labelledby="copy-menu">
+      <ul class="dropdown-menu" aria-labelledby="{{ actionsIdPrefix }}copy-menu">
         {% for format in copyFormats %}
         <li class="small"><button type="button" class="dropdown-item" data-copy="{{ format }}">{{ copyLabels[format] }}</button></li>
         {% endfor %}
       </ul>
     </div>
     <div class="dropdown" data-menu="download">
-      <button type="button" id="download-menu" class="btn btn-outline-primary btn-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download" title="Download">
+      <button type="button" id="{{ actionsIdPrefix }}download-menu" class="btn btn-outline-primary btn-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download" title="Download">
         <i class="fa-solid fa-download" aria-hidden="true"></i><i class="fa-solid fa-check d-none" aria-hidden="true"></i>
       </button>
-      <ul class="dropdown-menu" aria-labelledby="download-menu">
+      <ul class="dropdown-menu" aria-labelledby="{{ actionsIdPrefix }}download-menu">
         {% for format in downloadFormats %}
         <li class="small"><button type="button" class="dropdown-item" data-download="{{ format }}">{{ downloadLabels[format] }}</button></li>
         {% endfor %}
@@ -70,6 +75,6 @@
     </a>
     {% endif %}
   </div>
-  <span class="visually-hidden" id="action-status" role="status" aria-live="polite"></span>
+  {% if not actionsSharedStatus %}<span class="visually-hidden" id="action-status" role="status" aria-live="polite"></span>{% endif %}
 </div>
 <script src="/js/action-buttons.js" defer></script>
