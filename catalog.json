@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T23:38:10.858Z",
+  "generatedAt": "2026-12-30T00:41:15.317Z",
   "pathPrefix": "/components/",
   "components": [
     {
@@ -285,6 +285,32 @@
       "screenReader": {
         "state": "unreviewed",
         "label": "Not screen reader reviewed (v0.1.2)",
+        "validatedVersion": null
+      }
+    },
+    {
+      "slug": "line-chart",
+      "name": "@scangov/line-chart",
+      "version": "0.1.0",
+      "category": "data-viz",
+      "delivery": "template-and-element",
+      "sourceHash": "4cc977b7494fc98f209dfe52537ded6c700eeba3da3b9b9016a58232c6dc0752",
+      "release": {
+        "tag": "line-chart-v0.1.0",
+        "tarballName": "scangov-line-chart-0.1.0.tgz",
+        "tarballUrl": "https://github.com/ScanGov/components/releases/download/line-chart-v0.1.0/scangov-line-chart-0.1.0.tgz",
+        "dependencyLine": "\"@scangov/line-chart\": \"https://github.com/ScanGov/components/releases/download/line-chart-v0.1.0/scangov-line-chart-0.1.0.tgz\"",
+        "upgradeCommand": "npm install @scangov/line-chart@https://github.com/ScanGov/components/releases/download/line-chart-v0.1.0/scangov-line-chart-0.1.0.tgz",
+        "githubEditMetaUrl": "https://github.com/ScanGov/components/edit/main/packages/line-chart/component.json",
+        "githubBlobMetaUrl": "https://github.com/ScanGov/components/blob/main/packages/line-chart/component.json"
+      },
+      "a11y": {
+        "state": "passed",
+        "label": "Passes a11y + ramp-check (v0.1.0)"
+      },
+      "screenReader": {
+        "state": "unreviewed",
+        "label": "Not screen reader reviewed (v0.1.0)",
         "validatedVersion": null
       }
     },
