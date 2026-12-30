@@ -60,6 +60,8 @@ const trackedFiles = [
   { source: '_data/messages.json', sibling: 'src/shared/messages.json' },
   'public/js/messages.js',
   'public/js/field-errors.js',
+  // The compare tool: scangov-com's tool page and scangov's domain Compare view.
+  'public/js/compare.js',
   '_data/abbreviations.json',
   '_data/glossary.json',
   '_data/transcripts.json',
