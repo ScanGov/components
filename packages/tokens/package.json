@@ -1,6 +1,6 @@
 {
   "name": "@scangov/tokens",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "ScanGov CSS custom properties, WCAG 2.2 AA status colors, data visualization ramps, and theme helpers.",
   "type": "module",
   "sideEffects": [
